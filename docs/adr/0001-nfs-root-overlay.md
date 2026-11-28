@@ -35,8 +35,9 @@ NFSv3 en lecture seule pour `/`, avec `overlayroot=tmpfs` (paquet Debian
   reboot.
 - L'overlay consomme de la RAM (plafond ~50 %). Les builds volumineux doivent
   écrire dans `/var/lib/rig/work`.
-- Les clés d'hôte SSH et `machine-id` sont régénérés à chaque boot ; les
-  clients doivent accepter ce changement (`accept-new`).
+- Les clés d'hôte SSH sont propres à chaque image (elles changent donc à
+  chaque rebuild) et le `machine-id` est fixé à la publication ; les clients
+  doivent accepter le changement après un rebuild (`accept-new`).
 - NFSv3 requiert `no_root_squash` et `insecure` sur l'export, restreint au
   segment isolé.
 - Pas de swap disque : `zram` fournit un swap compressé de secours.

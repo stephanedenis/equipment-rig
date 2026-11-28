@@ -83,7 +83,7 @@ Sans overlay, `/` est en lecture seule : sshd peut démarrer mais rien ne peut
 |---|---|---|
 | `Permission denied (publickey)` | clé absente de l'image | `make keys && make image && sudo make publish` |
 | `Connection refused` | sshd pas démarré | `make logs` ou console ; vérifier `systemctl status ssh` |
-| `Host key verification failed` | clé d'hôte régénérée | `rm build/known_hosts` ou `make ssh` (accept-new) |
+| `Host key verification failed` | image reconstruite (nouvelle clé d'hôte) | `rm build/known_hosts` ou `make ssh` (accept-new) |
 | timeout | IP différente (bail dynamique) | `make leases`, mettre à jour `RIG_MAC` |
 
 Tester avec la clé explicitement :
