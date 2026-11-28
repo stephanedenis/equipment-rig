@@ -16,21 +16,14 @@ ARG DEBIAN_SUITE
 
 ARG DEBIAN_MIRROR=http://deb.debian.org/debian
 ARG DEBIAN_COMPONENTS="main contrib non-free-firmware"
-ARG BUILD_DATE=unknown
-ARG GIT_SHA=unknown
-ARG IMAGE_NAME=trixie
-ARG RIG_NAME=gw-b856d
-ARG LAB_DOMAIN=lab.rig
-ARG LAB_IP=10.42.0.1
-ARG LAB_USER=lab
-ARG LAB_UID=1100
-ARG LAB_GID=1100
-ARG TIMEZONE=UTC
 
+# Build metadata and node identity are declared *after* the package layer so
+# that a new BUILD_DATE (every `make image`) does not invalidate 559 MB of
+# downloaded packages. Only the small configuration layer is rebuilt.
 ENV DEBIAN_FRONTEND=noninteractive \
     LC_ALL=C.UTF-8 \
     LANG=C.UTF-8 \
-    TZ=${TIMEZONE}
+    TZ=UTC
 
 SHELL ["/bin/bash", "-c"]
 
@@ -66,6 +59,17 @@ RUN set -eux; \
 # ---------------------------------------------------------------------------
 # 3. Node configuration overlay
 # ---------------------------------------------------------------------------
+ARG BUILD_DATE=unknown
+ARG GIT_SHA=unknown
+ARG IMAGE_NAME=trixie
+ARG RIG_NAME=gw-b856d
+ARG LAB_DOMAIN=lab.rig
+ARG LAB_IP=10.42.0.1
+ARG LAB_USER=lab
+ARG LAB_UID=1100
+ARG LAB_GID=1100
+ARG TIMEZONE=UTC
+
 COPY image/overlay/ /
 COPY image/keys/authorized_keys /tmp/authorized_keys
 
