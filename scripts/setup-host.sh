@@ -107,7 +107,7 @@ run install -d -m 0755 "${RIG_ROOT}" "${TFTP_ROOT}" "${IMAGE_ROOT}" "${STATE_ROO
 run install -d -m 0755 "${IMAGE_ROOT}/${IMAGE_NAME}" "${TFTP_ROOT}/images/${IMAGE_NAME}"
 run install -d -m 0770 "${STATE_ROOT}/${RIG_NAME}"
 run chown "${LAB_UID}:${LAB_GID}" "${STATE_ROOT}/${RIG_NAME}"
-run install -d -m 0750 -o dnsmasq -g dnsmasq /var/lib/dnsmasq
+run install -d -m 0755 -o dnsmasq -g dnsmasq /var/lib/dnsmasq
 if [ "${DRY_RUN}" -eq 0 ] && [ ! -f /var/lib/dnsmasq/dnsmasq.leases ]; then
     install -o dnsmasq -g dnsmasq -m 0644 /dev/null /var/lib/dnsmasq/dnsmasq.leases
 fi
