@@ -1,0 +1,47 @@
+# Managed by equipment-rig. Rendered from pxe/dnsmasq.conf.in by `make render`.
+# Installed as /etc/dnsmasq.d/rig.conf on Hauru.
+#
+# dnsmasq is the DHCP/TFTP brain of the lab segment. It listens only on the
+# dedicated NIC, so it cannot race the house router for DHCP on the LAN.
+
+interface=${LAB_IFACE}
+bind-dynamic
+
+# Pool for the rig and any other machine plugged into the lab switch.
+dhcp-range=${DHCP_START},${DHCP_END},${LAB_NETMASK},${DHCP_LEASE}
+
+# The rig routes through Hauru (see scripts/setup-host.sh: ENABLE_NAT).
+dhcp-option=option:router,${LAB_IP}
+dhcp-option=option:dns-server,${LAB_IP}
+dhcp-option=option:domain-name,${LAB_DOMAIN}
+dhcp-option=option:domain-search,${LAB_DOMAIN}
+
+# Resolve <lease-name>.${LAB_DOMAIN} for the node.
+domain=${LAB_DOMAIN}
+local=/${LAB_DOMAIN}/
+expand-hosts
+dhcp-authoritative
+log-dhcp
+
+# dnsmasq drops privileges after binding; the lease file must be writable by
+# the dnsmasq user (created by scripts/setup-host.sh).
+user=dnsmasq
+group=dnsmasq
+dhcp-leasefile=/var/lib/dnsmasq/dnsmasq.leases
+
+# --- TFTP + iPXE ------------------------------------------------------------
+enable-tftp
+tftp-root=${TFTP_ROOT}
+
+# iPXE re-DHCPs from its own stack: answer with the script instead of the
+# first-stage loader, otherwise it chainloads itself forever.
+dhcp-userclass=set:ipxe,iPXE
+dhcp-boot=tag:ipxe,menu.ipxe
+
+# UEFI (x86-64) clients get the iPXE EFI application...
+dhcp-match=set:efi64,option:client-arch,7
+dhcp-match=set:efi64,option:client-arch,9
+dhcp-boot=tag:efi64,ipxe.efi
+
+# ...legacy BIOS clients get the iPXE UNDI loader (or PXELINUX if configured).
+dhcp-boot=${BIOS_BOOTLOADER}

@@ -1,0 +1,4 @@
+# Keep the Docker build context tiny: only the image/ tree is needed.
+*
+!image/
+!image/**

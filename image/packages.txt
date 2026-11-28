@@ -1,0 +1,117 @@
+# Packages baked into the diskless Debian image.
+# One per line, comments allowed. Installed with --no-install-recommends.
+# Keep this list curated: every package is downloaded at boot from Hauru
+# over NFS only when touched, but it still consumes image build time.
+
+# --- Boot, init, diskless ---------------------------------------------------
+systemd
+systemd-sysv
+systemd-timesyncd
+udev
+kmod
+dbus
+linux-image-amd64
+linux-headers-amd64
+firmware-linux-free
+firmware-realtek
+intel-microcode
+initramfs-tools
+e2fsprogs
+zstd
+overlayroot
+zram-tools
+nfs-common
+
+# --- Remote access and base tooling ----------------------------------------
+openssh-server
+openssh-client
+sudo
+ca-certificates
+curl
+wget
+gnupg
+git
+rsync
+bash-completion
+vim-tiny
+less
+tmux
+htop
+tree
+jq
+file
+lsof
+strace
+sysstat
+shellcheck
+tzdata
+locales
+
+# --- Network diagnostics ----------------------------------------------------
+iproute2
+iputils-ping
+dnsutils
+ethtool
+wakeonlan
+tcpdump
+netcat-openbsd
+socat
+ipcalc
+mtr-tiny
+iperf3
+traceroute
+
+# --- Build toolchain --------------------------------------------------------
+make
+build-essential
+gdb
+cmake
+ninja-build
+pkg-config
+autoconf
+automake
+libtool
+device-tree-compiler
+libusb-1.0-0-dev
+libftdi1-dev
+python3
+python3-pip
+python3-venv
+python3-serial
+python3-numpy
+python3-pytest
+ripgrep
+
+# --- FPGA / logic / lab hardware -------------------------------------------
+yosys
+fpga-icestorm
+nextpnr-ice40
+fpga-trellis
+nextpnr-ecp5
+nextpnr-gowin
+python3-apycula
+openfpgaloader
+iverilog
+verilator
+ghdl
+gtkwave
+openocd
+dfu-util
+picocom
+minicom
+
+# --- PCIe / accelerator diagnostics ---------------------------------------
+pciutils
+usbutils
+hwloc
+numactl
+lm-sensors
+dmidecode
+cpuid
+linux-cpupower
+stress-ng
+memtester
+clinfo
+ocl-icd-libopencl1
+ocl-icd-opencl-dev
+pocl-opencl-icd

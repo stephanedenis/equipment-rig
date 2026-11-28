@@ -1,0 +1,171 @@
+# equipment-rig — banc FPGA sans disque (GW-B856D)
+
+Ancien *rig* de minage reconverti en nœud d'expérimentation **FPGA et cartes
+d'accélération**. La machine n'a pas de disque : elle démarre en PXE depuis
+**Hauru**, qui sert également de serveur de contrôle, de build et de stockage
+persistant.
+
+```
+        Internet / box 192.168.1.1
+                    │
+             enp0s25 │ 192.168.1.101
+              ┌─────┴────────────── Hauru (openSUSE Tumbleweed) ──────────────┐
+              │  dnsmasq : DHCP + TFTP (10.42.0.1)                            │
+              │  NFS     : images (ro) + état par nœud (rw)                    │
+              │  firewalld : zone trusted + NAT vers la box                    │
+              └─────┬──────────────────────────────────────────────────────────┘
+             enp6s0 │ 10.42.0.1/24  (segment isolé, pas de passerelle par défaut)
+                    │
+              ┌─────┴──────┐
+              │  GW-B856D  │  Celeron G1840 · 8 Go · pas de disque
+              └────────────┘  PXE → iPXE → noyau + initrd → root NFS + overlay
+```
+
+## Principe
+
+1. Le rig démarre en PXE sur son unique NIC Realtek (BIOS legacy ou UEFI).
+2. dnsmasq lui donne `10.42.0.21`, le chargeur iPXE puis le menu de boot.
+3. Le noyau monte `/` en **NFS lecture seule** depuis Hauru.
+4. `overlayroot` pose un **tmpfs** par-dessus : la racine est inscriptible mais
+   volatile. **Un reboot remet la machine à zéro.**
+5. Seul `/var/lib/rig` (export NFS dédié, accessible en écriture) survit aux
+   reboots : sources, bitstreams, résultats, outils constructeurs.
+6. Hauru pilote le tout en SSH/Ansible : `make status`, `make ssh`,
+   `make logs`, `make ansible`.
+
+## Matériel
+
+| Élément | Valeur |
+|---|---|
+| Carte | GW-B856D (chipset B85, LGA1150, orientée minage, 6+ slots PCIe) |
+| CPU | Intel Celeron G1840 — Haswell, 2 cœurs / 2 threads, 2,8 GHz |
+| RAM | 8 Go DDR3 |
+| Disque | **aucun** — démarrage réseau |
+| Réseau | NIC intégré (Realtek, PXE) → Hauru `enp6s0` |
+| Alimentation | ATX (souvent double PSU sur ce type de châssis) |
+| Contrôle | pas d'IPMI/BMC ; power via prise pilotée (`power/hook`) |
+| Rôle | FPGA iCE40/ECP5/Gowin, JTAG, PCIe, accélérateurs, prototypage |
+
+Les détails, le checklist BIOS et les pièges connus sont dans
+[`docs/hardware.md`](docs/hardware.md).
+
+## Démarrage rapide
+
+Prérequis sur Hauru : `git`, `docker` (build sans root), `make`, `python3`.
+Les paquets serveur (`dnsmasq`, `nfs-kernel-server`, `ipxe-bootimgs`,
+`syslinux`) sont installés par `sudo make setup`.
+
+```sh
+git clone git@github.com:stephanedenis/equipment-rig.git
+cd equipment-rig
+
+make keys                  # clé SSH Hauru -> rig (secrets/, non commité)
+make render                # génère build/pxe, build/tftp, build/ansible
+make image                 # construit la rootfs Debian dans Docker (sans root)
+
+sudo make setup            # NIC dédiée, dnsmasq, NFS, firewalld, NAT
+sudo make publish          # installe rootfs + noyau dans /srv/rig
+
+make leases                # après le premier boot : relever la MAC du rig
+# renseigner RIG_MAC dans config/rig.env
+make render && sudo make setup
+
+make wait && make ssh      # attendre puis ouvrir une session sur le rig
+```
+
+Séquence détaillée et exploitation courante : [`docs/runbook.md`](docs/runbook.md).
+
+## Après le premier boot
+
+Le rig apparaît avec une adresse dynamique (`make leases`). Pour obtenir
+l'adresse fixe `10.42.0.21` et le nom `gw-b856d.lab.rig` :
+
+```sh
+make leases
+# éditer RIG_MAC="..." dans config/rig.env
+make render
+sudo make setup            # recharge dnsmasq
+```
+
+Aucune configuration n'est nécessaire sur le rig : tout est dans l'image.
+
+## Arborescence
+
+```
+config/rig.env          source unique de vérité (IP, MAC, chemins, options)
+pxe/                    templates dnsmasq, exports NFS, menu iPXE, PXELINUX
+image/                  Dockerfile + overlay de la rootfs (sshd, networkd, udev…)
+scripts/                render, build, publish, setup, doctor, rigctl, lint
+ansible/                inventaire rendu + playbooks (base, toolchain, sécurité)
+experiments/template/   squelette Verilog + flow yosys/nextpnr/iverilog
+docs/                   architecture, matériel, réseau, runbook, sécurité, ADR
+power/                  hook de prise pilotée (non commité)
+build/                  artefacts générés (ignoré par git)
+secrets/                clé privée SSH (ignoré par git)
+```
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `make doctor` | diagnostic lecture seule de Hauru et de l'image publiée |
+| `make render` | rend les configs depuis `config/rig.env` |
+| `make image` | build Docker + export de la rootfs et du noyau |
+| `sudo make setup` | configure Hauru (NIC, DHCP/TFTP, NFS, firewall, NAT) |
+| `sudo make publish` | extrait la rootfs et copie noyau/initrd dans `/srv/rig` |
+| `sudo make deploy` | `setup` + `publish` |
+| `make leases` | baux DHCP du segment lab |
+| `make status` / `make ssh` / `make logs` / `make reboot` | contrôle du rig |
+| `make power ACTION=on` | power via `power/hook` (prise pilotée) |
+| `make ansible` | provisioning/vérification Ansible |
+| `make new NAME=mon-projet` | crée `experiments/mon-projet` |
+| `make lint` / `make check` | shellcheck, yamllint, ansible-lint, doctor |
+
+## Persistance
+
+| Chemin | Support | Survit au reboot |
+|---|---|---|
+| `/` | NFS ro + overlay tmpfs | non |
+| `/var/lib/rig` | NFS rw `state/gw-b856d` | **oui** |
+| `/var/lib/rig/work` | idem | sources et builds à conserver |
+| `/var/lib/rig/tools` | idem | Vivado, Quartus, Gowin EDA… |
+| `/var/lib/rig/artifacts` | idem | bitstreams, mesures, résultats |
+| journaux | tmpfs | non (utiliser `make logs` avant reboot) |
+
+## Sécurité
+
+Le segment `10.42.0.0/24` est **physiquement isolé** : il ne relie que Hauru et
+le rig. SSH est en clé uniquement, root désactivé, `lab` dispose de sudo sans
+mot de passe (nœud jetable, réseau dédié). Les exports NFS sont limités au
+segment, avec `no_root_squash` — nécessaire pour une racine NFS, acceptable
+uniquement dans ce contexte. Détails et limites :
+[`docs/security.md`](docs/security.md).
+
+## Limites connues
+
+- La MAC du rig n'est pas connue tant qu'il n'a pas démarré : le premier boot
+  se fait en bail dynamique.
+- Le BIOS d'une carte de minage est capricieux : PXE legacy à privilégier,
+  Secure Boot à désactiver si UEFI. Voir [`docs/troubleshooting.md`](docs/troubleshooting.md).
+- Le Celeron G1840 n'a pas de VT-d : pas de passthrough PCIe fiable depuis une
+  VM sur ce nœud. Le matériel PCIe est utilisé directement par l'hôte.
+- Les outils constructeurs (Vivado, Quartus) ne sont pas dans l'image : les
+  installer dans `/var/lib/rig/tools`, qui est persistant.
+- L'overlay tmpfs est plafonné à ~50 % de la RAM (4 Go). Les gros builds
+  doivent écrire dans `/var/lib/rig/work`.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Matériel et BIOS](docs/hardware.md)
+- [Réseau et firewall](docs/network.md)
+- [Séquence de boot](docs/boot-flow.md)
+- [Runbook](docs/runbook.md)
+- [Workflow FPGA](docs/fpga-workflow.md)
+- [Sécurité](docs/security.md)
+- [Dépannage](docs/troubleshooting.md)
+- [Décisions (ADR)](docs/adr/)
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).

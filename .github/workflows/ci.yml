@@ -1,0 +1,66 @@
+---
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: shell / YAML / Ansible
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            shellcheck dnsmasq-base gettext
+          python -m pip install --upgrade pip
+          python -m pip install yamllint ansible-core ansible-lint
+
+      - name: Render configuration
+        run: make render
+
+      - name: Validate dnsmasq configuration
+        run: dnsmasq --test -C build/pxe/dnsmasq.conf
+
+      - name: shellcheck
+        run: shellcheck -x scripts/*.sh scripts/lib/*.sh power/hook.example.sh
+
+      - name: yamllint
+        run: yamllint -c .yamllint ansible .github
+
+      - name: Ansible syntax check
+        run: |
+          ANSIBLE_CONFIG=ansible/ansible.cfg ansible-playbook \
+            --syntax-check -i build/ansible/hosts.yml ansible/playbooks/site.yml
+
+      - name: ansible-lint
+        run: ansible-lint ansible/
+
+      - name: Check for committed secrets
+        run: |
+          if git ls-files | grep -E '(^|/)(secrets|power/hook$|id_ed25519|authorized_keys)' ; then
+            echo "::error::secret material is tracked by git"
+            exit 1
+          fi
+          echo "no secret paths tracked"

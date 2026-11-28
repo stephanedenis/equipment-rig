@@ -1,0 +1,8 @@
+# Managed by equipment-rig.
+# FPGA programmers: give the `lab` user access without root.
+# plugdev membership is baked into the image; uaccess covers local consoles.
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1443", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="03fd", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2b3e", MODE="0660", GROUP="plugdev", TAG+="uaccess"

@@ -1,0 +1,16 @@
+
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  @RIG_NAME@ — diskless FPGA / accelerator lab node                  ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+
+  Root is read-only NFS with a tmpfs overlay: every reboot is a clean slate.
+  Persistent data lives in /var/lib/rig (NFS export on @LAB_IP@).
+  Vendor toolchains, bitstreams, build artefacts and logs go there.
+
+  Hauru is the boot, control and build server for this machine.
+  Documentation: equipment-rig/docs/runbook.md
+
+  Useful commands:
+    rig-info                 hardware / toolchain summary
+    sudo reboot              reset the node (wipes local changes)
+    ls /var/lib/rig          persistent artefacts

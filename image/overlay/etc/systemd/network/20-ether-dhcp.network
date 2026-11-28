@@ -1,0 +1,8 @@
+# Managed by equipment-rig — fallback for any wired NIC.
+
+[Match]
+Type=ether
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=no

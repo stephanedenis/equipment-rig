@@ -1,0 +1,16 @@
+# Managed by equipment-rig. Rendered from ansible/inventory/hosts.yml.in.
+# Direct `ansible-playbook` invocations should use the generated file:
+#   ANSIBLE_CONFIG=ansible/ansible.cfg ansible-playbook -i build/ansible/hosts.yml ...
+all:
+  children:
+    lab:
+      hosts:
+        ${RIG_NAME}:
+          ansible_host: ${RIG_IP}
+          ansible_port: ${SSH_PORT}
+          ansible_user: ${LAB_USER}
+      vars:
+        rig_name: ${RIG_NAME}
+        rig_ip: ${RIG_IP}
+        lab_domain: ${LAB_DOMAIN}
+        lab_server: ${LAB_IP}

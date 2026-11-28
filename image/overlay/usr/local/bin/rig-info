@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# rig-info — one-screen summary of the diskless lab node.
+# Installed in the image by equipment-rig; safe to run as any user.
+set -uo pipefail
+
+line() { printf '  %-12s %s\n' "$1" "$2"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+printf '\n%s — %s\n' "$(hostname 2>/dev/null || echo node)" "$(cat /etc/rig-release 2>/dev/null | tr '\n' ' ')"
+printf '%s\n' '--------------------------------------------------------------------'
+
+line "kernel"   "$(uname -r)"
+line "uptime"   "$(uptime -p 2>/dev/null | sed 's/^up //' || uptime)"
+line "root"     "$(findmnt -n -o SOURCE,FSTYPE,OPTIONS / 2>/dev/null | head -1)"
+if findmnt -n /var/lib/rig >/dev/null 2>&1; then
+    line "persist"  "$(findmnt -n -o SOURCE /var/lib/rig)"
+else
+    line "persist"  "not mounted (Hauru unreachable?)"
+fi
+line "cpu"      "$(awk -F: '/model name/ {gsub(/^ +/,"",$2); print $2; exit}' /proc/cpuinfo)"
+line "memory"   "$(free -h 2>/dev/null | awk '/^Mem:/ {print $2" total, "$7" available"}')"
+line "swap"     "$(free -h 2>/dev/null | awk '/^Swap:/ {print $2}') $(have zramctl && zramctl --noheadings -o NAME,ALGORITHM,DISKSIZE 2>/dev/null | head -1)"
+printf '\n  Network\n'
+ip -4 -brief address show scope global 2>/dev/null | sed 's/^/    /'
+line "gateway"  "$(ip -4 route show default 2>/dev/null | awk '{print $3; exit}')"
+
+printf '\n  FPGA toolchain\n'
+for tool in yosys nextpnr-ice40 nextpnr-ecp5 nextpnr-gowin openFPGALoader \
+            iverilog verilator ghdl openocd; do
+    if have "${tool}"; then
+        _ver="$("${tool}" --version 2>/dev/null | head -1 || true)"
+        [ -n "${_ver}" ] || _ver="installed ($(command -v "${tool}"))"
+        printf '    %-16s %s\n' "${tool}" "${_ver}"
+    else
+        printf '    %-16s missing\n' "${tool}"
+    fi
+done
+
+printf '\n  PCIe devices of interest\n'
+if have lspci; then
+    lspci -Dnn 2>/dev/null | grep -Ei 'fpga|xilinx|altera|accel|co-processor|ethernet|usb controller' | sed 's/^/    /'
+fi
+printf '\n'

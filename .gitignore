@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+target/
+
+# Generated at build time; contains a public key only, but it is machine-local.
+/image/keys/authorized_keys
+
+# Secrets and local overrides — never commit
+secrets/
+config/rig.local.env
+power/hook
+
+# Editors and OS noise
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.cache/

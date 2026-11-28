@@ -1,0 +1,13 @@
+---
+# Provisioning entry point. Run from the repository root:
+#
+#   make ansible
+#   make ansible ARGS='--check --diff'
+#
+# The node's root filesystem is ephemeral: changes made here vanish on reboot
+# unless they are also baked into image/ (which is the source of truth) or
+# written under /var/lib/rig (persistent NFS).
+- import_playbook: base.yml
+- import_playbook: toolchain.yml
+- import_playbook: security.yml
+- import_playbook: verify.yml

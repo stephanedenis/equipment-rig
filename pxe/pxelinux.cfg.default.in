@@ -1,0 +1,24 @@
+# Managed by equipment-rig. Rendered from pxe/pxelinux.cfg.default.in.
+# Fallback path: set BIOS_BOOTLOADER="pxelinux.0" in config/rig.env.
+# The iPXE menu is the primary boot path; keep both in sync when changing
+# kernel arguments.
+
+UI menu.c32
+DEFAULT lab
+PROMPT 1
+TIMEOUT 150
+MENU TITLE GW-B856D — diskless lab node (PXELINUX fallback)
+
+LABEL lab
+    MENU LABEL Ephemeral root (read-only NFS + tmpfs overlay)
+    KERNEL images/${IMAGE_NAME}/vmlinuz
+    APPEND initrd=images/${IMAGE_NAME}/initrd.img root=/dev/nfs nfsroot=${LAB_IP}:${IMAGE_ROOT}/${IMAGE_NAME}/rootfs,v3,tcp,ro,nolock ip=dhcp overlayroot=tmpfs net.ifnames=0 biosdevname=0 ${KERNEL_CONSOLE} panic=60
+
+LABEL debug
+    MENU LABEL Verbose boot, drop to initramfs shell
+    KERNEL images/${IMAGE_NAME}/vmlinuz
+    APPEND initrd=images/${IMAGE_NAME}/initrd.img root=/dev/nfs nfsroot=${LAB_IP}:${IMAGE_ROOT}/${IMAGE_NAME}/rootfs,v3,tcp,ro,nolock ip=dhcp overlayroot=tmpfs net.ifnames=0 biosdevname=0 rd.debug break=mount ${KERNEL_CONSOLE} panic=60
+
+LABEL local
+    MENU LABEL Boot local disk (should not exist on a diskless rig)
+    LOCALBOOT 0

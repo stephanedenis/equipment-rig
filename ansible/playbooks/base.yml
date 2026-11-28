@@ -1,0 +1,112 @@
+---
+- name: Base configuration of the diskless lab node
+  hosts: lab
+  become: true
+  gather_facts: true
+  tags: [base]
+
+  tasks:
+    - name: Check that / is the ephemeral overlay
+      ansible.builtin.assert:
+        that:
+          - root_fstype == 'overlay'
+        fail_msg: >-
+          / is mounted as {{ root_fstype }}, not overlayfs. This playbook
+          targets the diskless image built by this repository.
+        quiet: true
+      vars:
+        root_fstype: "{{ (ansible_mounts | selectattr('mount', 'equalto', '/') | first).fstype }}"
+
+    - name: Check the persistent NFS state mount
+      ansible.builtin.stat:
+        path: "{{ state_mount }}"
+      register: state_mount_stat
+
+    - name: Assert that the persistent state mount is available
+      ansible.builtin.assert:
+        that:
+          - state_mount_stat.stat.exists
+          - state_mount_stat.stat.isdir
+        fail_msg: >-
+          {{ state_mount }} is missing. Check the NFS export on Hauru
+          (`exportfs -v`) and `make doctor`.
+        quiet: true
+
+    - name: Create persistent working directories
+      ansible.builtin.file:
+        path: "{{ state_mount }}/{{ item }}"
+        state: directory
+        owner: "{{ lab_user }}"
+        group: "{{ lab_user }}"
+        mode: "0775"
+      loop:
+        - work
+        - artifacts
+        - logs
+        - tools
+        - tools/bin
+        - tools/share
+
+    - name: Install the Hauru public key for the lab user
+      ansible.builtin.copy:
+        dest: "/home/{{ lab_user }}/.ssh/authorized_keys"
+        content: "{{ lookup('file', lab_public_key_file) }}\n"
+        owner: "{{ lab_user }}"
+        group: "{{ lab_user }}"
+        mode: "0600"
+      when: lab_public_key_file is file
+
+    - name: Configure git for the lab account
+      ansible.builtin.copy:
+        dest: "/home/{{ lab_user }}/.gitconfig"
+        content: |
+          [user]
+              name = {{ git_user_name }}
+              email = {{ git_user_email }}
+          [init]
+              defaultBranch = main
+          [safe]
+              directory = {{ state_mount }}/work
+        owner: "{{ lab_user }}"
+        group: "{{ lab_user }}"
+        mode: "0644"
+
+    - name: Set the timezone symlink
+      ansible.builtin.file:
+        src: "/usr/share/zoneinfo/{{ timezone }}"
+        dest: /etc/localtime
+        state: link
+        force: true
+        follow: false
+
+    - name: Record the timezone name
+      ansible.builtin.copy:
+        content: "{{ timezone }}\n"
+        dest: /etc/timezone
+        mode: "0644"
+
+    - name: Install base packages if explicitly requested
+      ansible.builtin.apt:
+        name: "{{ node_packages }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      when: install_packages | bool
+
+    - name: Query installed base packages
+      ansible.builtin.command:
+        argv: [dpkg-query, "-W", "-f=${Status}", "{{ item }}"]
+      loop: "{{ node_packages }}"
+      register: dpkg_status
+      changed_when: false
+      failed_when: false
+
+    - name: Assert that the image contains the base packages
+      ansible.builtin.assert:
+        that:
+          - "'install ok installed' in item.stdout"
+        fail_msg: "{{ item.item }} is missing from the image; rebuild it with make image"
+        quiet: true
+      loop: "{{ dpkg_status.results }}"
+      loop_control:
+        label: "{{ item.item }}"

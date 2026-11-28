@@ -1,0 +1,57 @@
+---
+# Defaults shared by every lab node. Host-specific values (rig_name, rig_ip,
+# lab_domain, lab_server) come from the inventory rendered at build time.
+lab_user: lab
+lab_uid: 1100
+lab_gid: 1100
+state_mount: /var/lib/rig
+timezone: America/Toronto
+
+# Set to true only when Hauru NATs the lab segment and the node can reach
+# deb.debian.org. The image already contains everything below.
+install_packages: false
+
+git_user_name: "GW-B856D lab"
+git_user_email: "lab@gw-b856d.lab.rig"
+
+# Public half of secrets/id_ed25519_rig, resolved relative to the top-level
+# playbook (ansible/playbooks/site.yml).
+ansible_ssh_private_key_file: "{{ playbook_dir }}/../../secrets/id_ed25519_rig"
+lab_public_key_file: "{{ playbook_dir }}/../../secrets/id_ed25519_rig.pub"
+
+node_packages:
+  - openssh-server
+  - sudo
+  - nfs-common
+  - tmux
+  - htop
+  - git
+  - curl
+  - jq
+  - python3
+  - python3-venv
+  - build-essential
+  - yosys
+  - nextpnr-ice40
+  - nextpnr-ecp5
+  - nextpnr-gowin
+  - openfpgaloader
+  - iverilog
+  - verilator
+  - ghdl
+  - openocd
+  - picocom
+  - pciutils
+  - usbutils
+  - lm-sensors
+
+fpga_tools:
+  - yosys
+  - nextpnr-ice40
+  - nextpnr-ecp5
+  - nextpnr-gowin
+  - openFPGALoader
+  - iverilog
+  - verilator
+  - ghdl
+  - openocd

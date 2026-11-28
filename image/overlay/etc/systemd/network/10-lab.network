@@ -1,0 +1,10 @@
+# Managed by equipment-rig.
+# The kernel boots with net.ifnames=0, so the single lab NIC is eth0.
+# The Type=ether fallback file catches renamed/added interfaces.
+
+[Match]
+Name=eth0
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=no

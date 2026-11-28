@@ -1,0 +1,75 @@
+---
+- name: FPGA and accelerator toolchain
+  hosts: lab
+  become: true
+  gather_facts: false
+  tags: [toolchain]
+
+  tasks:
+    - name: Ensure the lab account is in the hardware groups
+      ansible.builtin.user:
+        name: "{{ lab_user }}"
+        groups: [plugdev, dialout, video]
+        append: true
+
+    - name: Create vendor toolchain directories on persistent storage
+      ansible.builtin.file:
+        path: "{{ state_mount }}/tools/{{ item }}"
+        state: directory
+        owner: "{{ lab_user }}"
+        group: "{{ lab_user }}"
+        mode: "0775"
+      loop:
+        - bin
+        - share
+        - xilinx
+        - intel
+        - gowin
+        - lattice
+
+    - name: Check the open-source toolchain
+      ansible.builtin.command:
+        argv: [sh, -c, "command -v '{{ item }}'"]
+      loop: "{{ fpga_tools }}"
+      register: tool_locations
+      changed_when: false
+      failed_when: false
+
+    - name: Assert that every FPGA tool is installed
+      ansible.builtin.assert:
+        that:
+          - item.rc == 0
+        fail_msg: "{{ item.item }} is missing from the image; rebuild it with make image"
+        quiet: true
+      loop: "{{ tool_locations.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Read tool versions
+      ansible.builtin.command:
+        argv: [sh, -c, "{{ item }} --version 2>&1 | head -1"]
+      loop: "{{ fpga_tools }}"
+      register: tool_versions
+      changed_when: false
+      failed_when: false
+
+    - name: Show tool versions
+      ansible.builtin.debug:
+        msg: "{{ item.item }}: {{ item.stdout }}"
+      loop: "{{ tool_versions.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Look for vendor toolchains on the persistent share
+      ansible.builtin.stat:
+        path: "{{ state_mount }}/tools/{{ item }}"
+      loop: [xilinx, intel, gowin]
+      register: vendor_dirs
+
+    - name: Report vendor toolchain availability
+      ansible.builtin.debug:
+        msg: >-
+          {{ item.item }}: {{ 'present' if item.stat.exists else 'not installed (optional)' }}
+      loop: "{{ vendor_dirs.results }}"
+      loop_control:
+        label: "{{ item.item }}"

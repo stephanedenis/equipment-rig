@@ -1,0 +1,7 @@
+---
+profile: min
+
+exclude_paths:
+  - build/
+  - experiments/template/
+  - .github/

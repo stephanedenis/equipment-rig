@@ -1,0 +1,4 @@
+# Resolve the `# shellcheck source=lib/common.sh` directives relative to the
+# script being checked, not the caller's working directory.
+source-path=SCRIPTDIR
+external-sources=true

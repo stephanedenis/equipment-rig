@@ -1,0 +1,8 @@
+# @PROJECT@ — iCE40 pin constraints.
+# These are placeholders. Replace with the pinout of the board connected to
+# the rig; a wrong pin assignment can damage the FPGA or the board.
+#
+# Example (iCEstick): clk = 21, LED0 = 99, no reset button -> tie rst_n high.
+set_io clk   21
+set_io rst_n 22
+set_io led   23

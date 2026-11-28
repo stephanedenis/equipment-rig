@@ -1,0 +1,10 @@
+# Managed by equipment-rig. Rendered from pxe/exports.in by `make render`.
+# Installed as /etc/exports.d/rig.exports on Hauru.
+#
+# - the image tree is read-only for the node;
+# - the per-node state directory is the only writable NFS surface;
+# - both are restricted to the isolated lab subnet;
+# - no_root_squash is required for a diskless root (see docs/security.md).
+
+${IMAGE_ROOT}  ${LAB_NET}(${NFS_IMAGE_OPTS},fsid=101)
+${STATE_ROOT}  ${LAB_NET}(${NFS_STATE_OPTS},fsid=102)

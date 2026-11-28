@@ -1,0 +1,55 @@
+---
+- name: Verify the node matches the GW-B856D lab profile
+  hosts: lab
+  become: true
+  gather_facts: true
+  tags: [verify]
+
+  tasks:
+    - name: Assert the ephemeral-root invariants
+      ansible.builtin.assert:
+        that:
+          - ansible_memtotal_mb >= 7600
+          - ansible_processor_vcpus == 2
+          - root_fstype == 'overlay'
+          - ansible_cmdline.overlayroot | default('') == 'tmpfs'
+        fail_msg: >-
+          The node does not match the diskless profile:
+          {{ ansible_memtotal_mb }} MiB RAM, {{ ansible_processor_vcpus }} vCPU,
+          root={{ root_fstype }}.
+        quiet: true
+      vars:
+        root_fstype: "{{ (ansible_mounts | selectattr('mount', 'equalto', '/') | first).fstype }}"
+
+    - name: Check the NFS state mount
+      ansible.builtin.command:
+        argv: [findmnt, "-n", "-o", "SOURCE,TARGET,FSTYPE", "{{ state_mount }}"]
+      register: state_mount_info
+      changed_when: false
+      failed_when: false
+
+    - name: Report the persistent mount
+      ansible.builtin.debug:
+        msg: >-
+          {{ state_mount_info.stdout if state_mount_info.rc == 0
+             else state_mount ~ ' is not mounted (Hauru unreachable?)' }}
+
+    - name: Collect PCIe devices
+      ansible.builtin.command:
+        argv: [lspci, -Dnn]
+      register: lspci
+      changed_when: false
+
+    - name: Show PCIe devices
+      ansible.builtin.debug:
+        msg: "{{ lspci.stdout_lines }}"
+
+    - name: Run rig-info
+      ansible.builtin.command:
+        argv: [rig-info]
+      register: rig_info
+      changed_when: false
+
+    - name: Show rig-info
+      ansible.builtin.debug:
+        msg: "{{ rig_info.stdout_lines }}"

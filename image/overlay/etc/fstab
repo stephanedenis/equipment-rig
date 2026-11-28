@@ -1,0 +1,5 @@
+# Managed by equipment-rig — root is NFS + tmpfs overlay.
+# Only /var/lib/rig survives a reboot: it is a per-node NFS export on Hauru.
+# The mount is optional so the node still boots when Hauru is unavailable.
+
+@LAB_IP@:/srv/rig/state/@RIG_NAME@  /var/lib/rig  nfs  nofail,noatime,vers=3,tcp,soft,timeo=100,retrans=2,nolock,_netdev,x-systemd.automount,x-systemd.idle-timeout=30min  0  0

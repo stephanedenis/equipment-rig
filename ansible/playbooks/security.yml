@@ -1,0 +1,93 @@
+---
+- name: SSH and privilege hardening
+  hosts: lab
+  become: true
+  gather_facts: false
+  tags: [security]
+
+  handlers:
+    - name: Restart SSH
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+
+    - name: Reload udev rules
+      ansible.builtin.command:
+        argv: [udevadm, control, "--reload-rules"]
+      changed_when: false
+
+    - name: Apply sysctl
+      ansible.builtin.command:
+        argv: [sysctl, "--system"]
+      changed_when: false
+
+  tasks:
+    - name: Deploy sshd hardening
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../image/overlay/etc/ssh/sshd_config.d/10-rig.conf"
+        dest: /etc/ssh/sshd_config.d/10-rig.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart SSH
+
+    - name: Deploy the passwordless-sudo policy
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../image/overlay/etc/sudoers.d/90-lab"
+        dest: /etc/sudoers.d/90-lab
+        owner: root
+        group: root
+        mode: "0440"
+
+    - name: Deploy udev rules for FPGA programmers
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../image/overlay/etc/udev/rules.d/99-rig-fpga.rules"
+        dest: /etc/udev/rules.d/99-rig-fpga.rules
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload udev rules
+
+    - name: Deploy resource limits for the lab account
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../image/overlay/etc/security/limits.d/90-rig.conf"
+        dest: /etc/security/limits.d/90-rig.conf
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Deploy kernel tuning
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../image/overlay/etc/sysctl.d/90-rig-node.conf"
+        dest: /etc/sysctl.d/90-rig-node.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Apply sysctl
+
+    - name: Validate sshd configuration
+      ansible.builtin.command:
+        argv: [sshd, "-t"]
+      changed_when: false
+
+    - name: Lock the root and lab passwords
+      ansible.builtin.command:
+        argv: [passwd, "-l", "{{ item }}"]
+      loop: [root, "{{ lab_user }}"]
+      changed_when: false
+      failed_when: false
+
+    - name: Check effective sshd authentication settings
+      ansible.builtin.command:
+        argv: [sshd, "-T"]
+      register: sshd_effective
+      changed_when: false
+
+    - name: Assert key-only SSH for the lab account
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in sshd_effective.stdout"
+          - "'permitrootlogin no' in sshd_effective.stdout"
+          - "'allowusers lab' in sshd_effective.stdout"
+        fail_msg: "sshd is not enforcing key-only access"
+        quiet: true

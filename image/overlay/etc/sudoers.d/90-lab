@@ -1,0 +1,5 @@
+# Managed by equipment-rig.
+# The lab node is single-user, isolated and reboot-clean. Passwordless sudo is
+# a deliberate trade-off so Ansible and experiments never block on a TTY.
+Defaults:lab !lecture
+lab ALL=(ALL) NOPASSWD:ALL

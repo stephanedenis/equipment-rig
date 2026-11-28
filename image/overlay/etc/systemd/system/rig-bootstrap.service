@@ -1,0 +1,14 @@
+[Unit]
+Description=Write ephemeral /etc/hosts and /etc/resolv.conf
+Documentation=file:/usr/local/sbin/rig-bootstrap
+Before=network-pre.target systemd-networkd.service ssh.service
+Wants=network-pre.target
+ConditionPathIsReadWrite=/etc
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rig-bootstrap
+
+[Install]
+WantedBy=sysinit.target

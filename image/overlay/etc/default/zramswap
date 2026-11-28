@@ -1,0 +1,6 @@
+# Managed by equipment-rig.
+# 8 GB of RAM, no swap device: zram gives the overlay some headroom before the
+# OOM killer gets involved. 25% of RAM, compressed with zstd.
+ALGO=zstd
+PERCENT=25
+PRIORITY=100
