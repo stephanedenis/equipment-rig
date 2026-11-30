@@ -107,9 +107,17 @@ run install -d -m 0755 "${RIG_ROOT}" "${TFTP_ROOT}" "${IMAGE_ROOT}" "${STATE_ROO
 run install -d -m 0755 "${IMAGE_ROOT}/${IMAGE_NAME}" "${TFTP_ROOT}/images/${IMAGE_NAME}"
 run install -d -m 0770 "${STATE_ROOT}/${RIG_NAME}"
 run chown "${LAB_UID}:${LAB_GID}" "${STATE_ROOT}/${RIG_NAME}"
-run install -d -m 0755 -o dnsmasq -g dnsmasq /var/lib/dnsmasq
-if [ "${DRY_RUN}" -eq 0 ] && [ ! -f /var/lib/dnsmasq/dnsmasq.leases ]; then
-    install -o dnsmasq -g dnsmasq -m 0644 /dev/null /var/lib/dnsmasq/dnsmasq.leases
+run install -d -m 0755 -o root -g root /var/lib/dnsmasq
+if [ "${DRY_RUN}" -eq 0 ]; then
+    if [ ! -f /var/lib/dnsmasq/dnsmasq.leases ]; then
+        install -o root -g root -m 0644 /dev/null /var/lib/dnsmasq/dnsmasq.leases
+    fi
+    # root ouvre le lease file avant d'abandonner ses privilèges ; s'il
+    # appartient à dnsmasq, root a besoin de CAP_DAC_OVERRIDE, que la
+    # politique SELinux dnsmasq_t refuse. Le fichier doit rester root:root.
+    chown root:root /var/lib/dnsmasq /var/lib/dnsmasq/dnsmasq.leases
+    chmod 0755 /var/lib/dnsmasq
+    chmod 0644 /var/lib/dnsmasq/dnsmasq.leases
 fi
 # SELinux : un dossier créé par `install -d` reste en var_lib_t, ce qui empêche
 # dnsmasq d'y écrire son lease file. Le type attendu par la politique est
@@ -276,6 +284,11 @@ fi
 if [ "${DRY_RUN}" -eq 0 ]; then
     find "${TFTP_ROOT}" -type d -exec chmod 0755 {} +
     find "${TFTP_ROOT}" -type f -exec chmod 0644 {} +
+    # dnsmasq_t ne peut pas lire le type générique var_t : le root TFTP doit
+    # être étiqueté tftpdir_t (la politique SELinux l'autorise en lecture).
+    if command -v chcon >/dev/null 2>&1; then
+        chcon -R -t tftpdir_t "${TFTP_ROOT}" 2>/dev/null || true
+    fi
 fi
 
 if [ ! -f "${TFTP_ROOT}/images/${IMAGE_NAME}/vmlinuz" ]; then

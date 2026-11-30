@@ -74,6 +74,10 @@ chmod 0444 "${TARGET}/etc/machine-id"
 # --- boot files ------------------------------------------------------------
 install -m 0644 "${BUILD_DIR}/images/${IMAGE_NAME}/boot/vmlinuz"    "${TFTP_ROOT}/images/${IMAGE_NAME}/vmlinuz"
 install -m 0644 "${BUILD_DIR}/images/${IMAGE_NAME}/boot/initrd.img" "${TFTP_ROOT}/images/${IMAGE_NAME}/initrd.img"
+# SELinux : dnsmasq_t lit le TFTP uniquement sous le type tftpdir_t.
+if command -v chcon >/dev/null 2>&1; then
+    chcon -R -t tftpdir_t "${TFTP_ROOT}" 2>/dev/null || true
+fi
 
 # --- rendered boot menu (if `make render` has run) -------------------------
 if [ -f "${BUILD_DIR}/tftp/menu.ipxe" ]; then
@@ -92,6 +96,13 @@ for dir in tools work artifacts logs; do
 done
 install -d -m 0775 "${STATE}/tools/bin"
 chown -R "${LAB_UID}:${LAB_GID}" "${STATE}"
+
+# --- SELinux: exported trees ------------------------------------------------
+# nfsd_t lit public_content_t ; l'état inscriptible reste public_content_rw_t.
+if command -v chcon >/dev/null 2>&1; then
+    chcon -R -t public_content_t "${IMAGE_ROOT}" 2>/dev/null || true
+    chcon -R -t public_content_rw_t "${STATE_ROOT}" 2>/dev/null || true
+fi
 
 # --- sanity checks ---------------------------------------------------------
 [ -x "${TARGET}/usr/bin/ssh" ]                 || die "published rootfs has no sshd"
