@@ -268,6 +268,7 @@ find_ipxe() {
 
 UNDIONLY="$(find_ipxe undionly.kpxe)"
 IPXE_EFI="$(find_ipxe ipxe.efi)"
+[ -n "${IPXE_EFI}" ] || IPXE_EFI="$(find_ipxe ipxe-x86_64.efi)"
 [ -n "${IPXE_EFI}" ] || IPXE_EFI="$(find_ipxe snponly.efi)"
 
 if [ -n "${UNDIONLY}" ]; then

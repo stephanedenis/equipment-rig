@@ -75,8 +75,11 @@ systemctl is-active --quiet dnsmasq && pass "dnsmasq running" || warnc "dnsmasq 
 systemctl is-active --quiet nfs-server && pass "nfs-server running" || warnc "nfs-server not running"
 ss -lun 2>/dev/null | grep -q "${LAB_IP}:69" && pass "TFTP listening on ${LAB_IP}:69" \
     || warnc "TFTP not listening on ${LAB_IP}:69"
-ss -lun 2>/dev/null | grep -q "${LAB_IP}:67" && pass "DHCP listening on ${LAB_IP}:67" \
-    || warnc "DHCP not listening on ${LAB_IP}:67"
+# dnsmasq lie le DHCP sur 0.0.0.0%<iface>:67 (bind-dynamic), pas sur
+# l'adresse 10.42.0.1:67 : accepter les deux formes.
+ss -lun 2>/dev/null | grep -qE "(${LAB_IP}|0\.0\.0\.0%${LAB_IFACE}):67" \
+    && pass "DHCP listening on ${LAB_IFACE}:67" \
+    || warnc "DHCP not listening on ${LAB_IFACE}:67"
 
 if [ -f /etc/exports.d/rig.exports ]; then
     pass "/etc/exports.d/rig.exports present"
