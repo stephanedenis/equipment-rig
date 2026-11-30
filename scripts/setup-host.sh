@@ -200,7 +200,13 @@ elif [ "${ENABLE_NAT}" != "1" ]; then
         run firewall-cmd --permanent --delete-policy=rig-lab-forward
     fi
 fi
-run firewall-cmd --reload
+# firewalld 2.5.2 (openSUSE) refuse de recharger ses politiques par défaut :
+# « Policy 'gateway-dmz-to-HOST': name has 19 chars, max is 18 ». Les règles
+# permanentes sont déjà écrites et la zone runtime de l'interface lab est
+# appliquée ; on continue sans reload plutôt que d'abandonner tout le setup.
+if ! run firewall-cmd --reload; then
+    warn "firewall-cmd --reload a échoué (bug firewalld 2.5.2 sur les noms de politiques) ; poursuite sans reload"
+fi
 
 # ---------------------------------------------------------------------------
 # 6. dnsmasq + NFS exports
