@@ -111,6 +111,15 @@ run install -d -m 0755 -o dnsmasq -g dnsmasq /var/lib/dnsmasq
 if [ "${DRY_RUN}" -eq 0 ] && [ ! -f /var/lib/dnsmasq/dnsmasq.leases ]; then
     install -o dnsmasq -g dnsmasq -m 0644 /dev/null /var/lib/dnsmasq/dnsmasq.leases
 fi
+# SELinux : un dossier créé par `install -d` reste en var_lib_t, ce qui empêche
+# dnsmasq d'y écrire son lease file. Le type attendu par la politique est
+# dnsmasq_lease_t (voir /etc/selinux/targeted/contexts/files/file_contexts).
+if command -v chcon >/dev/null 2>&1; then
+    run chcon -t dnsmasq_lease_t /var/lib/dnsmasq 2>/dev/null || true
+    if [ -f /var/lib/dnsmasq/dnsmasq.leases ]; then
+        run chcon -t dnsmasq_lease_t /var/lib/dnsmasq/dnsmasq.leases 2>/dev/null || true
+    fi
+fi
 
 # ---------------------------------------------------------------------------
 # 3. Dedicated lab interface (NetworkManager, then iproute2 fallback)
