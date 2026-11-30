@@ -6,7 +6,7 @@
 
 ## Contexte
 
-Hauru a deux NIC : `enp0s25` (I217-LM, LAN maison) et `enp6s0` (I210, add-in).
+Hauru a deux NIC **intégrées** : `enp0s25` (I217-LM, « Integrated NIC », LAN maison) et `enp6s0` (I210, « Integrated NIC 2 », segment lab).
 La box `192.168.1.1` fait déjà du DHCP sur le LAN. Le rig doit démarrer en PXE
 et consommer du TFTP/NFS, sans perturber la maison.
 
