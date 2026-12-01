@@ -278,17 +278,25 @@ Le slot occupé par le NIC est un excellent repère : c'est très probablement
 **PEG0**, donc le slot CPU à utiliser en priorité pour une carte x16 après
 déplacement du NIC.
 
-### 6.6 Cartes présentes
+### 6.6 Cartes présentes et cartes cibles
 
 Au moment de la collecte : **aucune carte FPGA, GPU ou accélérateur** n'est
 énumérée. Seul le NIC est présent. Si des cartes sont physiquement installées
 mais absentes de `lspci`, suspecter :
 
-- alimentation auxiliaire absente (les slots de minage ont souvent des
-  connecteurs Molex/PCIe dédiés) ;
 - carte mal enfoncée ou riser x1 défectueux ;
-- port racine désactivé par le BIOS quand le slot est vide ;
+- port PEG/PCH désactivé par le BIOS quand le slot est vide ;
+- bifurcation PEG incompatible ;
+- Above 4G insuffisant pour les BAR ;
 - carte en panne.
+
+**Cartes cibles** : Microsoft **Storey Peak** `X930613-001` (Stratix V,
+2 Hard IP PCIe Gen3 x8, 4 Go DDR3, 2× QSFP+). Elles ont été testées par
+l'utilisateur dans les **4 derniers slots** (PCH x1) → pas de démarrage. Ces
+cartes ont besoin de **ports CPU PEG x8** ; les slots PCH x1 ne conviennent pas.
+Quatre cartes ne peuvent pas tenir sur les 3 ports PEG : il faut un riser
+**PLX PEX8747** ou un second hôte. Voir
+[`stratix-pcie.md`](stratix-pcie.md).
 
 ### 6.7 Procédure pour cartographier les 8 slots
 

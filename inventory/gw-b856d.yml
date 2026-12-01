@@ -137,6 +137,7 @@ pcie:
   pch_lanes: 8
   pch_generation: 2.0
   switches: []
+  hotplug: false
   bifurcation_observed: false
   physical_slots: 8
   physical_slot_form: "x16 mécanique (constat visuel)"
@@ -257,6 +258,16 @@ pcie:
       behind: PEG0
       link: "x1 2.5GT/s"
       note: "carte x1 dans le slot CPU ou NIC soudé routé sur PEG0 ; à vérifier visuellement"
+  known_cards:
+    - name: "Microsoft Storey Peak X930613-001"
+      fpga: "Stratix V GS 5SGSKF40I3LNAC"
+      pcie: "connecteur x16, 2 Hard IP Gen3 x8 (bifurcation x8x8)"
+      link_without_bifurcation: "un endpoint x8"
+      memory: "4 Go DDR3 ECC"
+      network: "2× QSFP+ 40G"
+      power: "alimentée par le slot x16 (75 W), pas de connecteur auxiliaire dans le BOM"
+      hotplug: false
+      slots: "ports CPU PEG uniquement ; 4 cartes nécessitent un riser PLX PEX8747"
 
 storage:
   disks: []
@@ -373,6 +384,8 @@ limitations:
   - "3 slots CPU PEG + 5 slots PCH x1 ; 5 seulement décrits par le SMBIOS."
   - "Les 3 slots CPU partagent 16 lanes : impossible d'avoir 3× x16 simultanément."
   - "Le NIC derrière PEG0 occupe probablement le slot CPU le plus large."
+  - "Hot-plug PCIe non supporté : SltCap HotPlug-/PwrCtrl-/MRL-, pas de pciehp."
+  - "Les Storey Peak sont x8 ; 4 cartes dans les slots PCH x1 ne démarrent pas ; 4 cartes = riser PLX."
   - "RTC initial 2009-01-01 ; réglé le 2026-12-01 ; pile CR2032 suspecte."
   - "Horloge du rig non fiable (pas de RTC/NTP stable)."
 

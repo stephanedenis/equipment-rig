@@ -1,33 +1,44 @@
 # Carte Stratix dans le rig — réglages BIOS et diagnostic
 
-> État au 2026-12-01 : une carte Stratix installée dans un slot PCIe empêche le
-> rig de démarrer (écran noir). La carte n'est pas encore identifiée précisément
-> dans l'inventaire : **noter le modèle exact, la révision et les connecteurs
-> d'alimentation** avant de continuer.
+> **Carte identifiée** : Microsoft **Storey Peak** `X930613-001` (Catapult v2),
+> FPGA Stratix V GS `5SGSKF40I3LNAC`, connecteur PCIe x16, **2 Hard IP Gen3 x8**
+> (voies 0-7 et 8-15), 4 Go DDR3 ECC, 2× QSFP+ 40G, refroidissement actif.
+> Un seul endpoint x8 est visible sans bifurcation x8x8 ; la carte est
+> **alimentée par le slot** (pas de connecteur auxiliaire dans le BOM).
+> Références locales : `~/GitHub/FPGA-Stratix-V/docs/carte-storey-peak.md`
+> et [ruurdk/storey-peak](https://github.com/ruurdk/storey-peak).
+>
+> **État** : 4 cartes avaient été installées dans les **4 derniers slots** (les
+> 5 slots PCH x1, loin du CPU) → pas de démarrage. Ces cartes ont besoin de
+> ports **CPU PEG x8**, pas de PCH x1.
 >
 > Le PCB montre **3 slots CPU** près du socket (beaucoup de pistes) et **5 slots
 > PCH x1** plus éloignés. Les 3 slots CPU partagent les **16 lanes du CPU** :
 > ils ne peuvent pas être x16 tous les trois. Le BIOS choisit la répartition
 > (`x16`, `x8/x8` ou `x8/x4/x4`). Voir
 > [`hardware.md`](hardware.md#64-les-8-slots--3-cpu-peg--5-pch-x1).
+>
+> **Hot-plug : non supporté sur cette carte mère.** `PEG0` expose
+> `SltCap HotPlug- PwrCtrl- MRL-`, `/sys/bus/pci/slots` est vide et aucun
+> module `pciehp` n'est chargé. Une insertion à chaud n'est pas sûre : couper
+> l'alimentation et insérer **hors tension**.
 
 ## 1. Avant d'insérer la carte
 
-- [ ] Modèle exact de la carte Stratix (Stratix V, Stratix 10, PAC, carte
-      tierce…), révision, consommation, connecteurs d'alimentation
-      auxiliaire (6/8 broches, 12 V).
-- [ ] Alimentation auxiliaire **branchée** ; PSU assez puissante et rail 12 V
-      stable. Le slot PEG0 est limité à **75 W** ; une carte haut de gamme a
-      souvent besoin de 150–300 W via connecteurs PCIe.
-- [ ] Carte dans un **slot CPU** (près du socket), de préférence celui qui est
-      câblé sur **PEG0/J6B2** (le slot le plus large), pas dans un slot PCH x1.
-- [ ] Repérer le slot CPU occupé par le NIC : c'est très probablement `PEG0`.
-      Le déplacer vers un slot PCH x1 et **retester le PXE** avant d'installer
-      la carte.
+- [ ] Carte **Storey Peak** : pas de connecteur d'alimentation auxiliaire dans
+      le BOM ; elle est alimentée par le slot x16 (limite 75 W). Vérifier la
+      puissance de la PSU si plusieurs cartes sont prévues.
+- [ ] **Couper l'alimentation** avant insertion : pas de hot-plug sur cette
+      carte mère.
+- [ ] **Premier choix : slot CPU `PEG0/J6B2`**, celui qui est actuellement
+      occupé par le NIC. Déplacer le NIC vers un slot PCH x1 et **retester le
+      PXE** avant d'installer la carte.
+- [ ] **Solution de repli** : deuxième slot CPU (`PEG1`), avec le BIOS en
+      **x8/x8** ; le NIC reste sur PEG0 et le PXE n'est pas déplacé.
 - [ ] Écran branché sur la **sortie iGPU** de la carte mère, pas sur une
       hypothétique sortie de la carte Stratix.
 - [ ] Pas de riser USB x1 : une carte Stratix se branche **directement** dans
-      le slot x16, avec son alimentation auxiliaire.
+      un slot CPU x16.
 - [ ] Sauvegarder les réglages BIOS actuels (photo/notes) avant modification.
 
 ## 2. Réglages BIOS prioritaires
@@ -67,14 +78,27 @@ dans `Advanced`, `Chipset`, `PCI Subsystem Settings`, `PEG Port Configuration`,
 | x8/x8 | x8 | x8 | désactivé |
 | x8/x4/x4 | x8 | x4 | x4 |
 
-- Pour **une seule carte x16** (Stratix) : `PEG0 = x16`, `PEG1 = PEG2 =
-  Disabled`, carte dans le slot **PEG0** (le plus large, près du CPU).
-- Si la carte est x8 ou x4, on peut utiliser `x8/x8` ou `x8/x4/x4`, mais la
-  carte doit être dans le slot correspondant au port activé.
+- **Storey Peak est une carte x8** (un Hard IP par endpoint). Elle peut donc
+  fonctionner dans un slot x16 : le lien négociera x8.
+- Pour **une seule carte** : `PEG0 = x16`, `PEG1 = PEG2 = Disabled`, carte dans
+  le slot **PEG0** (le plus large, près du CPU). Le lien sera x8.
+- **Repli sans déplacer le NIC** : carte dans le **deuxième slot CPU** (PEG1),
+  BIOS en **x8/x8** (`PEG0 = x8`, `PEG1 = x8`, `PEG2 = Disabled`). Le NIC reste
+  sur PEG0 en x1.
+- **Deux cartes** : x8/x8 dans les slots CPU 1 et 2 (une carte par slot).
+- **Trois cartes** : x8/x4/x4 ; la troisième tombe en x4, ce qui peut être
+  insuffisant pour la Storey Peak.
+- **Quatre cartes** : impossible directement sur les 3 ports PEG. Il faut un
+  **riser PLX PEX8747** (x16 amont → plusieurs x8) ou un second hôte. Les 5
+  slots PCH x1 ne conviennent pas : c'est l'erreur des 4 cartes dans les
+  derniers slots.
+- **Bifurcation x8x8** : nécessaire pour voir les **deux** Hard IP d'une même
+  carte. Sans elle, un seul endpoint x8 est visible, ce qui suffit pour le flux
+  NIPADA actuel.
 - Ne pas activer PEG1/PEG2 sans besoin : ils consomment des lanes et peuvent
   empêcher PEG0 d'être x16.
 - `PEG0 Link Width` doit rester **Auto/x16** ; ne pas forcer x1/x4/x8.
-- `PEG0 Bifurcation` doit rester **x16** pour une carte x16.
+- `PEG0 Bifurcation` doit rester **x16** pour une carte seule.
 
 ## 3. Arbre de diagnostic « écran noir »
 
@@ -82,7 +106,8 @@ dans `Advanced`, `Chipset`, `PCI Subsystem Settings`, `PEG Port Configuration`,
 
 1. Couper l'alimentation, retirer la carte, démarrer sans elle : le rig doit
    booter en PXE. Si ce n'est pas le cas, le problème n'est pas la carte.
-2. Vérifier l'**alimentation auxiliaire** de la carte et la puissance de la PSU.
+2. Vérifier la **puissance de la PSU** et l'alimentation par le slot (la Storey
+   Peak n'a pas de connecteur auxiliaire dans le BOM ; 75 W max par slot).
 3. Remettre la carte dans **PEG0**, bien enfoncée, sans riser.
 4. Effacer le CMOS (cavalier/pile) si le POST reste bloqué ; reconfigurer le
    PXE et Above 4G.
@@ -141,6 +166,22 @@ Pour une carte FPGA, la présence PCIe ne suffit pas : il faut ensuite le
 driver/outil constructeur (OpenCL, XRT, `openFPGALoader`, etc.) et le bitstream
 adapté. Ces outils ne sont pas dans l'image de base ; les installer dans
 `/var/lib/rig/tools`.
+
+### 4.1 Insertion à chaud : non
+
+La carte mère **ne supporte pas le hot-plug PCIe** :
+
+```text
+PEG0 : SltCap HotPlug- PwrCtrl- MRL- Surprise-
+/sys/bus/pci/slots : vide
+modules pciehp : absents
+```
+
+Même si la carte Storey Peak possède un contrôleur hot-swap 12 V, le slot hôte
+n'a ni commande de puissance, ni signal de présence, ni contrôleur hot-plug.
+**Insérer une carte sous tension est risqué** (arc électrique, carte non
+énumérée, BIOS qui se bloque). Toujours couper l'alimentation, insérer, puis
+rallumer.
 
 ## 5. SATA et USB 3.0
 
