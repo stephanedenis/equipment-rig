@@ -268,6 +268,7 @@ pcie:
       power: "alimentée par le slot x16 (75 W), pas de connecteur auxiliaire dans le BOM"
       hotplug: false
       slots: "ports CPU PEG uniquement ; 4 cartes nécessitent un riser PLX PEX8747"
+      x1_reprogramming: "possible via un nouveau bitstream Hard IP x1 (pas un strap) ; ~1 Go/s ; test préalable du down-training d'usine conseillé"
 
 storage:
   disks: []

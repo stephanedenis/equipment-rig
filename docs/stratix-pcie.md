@@ -237,7 +237,68 @@ date -u -Is
   service de l'image écrase l'heure : chercher `systemd-timesyncd`,
   `fake-hwclock` ou un fichier d'horodatage sur la racine NFS.
 
-## 7. Références utiles
+## 7. Peut-on reprogrammer les cartes en x1 ?
+
+**Techniquement oui, mais ce n'est pas un réglage de strap ni un simple
+bitstream « x1 » à flasher.** La largeur PCIe est fixée par la configuration du
+**Hard IP PCIe dans le bitstream FPGA**, pas par un cavalier ou un registre
+d'EEPROM :
+
+- le bitstream d'usine de la Storey Peak configure **2 Hard IP Gen3 x8** ;
+- pour faire du x1, il faut un **nouveau design Quartus Standard 21.1** avec le
+  Hard IP paramétré sur **1 lane**, puis réintégrer le design NIPADA, la DDR3,
+  les QSFP, etc. ;
+- il faut recompiler, programmer la flash de configuration (25Q256A) ou le FPGA
+  par JTAG/FT232H, **après sauvegarde du firmware d'usine** ;
+- le Hard IP Stratix V est paramétrable en x1/x2/x4/x8, mais il faut vérifier
+  que le wrapper Microsoft et le ref design permettent bien un lien x1 sur la
+  lane 0 du connecteur.
+
+### À tester avant de reprogrammer
+
+1. Mettre **une seule** carte dans un slot **PCH x1** (les 5 derniers slots).
+2. Activer **Above 4G Decoding**, `Primary Display = IGFX`, et éventuellement
+   désactiver l'Option ROM PCIe.
+3. Démarrer et regarder :
+
+   ```sh
+   lspci -Dnn | grep -i 1414
+   sudo lspci -vv -s <bus>:00.0 | grep -E 'LnkCap|LnkSta'
+   ```
+
+Si la carte apparaît en **x1**, le Hard IP d'usine accepte le down-training :
+**inutile de reprogrammer**. Si elle n'apparaît pas, le bitstream x8 ne sait
+probablement pas fonctionner en x1 ; il faut alors un bitstream x1 ou un autre
+host.
+
+### Les limites du x1
+
+- **Bande passante** : Gen3 x1 ≈ **1 Go/s** utile, contre **6,5 Go/s** pour un
+  x8 (un Hard IP). On perd ~6×.
+- **Alimentation** : la carte est alimentée par le slot (pas d'auxiliaire dans
+  le BOM). Un slot x1 est spécifié **25 W**, alors qu'un slot x16 peut fournir
+  **75 W**. Reprogrammer en x1 ne change pas la consommation : 4 cartes
+  peuvent toujours dépasser ce que les slots PCH peuvent fournir. Vérifier le
+  câblage 12 V/Molex des slots de la carte de minage.
+- **BIOS** : Above 4G reste nécessaire (4 BAR de 256 Mo), et les ports PCH
+  doivent être activés.
+
+### Comparaison des options
+
+| Option | Cartes | Bande passante | Effort |
+|---|---|---|---|
+| 3 slots CPU PEG directs | 3 max | x8 + x8 + x4 | réglages BIOS PEG |
+| Riser **PLX PEX8747** dans PEG0 x16 | 4 | 4 endpoints x8, partagés sur l'upstream x16 | achat du riser, alimentation |
+| Reprogrammation x1 | 4 | 4× ~1 Go/s | nouveau bitstream + flash des 4 cartes |
+| Bitstream x8 d'usine dans slot PCH x1 | 4 | x1 si down-training | à tester, pas garanti |
+
+**Recommandation** : pour 4 cartes, le **riser PLX PEX8747** est plus simple et
+conserve le x8 ; la reprogrammation x1 n'a de sens que si le débit x1 suffit et
+si l'alimentation des slots PCH est vérifiée. Dans tous les cas, **commencer par
+une seule carte** dans PEG0 et valider l'énumération avant de toucher aux
+bitstreams.
+
+## 8. Références utiles
 
 - [`hardware.md`](hardware.md) — inventaire complet, topologie PCIe.
 - [`runbook.md`](runbook.md) — exploitation du rig.
