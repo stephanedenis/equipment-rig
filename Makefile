@@ -57,8 +57,12 @@ leases: ## Show DHCP leases on the lab segment
 status: ## Ping and query the rig
 	@$(SCRIPTS)/rigctl.sh status
 
-ssh: ## Open a shell on the rig (CMD='rig-info' for one command)
-	@$(SCRIPTS)/rigctl.sh ssh $(CMD)
+ssh: ## Open a shell on the rig (CMD='rig-info; df -h' for one command)
+	@if [ -n "$(CMD)" ]; then \
+		$(SCRIPTS)/rigctl.sh ssh "$(CMD)"; \
+	else \
+		$(SCRIPTS)/rigctl.sh ssh; \
+	fi
 
 logs: ## Show the rig boot log (LINES=120)
 	@$(SCRIPTS)/rigctl.sh logs $(LINES)

@@ -20,6 +20,7 @@ SSH_OPTS=(
     -o ConnectTimeout=5
     -o ServerAliveInterval=15
     -o LogLevel=ERROR
+    -o BatchMode=yes
     -p "${SSH_PORT}"
 )
 
@@ -36,8 +37,16 @@ ping_node() {
 
 ssh_node() {
     need_key
+    # -n : ne pas laisser ssh attendre stdin pour une commande non interactive
+    # (make status se bloquait après le ping sans cette option).
     # shellcheck disable=SC2029  # remote command is expanded server-side on purpose
-    ssh "${SSH_OPTS[@]}" "${TARGET}" "$@"
+    ssh "${SSH_OPTS[@]}" -n "${TARGET}" "$@"
+}
+
+ssh_probe() {
+    # Une commande qui ne produit aucune sortie (true, :) laisse parfois le
+    # canal SSH ouvert sur ce noeud NFS ; echo force un aller-retour de données.
+    ssh_node 'echo ok >/dev/null'
 }
 
 power_hook() {
@@ -73,7 +82,7 @@ case "${action}" in
         else
             warn "${RIG_NAME} does not answer ping (${RIG_IP}) — off, still booting, or firewalled"
         fi
-        if [ -r "${KEY}" ] && ssh_node true 2>/dev/null; then
+        if [ -r "${KEY}" ] && ssh_probe 2>/dev/null; then
             printf '\n'
             ssh_node 'rig-info 2>/dev/null || (hostname; uptime; ip -4 -brief addr)'
         else
@@ -100,7 +109,7 @@ case "${action}" in
         info "waiting up to ${timeout}s for ${RIG_NAME} to accept SSH"
         deadline=$((SECONDS + timeout))
         while [ ${SECONDS} -lt ${deadline} ]; do
-            if [ -r "${KEY}" ] && ssh_node true 2>/dev/null; then
+            if [ -r "${KEY}" ] && ssh_probe 2>/dev/null; then
                 ok "${RIG_NAME} is up"
                 exit 0
             fi
