@@ -3,3 +3,7 @@
 # The mount is optional so the node still boots when Hauru is unavailable.
 
 @LAB_IP@:/srv/rig/state/@RIG_NAME@  /var/lib/rig  nfs  nofail,noatime,vers=3,tcp,soft,timeo=100,retrans=2,nolock,_netdev,x-systemd.automount,x-systemd.idle-timeout=30min  0  0
+
+# Scratch RAM du nœud : 2 Go au-dessus de l'état NFS, perdu au reboot.
+# Les artefacts persistants restent dans /var/lib/rig/{artifacts,logs,tools}.
+tmpfs /var/lib/rig/work tmpfs size=2G,mode=1777,nosuid,nodev,nofail,x-systemd.requires-mounts-for=/var/lib/rig 0 0
