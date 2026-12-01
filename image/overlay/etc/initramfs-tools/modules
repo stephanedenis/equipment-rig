@@ -1,5 +1,0 @@
-# Managed by equipment-rig.
-# Chargé très tôt dans l'initramfs : overlayroot doit voir « overlay » dans
-# /proc/filesystems avant de chercher le driver. Sans cela, le module est
-# chargé trop tard et le script échoue avec « no 'overlay' in /proc/filesystems ».
-overlay
