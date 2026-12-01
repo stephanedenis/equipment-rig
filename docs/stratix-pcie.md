@@ -273,8 +273,10 @@ host.
 
 ### Les limites du x1
 
-- **Bande passante** : Gen3 x1 ≈ **1 Go/s** utile, contre **6,5 Go/s** pour un
-  x8 (un Hard IP). On perd ~6×.
+- **Bande passante** : sur le **PCH B85 (Gen2)**, un slot x1 plafonne à
+  **~500 Mo/s** utiles ; sur PEG0 (CPU Gen3), un lien x1 atteindrait ~1 Go/s.
+  Un x8 Gen3 mesure ~6,5 Go/s. Les 4 cartes dans les slots PCH x1 partagent
+  donc un budget nettement plus faible.
 - **Alimentation** : la carte est alimentée par le slot (pas d'auxiliaire dans
   le BOM). Un slot x1 est spécifié **25 W**, alors qu'un slot x16 peut fournir
   **75 W**. Reprogrammer en x1 ne change pas la consommation : 4 cartes
@@ -289,7 +291,7 @@ host.
 |---|---|---|---|
 | 3 slots CPU PEG directs | 3 max | x8 + x8 + x4 | réglages BIOS PEG |
 | Riser **PLX PEX8747** dans PEG0 x16 | 4 | 4 endpoints x8, partagés sur l'upstream x16 | achat du riser, alimentation |
-| Reprogrammation x1 | 4 | 4× ~1 Go/s | nouveau bitstream + flash des 4 cartes |
+| Reprogrammation x1 | 4 | 4× ~500 Mo/s (Gen2 PCH) | nouveau bitstream + flash des 4 cartes |
 | Bitstream x8 d'usine dans slot PCH x1 | 4 | x1 si down-training | à tester, pas garanti |
 
 **Recommandation** : pour 4 cartes, le **riser PLX PEX8747** est plus simple et
@@ -297,6 +299,9 @@ conserve le x8 ; la reprogrammation x1 n'a de sens que si le débit x1 suffit et
 si l'alimentation des slots PCH est vérifiée. Dans tous les cas, **commencer par
 une seule carte** dans PEG0 et valider l'énumération avant de toucher aux
 bitstreams.
+
+Le plan de développement du bitstream x1 est dans le dépôt voisin :
+`../../FPGA-Stratix-V/docs/projet-pcie-x1.md` (projet `pcie_x1/`).
 
 ## 8. Références utiles
 
