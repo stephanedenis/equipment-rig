@@ -7,7 +7,7 @@ set -e
 
 . /usr/share/initramfs-tools/hook-functions
 
-for tool in grep sed awk cut tr; do
+for tool in grep sed awk cut tr mount umount; do
     path="$(command -v "${tool}" 2>/dev/null || true)"
     [ -n "${path}" ] && copy_exec "${path}" /bin
 done
