@@ -1,5 +1,8 @@
 # Réseau et firewall
 
+> Baseline mesurée le 2026-12-01 (lien, TCP/UDP, NFS, TFTP, SSH) :
+> [`network-baseline-2026-12-01.md`](network-baseline-2026-12-01.md).
+
 ## Plan d'adressage
 
 | Rôle | Interface | Adresse | Passerelle | DHCP |
