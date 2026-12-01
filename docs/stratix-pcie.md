@@ -23,6 +23,34 @@
 > module `pciehp` n'est chargé. Une insertion à chaud n'est pas sûre : couper
 > l'alimentation et insérer **hors tension**.
 
+## 0. Rendre la carte inoffensive au démarrage (`safe_idle`)
+
+**À faire avant toute insertion dans un slot**, tant que la carte est encore sur
+le banc de Hauru. Une Storey Peak d'usine se configure en **endpoint PCIe x8**
+(BAR0 256 Mo) : dans un slot PCH x1, c'est ce qui bloque le POST. Le bitstream
+[`safe_idle`](../../FPGA-Stratix-V/safe_idle/README.md) supprime tout le PCIe :
+
+- aucun Hard IP PCIe, aucun transceiver, aucune BAR, aucune option ROM ;
+- toutes les broches du connecteur laissées en **tri-state** (aucune sortie pilotée,
+  seulement le pull-up faible du FPGA) ;
+- seules deux LED de la carte sont pilotées (LED7 fixe = mode sûr, LED0 clignote).
+
+```bash
+cd ~/GitHub/FPGA-Stratix-V/safe_idle
+source ../tools/quartus_env.sh
+quartus_sh --flow compile safe_idle          # ~2 min
+# SRAM d'abord (volatile), pour valider :
+bash ../tools/quartus_pgm_otma.sh -m jtag -o "p;output_files/safe_idle.sof"
+# puis flash (persistant, survit à la coupure) :
+quartus_cpf -c -d EPCQ256 -s 5SGSMD5K1F40C1 output_files/safe_idle.sof safe_idle.jic
+bash ../tools/quartus_pgm_otma.sh -m jtag -o "p;safe_idle.jic"
+```
+
+Une fois la carte dans un slot du rig : `lspci -Dnn | grep -i 1414` doit **ne
+rien renvoyer**. Le slot est occupé mécaniquement, mais muet sur le bus — le
+BIOS passe outre. Sauvegarder l'image d'usine avant la première écriture flash
+(procédure et image publique dans `FPGA-Stratix-V/safe_idle/README.md`).
+
 ## 1. Avant d'insérer la carte
 
 - [ ] Carte **Storey Peak** : pas de connecteur d'alimentation auxiliaire dans
