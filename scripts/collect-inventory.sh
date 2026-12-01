@@ -28,7 +28,7 @@ fi
 {
     printf '# Inventaire matériel %s — collecte %s\n' "${RIG_NAME}" "$(date -Is)"
     printf '# Source : %s via scripts/rigctl.sh ssh\n' "${RIG_IP}"
-    printf '# Horloge du rig potentiellement fausse ; l’horodatage ci-dessus fait foi.\n'
+    printf "# Horloge du rig potentiellement fausse ; l'horodatage ci-dessus fait foi.\n"
     "${REPO_ROOT}/scripts/rigctl.sh" ssh "$(cat <<'REMOTE'
 set +e
 echo '########## HOST ##########'
@@ -111,6 +111,6 @@ REMOTE
 } > "${OUT}"
 
 if [ "${OUT}" != "/dev/stdout" ]; then
-    ok "inventaire écrit : ${OUT#${REPO_ROOT}/}"
+    ok "inventaire écrit : ${OUT#"${REPO_ROOT}"/}"
     printf '  taille : %s\n' "$(du -h "${OUT}" | cut -f1)"
 fi
