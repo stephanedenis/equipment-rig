@@ -87,6 +87,11 @@ if [ -f "${BUILD_DIR}/tftp/pxelinux.cfg/default" ]; then
     install -d -m 0755 "${TFTP_ROOT}/pxelinux.cfg"
     install -m 0644 "${BUILD_DIR}/tftp/pxelinux.cfg/default" "${TFTP_ROOT}/pxelinux.cfg/default"
 fi
+# Le menu et les chargeurs viennent d'être réinstallés : leur contexte par
+# défaut est var_t, que dnsmasq_t ne peut pas lire. Refaire le label ici.
+if command -v chcon >/dev/null 2>&1; then
+    chcon -R -t tftpdir_t "${TFTP_ROOT}" 2>/dev/null || true
+fi
 
 # --- persistent, writable per-node state ----------------------------------
 STATE="${STATE_ROOT}/${RIG_NAME}"
