@@ -37,17 +37,20 @@ persistant.
 
 | Élément | Valeur |
 |---|---|
-| Carte | GW-B856D (chipset B85, LGA1150, orientée minage, 6+ slots PCIe) |
-| CPU | Intel Celeron G1840 — Haswell, 2 cœurs / 2 threads, 2,8 GHz |
-| RAM | 8 Go DDR3 |
-| Disque | **aucun** — démarrage réseau |
-| Réseau | NIC intégré (Realtek, PXE) → Hauru `enp6s0` |
-| Alimentation | ATX (souvent double PSU sur ce type de châssis) |
-| Contrôle | pas d'IPMI/BMC ; power via prise pilotée (`power/hook`) |
+| Carte | `INTEL B85 V5.51` (DMI), plateforme B85 LGA1150 générique ; « GW-B856D » est le nom de projet |
+| CPU | Intel Celeron G1840 — Haswell, 2 cœurs / 2 threads, 2,8 GHz, 2 Mo L3 |
+| RAM | 8 Go DDR3-1333 SODIMM, **1 module sur 4**, single-channel (max 32 Go) |
+| Disque | **aucun** — pas de contrôleur SATA énuméré ; démarrage réseau |
+| Réseau | Realtek RTL8168evl, 1 Gb/s, PXE ; NIC derrière `PEG0` (lien x1) |
+| PCIe | 1× `PEG0` x16 Gen3 + PCH B85 8 lanes Gen2 ; **8 slots x16 mécaniques**, 5 décrits par le DMI |
+| Alimentation | ATX, 1 cordon ; pas de BMC/IPMI ni de télémétrie |
+| Contrôle | power via prise pilotée (`power/hook`, non installée) |
 | Rôle | FPGA iCE40/ECP5/Gowin, JTAG, PCIe, accélérateurs, prototypage |
 
-Les détails, le checklist BIOS et les pièges connus sont dans
-[`docs/hardware.md`](docs/hardware.md).
+Inventaire détaillé, versions BIOS/ME/microcode et topologie PCIe :
+[`docs/hardware.md`](docs/hardware.md) · données structurées
+[`inventory/gw-b856d.yml`](inventory/gw-b856d.yml) · collecte brute
+[`inventory/raw/gw-b856d-2026-12-01.txt`](inventory/raw/gw-b856d-2026-12-01.txt).
 
 ## Démarrage rapide
 
@@ -158,6 +161,8 @@ uniquement dans ce contexte. Détails et limites :
 
 - [Architecture](docs/architecture.md)
 - [Matériel et BIOS](docs/hardware.md)
+- [Inventaire structuré](inventory/gw-b856d.yml)
+- [Collecte brute du 2026-12-01](inventory/raw/gw-b856d-2026-12-01.txt)
 - [Réseau et firewall](docs/network.md)
 - [Séquence de boot](docs/boot-flow.md)
 - [Runbook](docs/runbook.md)

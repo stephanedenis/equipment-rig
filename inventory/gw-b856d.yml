@@ -1,0 +1,344 @@
+# Inventaire matériel structuré — GW-B856D
+# Collecte SSH du 2026-12-01. Données brutes :
+#   inventory/raw/gw-b856d-2026-12-01.txt
+# Les champs "confidence" signalent les déductions non confirmées physiquement.
+
+schema: 1
+generated: "2026-12-01"
+source: "ssh lab@10.42.0.21 (scripts/rigctl.sh)"
+raw_capture: "inventory/raw/gw-b856d-2026-12-01.txt"
+
+system:
+  hostname: gw-b856d
+  manufacturer: "Default string"
+  product: "Default string"
+  version: "Default string"
+  serial: "Default string"
+  uuid: "03000200-0400-0500-0006-000700080009"
+  smbios: "3.0"
+  chassis:
+    type: Desktop
+    lock: false
+    power_cords: 1
+    thermal_state: Safe
+
+board:
+  manufacturer: INTEL
+  product: B85
+  version: V5.51
+  serial: MB-202101252021
+  chipset: "Intel B85 Express (Lynx Point)"
+  socket: LGA1150
+  form_factor: "non exposé par le DMI (châssis Desktop)"
+  bmc: false
+  ipmi: false
+  tpm: false
+  uefi_supported: true
+  boot_mode: "legacy/CSM + iPXE (undionly.kpxe)"
+  notes:
+    - "Nom commercial GW-B856D absent du firmware."
+    - "Carte B85 générique de type minage ; aucun support constructeur identifié."
+
+bios:
+  vendor: "American Megatrends Inc."
+  version: "5.6.5"
+  release_date: "2021-01-25"
+  revision: "5.6"
+  rom_size_mb: 4
+  upgradeable: true
+  rom_socketed: true
+  uefi: true
+  secure_boot: "non utilisé (boot legacy)"
+  update:
+    available: false
+    status: "aucune image constructeur identifiée"
+    risk: "ne pas flasher un BIOS B85 d'une autre carte"
+
+management_engine:
+  current: "9.1.40.1000"
+  recovery_or_alternate: "9.1.41.3024"
+  sku: "1.5MB"
+  update: "via image BIOS uniquement ; pas de mise à jour autonome"
+
+cpu:
+  model: "Intel Celeron G1840"
+  family: 6
+  model_id: 60
+  stepping: 3
+  cores: 2
+  threads: 2
+  smt: false
+  base_clock_mhz: 2800
+  max_clock_mhz: 2800
+  min_clock_mhz: 800
+  l1d_kib: 64
+  l1i_kib: 64
+  l2_kib: 512
+  l3_mib: 2
+  socket: LGA1150
+  tdp_w: 53
+  vt_x: true
+  vt_d: false
+  ecc: false
+  avx: false
+  aes_ni: false
+  sse4_2: true
+  max_memory_gb: 32
+  microcode: "0x28"
+  microcode_early_from: "0x21"
+
+memory:
+  total_kib: 8061444
+  total_gib: 7.7
+  slots_total: 4
+  slots_populated: 1
+  channel_mode: single-channel
+  ecc: false
+  max_capacity_gb: 32
+  modules:
+    - locator: "ChannelA-DIMM0"
+      bank: "BANK 0"
+      size_gb: 8
+      form_factor: SODIMM
+      type: DDR3
+      speed_mts: 1333
+      configured_speed_mts: 1333
+      manufacturer: Kingston
+      part_number: "SMD16D3LS1KBGR/8G"
+      serial: "1613AE3E"
+      rank: 2
+      voltage_v: 1.5
+    - locator: "ChannelA-DIMM1"
+      populated: false
+    - locator: "ChannelB-DIMM0"
+      populated: false
+    - locator: "ChannelB-DIMM1"
+      populated: false
+  upgrade:
+    - "Ajouter un module identique pour le dual-channel."
+    - "4×8 Go = 32 Go maximum DMI."
+
+pcie:
+  cpu_lanes: 16
+  cpu_generation: 3.0
+  pch_lanes: 8
+  pch_generation: 2.0
+  switches: []
+  bifurcation_observed: false
+  physical_slots: 8
+  physical_slot_form: "x16 mécanique (constat visuel)"
+  dmi_declared_slots: 5
+  logical_layout_inferred: "1 slot x16 CPU + 7 slots x1 PCH"
+  mapping_confidence: "moyenne : 5 slots décrits par le DMI, 3 non décrits"
+  root_ports:
+    - name: PEG0
+      pci: "00:01.0"
+      origin: CPU
+      width_cap: x16
+      speed_cap_gt: 8
+      enumerated: true
+      link_width: x1
+      link_speed_gt: 2.5
+      downstream: "Realtek RTL8168evl NIC (01:00.0)"
+    - name: PEG1
+      pci: "00:01.1"
+      origin: CPU
+      enumerated: false
+      note: "déclaré ACPI uniquement"
+    - name: PEG2
+      pci: "00:01.2"
+      origin: CPU
+      enumerated: false
+      note: "déclaré ACPI uniquement"
+    - name: RP01
+      pci: "00:1c.0"
+      origin: PCH
+      enumerated: false
+    - name: RP02
+      pci: "00:1c.1"
+      origin: PCH
+      enumerated: false
+    - name: RP03
+      pci: "00:1c.2"
+      origin: PCH
+      enumerated: false
+    - name: RP04
+      pci: "00:1c.3"
+      origin: PCH
+      enumerated: false
+      dmi_slot: J6B1
+    - name: RP05
+      pci: "00:1c.4"
+      origin: PCH
+      enumerated: false
+      dmi_slot: J6D1
+    - name: RP06
+      pci: "00:1c.5"
+      origin: PCH
+      enumerated: false
+      dmi_slot: J7B1
+    - name: RP07
+      pci: "00:1c.6"
+      origin: PCH
+      enumerated: false
+      dmi_slot: J8B4
+    - name: RP08
+      pci: "00:1c.7"
+      origin: PCH
+      enumerated: false
+  dmi_slots:
+    - designation: J6B2
+      pci: "00:01.0"
+      port: PEG0
+      width: x16
+      length: long
+      observed: "NIC Realtek, lien x1"
+    - designation: J6B1
+      pci: "00:1c.3"
+      port: RP04
+      width: x1
+      length: short
+      observed: "vide / non énuméré"
+    - designation: J6D1
+      pci: "00:1c.4"
+      port: RP05
+      width: x1
+      length: short
+      observed: "vide / non énuméré"
+    - designation: J7B1
+      pci: "00:1c.5"
+      port: RP06
+      width: x1
+      length: short
+      observed: "vide / non énuméré"
+    - designation: J8B4
+      pci: "00:1c.6"
+      port: RP07
+      width: x1
+      length: short
+      observed: "vide / non énuméré"
+  undocumented_slots:
+    count: 3
+    possible_ports: ["00:1c.0", "00:1c.1", "00:1c.2", "00:1c.7"]
+    note: "mapping physique non exposé par le DMI/ACPI ; à établir par insertion d'une carte"
+  add_in_cards:
+    - name: "Realtek RTL8168evl"
+      pci: "01:00.0"
+      behind: PEG0
+      link: "x1 2.5GT/s"
+      note: "carte x1 dans le slot x16 ou NIC soudé routé sur PEG0 ; à vérifier visuellement"
+
+storage:
+  disks: []
+  block_devices:
+    - name: zram0
+      size_gb: 1.9
+      type: disk
+      fstype: swap
+  sata_controller: false
+  root: "NFS 10.42.0.1:/srv/rig/images/trixie/rootfs"
+  persistent: "/var/lib/rig (NFS)"
+
+usb:
+  controllers:
+    - pci: "00:1a.0"
+      type: EHCI
+      version: "2.0"
+    - pci: "00:1d.0"
+      type: EHCI
+      version: "2.0"
+  xhci: false
+  usb3: false
+  devices:
+    - bus: 2
+      port: "1.4"
+      id: "2222:0031"
+      description: "Macally SLIMKEYC USB KEYBOARD"
+
+network:
+  - interface: eth0
+    pci: "01:00.0"
+    driver: r8169
+    controller: "Realtek RTL8168evl/8111evl"
+    pci_id: "10ec:8168"
+    phy: "RTL8211E"
+    mac: "20:12:21:68:00:39"
+    speed_mbps: 1000
+    duplex: full
+    mtu: 1500
+    pxe: true
+    firmware_update: false
+    vpd_eeprom: "absente/invalide (optionnel)"
+
+graphics:
+  - pci: "00:02.0"
+    controller: "Intel HD Graphics Haswell GT1"
+    pci_id: "8086:0402"
+    driver: i915
+    dedicated_gpu: false
+
+audio:
+  - pci: "00:03.0"
+    description: "Intel Haswell HDMI audio"
+  - pci: "00:1b.0"
+    description: "Intel PCH HD audio"
+
+sensors:
+  acpitz_c: [27.8, 29.8]
+  coretemp:
+    package_c: 25.0
+    core0_c: 24.0
+    core1_c: 25.0
+  fan_tach: false
+
+power:
+  bmc: false
+  ipmi: false
+  power_cords: 1
+  psu_model: "non exposé"
+  peg0_slot_power_limit_w: 75
+  remote_power: "prise pilotée à installer (power/hook absent)"
+
+firmware:
+  bios:
+    current: "5.6.5"
+    date: "2021-01-25"
+    update_available: false
+  intel_me:
+    current: "9.1.40.1000"
+    alternate: "9.1.41.3024"
+    update_available: false
+    update_method: "BIOS uniquement"
+  cpu_microcode:
+    current: "0x28"
+    package: "intel-microcode 3.20260925.1~deb13u1"
+    file: "/usr/lib/firmware/intel-ucode/06-3c-03.initramfs"
+    update_available: false
+    latest_known: "0x28 pour 06-3c-03"
+  nic:
+    current: "r8169 / RTL8168evl"
+    update_available: false
+  igpu:
+    current: i915
+    update_available: false
+  fwupd:
+    installed: false
+  fpga:
+    cards_detected: 0
+
+limitations:
+  - "Pas de SATA énuméré, pas de disque."
+  - "Pas de xHCI/USB 3.0."
+  - "RAM single-channel 8 Go."
+  - "Pas d'ECC, pas de VT-d, pas de TPM."
+  - "Pas de BMC/IPMI."
+  - "BIOS générique sans support constructeur identifié."
+  - "3 slots x16 non décrits par le SMBIOS ; mapping à confirmer."
+  - "Le NIC derrière PEG0 peut occuper le seul slot x16."
+  - "Horloge du rig non fiable (pas de RTC/NTP stable)."
+
+collection:
+  script: "scripts/collect-inventory.sh"
+  notes:
+    - "Toutes les commandes sont en lecture seule."
+    - "L'horodatage du rig peut être faux ; l'horodatage de Hauru fait foi."
