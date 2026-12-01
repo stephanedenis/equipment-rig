@@ -24,9 +24,10 @@
 | RAM | 8 Go DDR3-1333, 1 module sur 4, **single-channel** | DMI type 17 |
 | Disque | **aucun** — pas de contrôleur SATA énuméré | `lspci`, `lsblk` |
 | Réseau | Realtek RTL8168evl/8111evl, 1 Gb/s, PHY RTL8211E | `lspci`, `dmesg` |
-| PCIe | 1 port CPU x16 Gen3 + PCH B85 8 lanes Gen2 | DMI, ACPI, `lspci` |
-| Slots | **8 connecteurs x16 mécaniques**, topologie réelle à confirmer | constat visuel |
-| USB | 2 contrôleurs EHCI USB 2.0, **pas de xHCI/USB 3.0** | `lspci` |
+| PCIe | **3 ports CPU PEG** (16 lanes Gen3 partagées) + **5 slots PCH x1** (8 lanes Gen2) | DMI, ACPI, `lspci`, PCB |
+| Slots | **8 connecteurs x16 mécaniques** : 3 près du CPU + 5 PCH x1 | constat PCB |
+| USB | 2× EHCI USB 2.0 ; **xHCI/USB 3.0 désactivé dans le BIOS** | `lspci` |
+| RTC | RTC initial 2009-01-01 ; réglé 2026-12-01 ; pile suspecte | `sysfs` |
 | Alimentation | ATX, 1 cordon, pas de BMC/IPMI ni télémétrie | DMI type 3/39 |
 | Châssis | Desktop, sans verrou, état thermique `Safe` | DMI type 3 |
 
@@ -106,15 +107,31 @@ pour 32 Go. La carte ne fait pas d'ECC.
   distance ne peut passer que par une prise pilotée (`power/hook`), absente
   aujourd'hui.
 
-### 5.1 Contrôleurs intégrés absents ou désactivés
+### 5.1 Contrôleurs SATA et USB 3.0 désactivés
 
 Le `lspci` ne montre **ni contrôleur SATA** (`00:1f.2`), **ni xHCI USB 3.0**
-(`00:14.0`). Seuls deux EHCI USB 2.0 sont présents. C'est probablement un choix
-BIOS/carte de minage, pas une absence matérielle du PCH B85. Conséquence :
+(`00:14.0`). Seuls deux EHCI USB 2.0 sont présents. Le PCH B85 possède pourtant
+ces deux contrôleurs : ils sont **très probablement désactivés dans le BIOS**
+(choix fréquent des cartes de minage), pas absents du silicium.
 
-- aucun disque SATA, aucun port USB 3.0 utilisable ;
-- les câbles JTAG/USB des FPGA fonctionnent en USB 2.0 ;
-- pour un SSD, il faudrait vérifier le BIOS et le câblage SATA.
+À activer dans le BIOS :
+
+- `SATA Controller(s)` = Enabled
+- `SATA Mode` = AHCI
+- `XHCI / USB 3.0` = Enabled
+- `XHCI Hand-off` = Enabled
+- `Legacy USB Support` = Enabled
+
+Après activation, vérifier :
+
+```sh
+lspci -nn | grep -iE 'sata|usb'
+# attendu : 00:1f.2 SATA, 00:14.0 xHCI
+```
+
+Conséquence actuelle : aucun disque SATA, aucun port USB 3.0 utilisable ; les
+câbles JTAG/USB des FPGA fonctionnent en USB 2.0. Pour un SSD, il faut activer
+le SATA et vérifier le câblage.
 
 ## 6. PCIe : topologie logique
 
@@ -167,43 +184,67 @@ carte générique.
 
 > ⚠️ Le DMI marque les 5 slots `Current Usage: In Use`, mais **ce champ est
 > statique et faux** : au moment de la collecte, seul le NIC derrière `PEG0` est
-> réellement énuméré. Les quatre slots x1 sont vides ou leur port racine est
-> désactivé par le BIOS.
+> réellement énuméré. Les quatre slots PCH x1 sont vides ou leur port racine est
+> désactivé par le BIOS. Les **3 slots manquants** du SMBIOS sont, d'après le
+> PCB, **2 slots CPU supplémentaires + 1 slot PCH x1**.
 
-### 6.4 Les 8 slots « en apparence x16 »
+### 6.4 Les 8 slots : 3 CPU PEG + 5 PCH x1
 
-La topologie la plus cohérente avec le matériel est :
+L'observation du PCB (2026-12-01) est déterminante : **les 3 slots PCIe les plus
+proches du CPU ont beaucoup plus de pistes que les 5 autres**. Cela correspond
+exactement à la topologie B85/Haswell :
 
 ```text
-CPU G1840 ── PEG0 00:01.0 ── x16 Gen3 ── slot J6B2 (occupé par le NIC ?)
-             PEG1 00:01.1 ── non utilisé
-             PEG2 00:01.2 ── non utilisé
+CPU G1840 (16 lanes Gen3, partagées)
+  PEG0 00:01.0 ─── slot CPU n°1 (le plus large, probablement x16)
+  PEG1 00:01.1 ─── slot CPU n°2 (x8/x4 selon bifurcation)
+  PEG2 00:01.2 ─── slot CPU n°3 (x4 selon bifurcation)
 
-B85 PCH ──── RP01 00:1c.0 ── x1 Gen2 ── slot supplémentaire ?
-             RP02 00:1c.1 ── x1 Gen2 ── slot supplémentaire ?
-             RP03 00:1c.2 ── x1 Gen2 ── slot supplémentaire ?
-             RP04 00:1c.3 ── x1 Gen2 ── J6B1
-             RP05 00:1c.4 ── x1 Gen2 ── J6D1
-             RP06 00:1c.5 ── x1 Gen2 ── J7B1
-             RP07 00:1c.6 ── x1 Gen2 ── J8B4
-             RP08 00:1c.7 ── x1 Gen2 ── réserve / slot ?
+B85 PCH (8 lanes Gen2, 5 utilisées par les slots)
+  RP0x 00:1c.x ─── 5 slots PCH x1 (dont J6B1, J6D1, J7B1, J8B4)
 ```
 
-**Interprétation** : 1 slot x16 électrique (CPU) + 7 slots x1 électriques (PCH)
-= 8 slots mécaniques. Le SMBIOS n'en décrit que 5 ; les 3 autres utilisent
-probablement 3 des fonctions PCH `00:1c.0`, `.1`, `.2` ou `.7`, mais **le
-mapping exact n'est pas exposé par le firmware**. Il reste une fonction PCH
-libre (réserve ou périphérique interne).
+Le SMBIOS ne décrit que **5** de ces 8 slots :
+
+- 1 slot CPU `J6B2` (`PEG0`, x16) ;
+- 4 slots PCH `J6B1`, `J6D1`, `J7B1`, `J8B4` (x1).
+
+Il manque donc **2 slots CPU** (probablement `PEG1`/`PEG2`) et **1 slot PCH**
+(probablement une des fonctions `00:1c.0/.1/.2/.7`). Le BIOS ne fournit aucun
+`_SUN` permettant de numéroter les slots physiques.
+
+#### Largeurs CPU : 16 lanes à partager
+
+Les 3 slots CPU ne peuvent pas être x16 simultanément : le CPU n'a que
+**16 lanes**. Les configurations classiques du BIOS sont :
+
+| Configuration PEG | Slot CPU n°1 | Slot CPU n°2 | Slot CPU n°3 |
+|---|---|---|---|
+| x16 | x16 | désactivé | désactivé |
+| x8/x8 | x8 | x8 | désactivé |
+| x8/x4/x4 | x8 | x4 | x4 |
+
+C'est le sens des nombreux réglages **PEG0/PEG1/PEG2** du BIOS. Pour une seule
+carte x16 (Stratix), la configuration à privilégier est **PEG0 = x16**, avec
+PEG1/PEG2 désactivés. Si la carte est x8 ou x4, on peut utiliser une
+bifurcation x8/x8 ou x8/x4/x4, mais le slot utilisé doit correspondre au port
+PEG activé.
+
+#### Les 5 slots PCH
+
+Les 5 slots éloignés du CPU sont des **x1 Gen2** (une lane PCH chacun, ~500 Mo/s
+utiles). Ils sont adaptés au JTAG, à une NIC, à une carte de contrôle ou à un
+petit FPGA, pas à un accélérateur mémoire. Le PCH B85 a 8 lanes ; 5 sont
+utilisées par ces slots, 3 restent disponibles pour des périphériques internes.
 
 Conséquences pratiques :
 
 - un connecteur x16 mécanique n'est **pas** nécessairement x16 électrique ;
-- seul `J6B2`/`PEG0` peut fournir du x16 Gen3 ;
-- les autres slots sont x1 Gen2 (~500 Mo/s utiles), suffisants pour du JTAG ou
-  des FPGA à faible bande passante, insuffisants pour un accélérateur mémoire ;
-- **aucun switch PCIe/PLX** n'est présent : tous les ports sont des ports racine
-  CPU/PCH, donc pas de partage de bande passante entre slots au-delà du budget
-  de lanes.
+- **3 slots CPU** (près du socket) peuvent fournir x16/x8/x4 selon le BIOS ;
+- **5 slots PCH** sont x1 Gen2 ;
+- **aucun switch PCIe/PLX** n'est présent : ce sont des ports racine CPU/PCH ;
+- le NIC est derrière `PEG0`, donc il occupe probablement **le slot CPU n°1**
+  (le plus large) : à déplacer vers un slot PCH x1 pour libérer le x16.
 
 ### 6.5 Le NIC occupe PEG0
 
@@ -224,13 +265,18 @@ LnkSta: Speed 2.5GT/s, Width x1
 Le DMI déclare un « Onboard LAN » à `00:19.0`, mais **ce device n'existe pas**
 dans `lspci`. Le NIC actif est donc :
 
-- soit une **carte PCIe x1 Realtek** installée dans le slot x16 `J6B2` ;
+- soit une **carte PCIe x1 Realtek** installée dans le slot CPU `J6B2` ;
 - soit un NIC soudé dont le câblage passe par `PEG0` (moins probable).
 
-**À vérifier visuellement.** Si c'est une carte x1 dans `J6B2`, elle **occupe le
-seul slot x16** : pour utiliser une carte FPGA x16, il faudrait la déplacer vers
-un slot PCH x1 et vérifier que le PXE démarre toujours. Si le NIC est soudé, le
-slot x16 est peut-être indépendant : là encore, vérification physique requise.
+**À vérifier visuellement.** Si c'est une carte x1 dans `J6B2`, elle occupe
+**le slot CPU n°1** (le plus large, potentiellement x16) : pour une carte
+Stratix x16, il faudrait la déplacer vers un slot **PCH x1** et vérifier que le
+PXE démarre toujours. Si le NIC est soudé, le slot CPU reste indépendant : là
+encore, vérification physique requise.
+
+Le slot occupé par le NIC est un excellent repère : c'est très probablement
+**PEG0**, donc le slot CPU à utiliser en priorité pour une carte x16 après
+déplacement du NIC.
 
 ### 6.6 Cartes présentes
 
@@ -248,8 +294,11 @@ mais absentes de `lspci`, suspecter :
 
 Le firmware ne donne pas le mapping physique. Pour l'établir :
 
-1. insérer **une seule** carte connue (x1 ou x4) dans un slot ;
-2. démarrer, puis relever :
+1. repérer les **3 slots CPU** (les plus proches du socket, avec beaucoup de
+   pistes) et les **5 slots PCH x1** (les autres) ;
+2. identifier le slot du NIC : c'est très probablement **PEG0** / `J6B2` ;
+3. insérer **une seule** carte connue (x1 ou x4) dans un slot CPU, activer le
+   PEG correspondant dans le BIOS, démarrer, puis relever :
 
    ```sh
    lspci -Dnn
@@ -258,12 +307,15 @@ Le firmware ne donne pas le mapping physique. Pour l'établir :
    sudo dmidecode -t slot
    ```
 
-3. noter l'adresse PCI (`00:1c.x` ou `00:01.0`) et la largeur négociée ;
-4. répéter slot par slot, en étiquetant physiquement les connecteurs.
+4. noter l'adresse PCI (`00:01.x` pour un port CPU, `00:1c.x` pour le PCH) et la
+   largeur négociée ;
+5. répéter slot par slot, en étiquetant physiquement les connecteurs.
 
-Un slot dont le port racine reste absent après insertion est soit non câblé,
-soit désactivé par le BIOS. Cette procédure est la seule fiable pour les 3 slots
-non décrits par le SMBIOS.
+Un slot CPU dont le port PEG est désactivé dans le BIOS n'apparaîtra pas : il
+faut d'abord activer PEG0/PEG1/PEG2 et choisir la bifurcation. Un slot PCH dont
+le port racine reste absent après insertion est soit non câblé, soit désactivé
+par le BIOS. Cette procédure est la seule fiable pour les **2 slots CPU + 1 slot
+PCH** non décrits par le SMBIOS.
 
 ## 7. Stockage, USB et audio
 
@@ -330,6 +382,37 @@ les températures sous charge avec `sensors` et éventuellement `turbostat`.
   cartes de minage peuvent avoir des alimentations auxiliaires Molex/PCIe.
 - Une prise pilotée (`power/hook`) est la seule voie de coupure à distance ;
   elle n'est pas installée.
+
+### RTC et heure
+
+Constat au boot du 2026-12-01 :
+
+```text
+RTC : 2009-01-01 18:46 UTC
+Heure système : 2026-04-13 (source non identifiée)
+```
+
+La pile CR2032 est **suspecte** : un RTC qui retombe en 2009 est typique d'une
+pile morte ou d'un BIOS réinitialisé. Le 2026-12-01 à 17:17 UTC, l'heure
+système et le RTC ont été réglés manuellement (`date -u -s` puis ioctl
+`RTC_SET_TIME`, car `hwclock` est absent de l'image) :
+
+```text
+RTC après réglage : 2026-12-01 17:17 UTC
+```
+
+**À vérifier au prochain cycle power :**
+
+```sh
+cat /sys/class/rtc/rtc0/date /sys/class/rtc/rtc0/time
+date -u -Is
+```
+
+- si le RTC revient à **2009-01-01**, remplacer la pile CR2032 puis refaire le
+  réglage ;
+- si le RTC garde la date mais que l'heure système repart en 2026-04-13,
+  chercher un service ou un fichier d'horodatage qui écrase l'heure
+  (`systemd-timesyncd` est en échec, pas de `fake-hwclock` visible).
 
 ## 10. BIOS et firmware : versions et mises à jour
 
@@ -423,33 +506,49 @@ Référence : `microcode_ctl` AlmaLinux, mise à jour `06-3c-03/0x32` de 0x27 ve
       `undionly.kpxe`). L'UEFI est supporté mais non utilisé.
 - [ ] **Ordre de boot** : Network en premier, USB ensuite, pas de disque.
 - [ ] **Secure Boot désactivé** si passage en UEFI/iPXE EFI.
-- [ ] **Above 4G Decoding** activé si une carte FPGA a des BAR > 4 Go ;
+- [ ] **Above 4G Decoding** activé pour une carte FPGA à BAR > 4 Go ;
       désactiver en cas d'instabilité.
+- [ ] **Primary Display / Init Display First** = **IGFX/Onboard** si une carte
+      sans VGA (Stratix) est installée.
+- [ ] **PEG0 Link Width** = Auto/x16 ; **PEG0 Bifurcation** = x16 ;
+      **PEG1/PEG2** = Disabled/Auto ; **PEG ASPM** = Disabled.
+- [ ] **PCIe Slot Option ROM** : Auto, puis Disabled si le POST bloque avec une
+      carte FPGA.
 - [ ] **VT-x** activé ; **VT-d absent** sur ce Celeron.
 - [ ] **Restore on AC Power Loss** = Power On (utile avec prise pilotée).
-- [ ] **XHCI Hand-off** sans objet : pas de xHCI.
-- [ ] **SATA** : contrôleur non énuméré ; ne pas compter sur un disque.
+- [ ] **XHCI / USB 3.0** = Enabled ; **XHCI Hand-off** = Enabled.
+- [ ] **SATA Controller(s)** = Enabled ; **SATA Mode** = AHCI.
+- [ ] **RTC/pile** : après réglage, vérifier la persistance au prochain cycle
+      power ; remplacer la CR2032 si le RTC revient en 2009.
 - [ ] **Fan control** : vérifier que les ventilateurs du châssis tournent ;
       pas de tachymètre logiciel.
 - [ ] **CMOS** : noter les réglages ; la pile d'une carte d'occasion peut être
       morte. Un retour aux défauts peut casser le PXE.
 
+Procédure dédiée carte Stratix, PEG, Above 4G et écran noir :
+[`stratix-pcie.md`](stratix-pcie.md).
+
 ## 12. Limites et risques
 
 - **Carte générique** : pas de support constructeur, pas de page BIOS fiable.
-- **8 slots x16 mécaniques mais topologie réelle partielle** : un seul x16
-  électrique (PEG0), les autres vraisemblablement x1 PCH ; 3 slots non décrits
-  par le SMBIOS.
-- **NIC sur PEG0** : si c'est une carte x1 dans le slot x16, le seul slot x16
-  est occupé. Vérifier visuellement avant d'installer une carte FPGA x16.
+- **8 slots x16 mécaniques, topologie réelle 3 CPU + 5 PCH** : les 3 slots près
+  du socket partagent les 16 lanes CPU (x16, x8/x8 ou x8/x4/x4 selon le BIOS) ;
+  les 5 autres sont des x1 PCH. Le SMBIOS n'en décrit que 5.
+- **NIC sur PEG0** : si c'est une carte x1 dans le slot CPU, il occupe le slot
+  le plus large. Vérifier visuellement avant d'installer une carte FPGA x16 ;
+  le déplacer vers un slot PCH x1 si nécessaire.
 - **RAM single-channel 8 Go** : suffisant pour le contrôle, limitant pour la
   compilation ; passer à 2×8 Go pour le dual-channel.
-- **Pas de SATA ni USB 3.0** : stockage réseau uniquement, JTAG en USB 2.0.
+- **SATA et USB 3.0 désactivés dans le BIOS** : à activer ; en attendant,
+  stockage réseau uniquement et JTAG en USB 2.0.
 - **Pas d'ECC, pas de VT-d, pas de TPM** : pas de passthrough PCIe vers VM,
   pas de chiffrement matériel.
 - **Pas de BMC** : coupure à distance uniquement par prise pilotée.
-- **Horloge du rig non fiable** : la date vue sur le nœud peut être fausse
-  (pas de RTC/NTP stable) ; se fier à Hauru pour l'horodatage.
+- **RTC/pile suspecte** : le RTC était en 2009 ; réglé le 2026-12-01, à
+  recontrôler après un cycle power. Si retour en 2009, remplacer la CR2032.
+- **Carte Stratix** : écran noir à l'installation ; voir
+  [`stratix-pcie.md`](stratix-pcie.md) (Above 4G, PEG0, alimentation auxiliaire,
+  Primary Display).
 
 ## 13. Reproductibilité
 

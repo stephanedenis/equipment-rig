@@ -42,7 +42,7 @@ persistant.
 | RAM | 8 Go DDR3-1333 SODIMM, **1 module sur 4**, single-channel (max 32 Go) |
 | Disque | **aucun** — pas de contrôleur SATA énuméré ; démarrage réseau |
 | Réseau | Realtek RTL8168evl, 1 Gb/s, PXE ; NIC derrière `PEG0` (lien x1) |
-| PCIe | 1× `PEG0` x16 Gen3 + PCH B85 8 lanes Gen2 ; **8 slots x16 mécaniques**, 5 décrits par le DMI |
+| PCIe | **3 slots CPU PEG** (16 lanes Gen3 partagées) + **5 slots PCH x1** ; 8 connecteurs x16 mécaniques, 5 décrits par le DMI |
 | Alimentation | ATX, 1 cordon ; pas de BMC/IPMI ni de télémétrie |
 | Contrôle | power via prise pilotée (`power/hook`, non installée) |
 | Rôle | FPGA iCE40/ECP5/Gowin, JTAG, PCIe, accélérateurs, prototypage |
@@ -161,6 +161,7 @@ uniquement dans ce contexte. Détails et limites :
 
 - [Architecture](docs/architecture.md)
 - [Matériel et BIOS](docs/hardware.md)
+- [Carte Stratix / PEG / Above 4G](docs/stratix-pcie.md)
 - [Inventaire structuré](inventory/gw-b856d.yml)
 - [Collecte brute du 2026-12-01](inventory/raw/gw-b856d-2026-12-01.txt)
 - [Réseau et firewall](docs/network.md)

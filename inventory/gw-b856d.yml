@@ -53,6 +53,19 @@ bios:
     available: false
     status: "aucune image constructeur identifiée"
     risk: "ne pas flasher un BIOS B85 d'une autre carte"
+  settings_expected:
+    sata_controller: Enabled
+    sata_mode: AHCI
+    xhci_usb3: Enabled
+    xhci_handoff: Enabled
+    above_4g_decoding: Enabled
+    primary_display: "IGFX/Onboard"
+    peg0_link_width: "Auto/x16"
+    peg0_bifurcation: x16
+    peg1_peg2: "Disabled/Auto"
+    peg_aspm: Disabled
+    pcie_option_rom: "Auto, puis Disabled si POST bloqué"
+    csm: Enabled
 
 management_engine:
   current: "9.1.40.1000"
@@ -127,9 +140,24 @@ pcie:
   bifurcation_observed: false
   physical_slots: 8
   physical_slot_form: "x16 mécanique (constat visuel)"
+  cpu_slots: 3
+  pch_slots: 5
   dmi_declared_slots: 5
-  logical_layout_inferred: "1 slot x16 CPU + 7 slots x1 PCH"
-  mapping_confidence: "moyenne : 5 slots décrits par le DMI, 3 non décrits"
+  logical_layout_inferred: "3 slots CPU PEG (16 lanes partagées) + 5 slots PCH x1"
+  mapping_confidence: "forte sur 3 CPU + 5 PCH (PCB), faible sur le mapping slot↔PEG exact"
+  cpu_slot_configurations:
+    - layout: "x16"
+      slot1: x16
+      slot2: disabled
+      slot3: disabled
+    - layout: "x8/x8"
+      slot1: x8
+      slot2: x8
+      slot3: disabled
+    - layout: "x8/x4/x4"
+      slot1: x8
+      slot2: x4
+      slot3: x4
   root_ports:
     - name: PEG0
       pci: "00:01.0"
@@ -219,14 +247,16 @@ pcie:
       observed: "vide / non énuméré"
   undocumented_slots:
     count: 3
-    possible_ports: ["00:1c.0", "00:1c.1", "00:1c.2", "00:1c.7"]
-    note: "mapping physique non exposé par le DMI/ACPI ; à établir par insertion d'une carte"
+    cpu: 2
+    pch: 1
+    possible_ports: ["PEG1 00:01.1", "PEG2 00:01.2", "00:1c.0", "00:1c.1", "00:1c.2", "00:1c.7"]
+    note: "2 slots CPU + 1 slot PCH non décrits ; mapping physique à établir par insertion d'une carte et activation PEG"
   add_in_cards:
     - name: "Realtek RTL8168evl"
       pci: "01:00.0"
       behind: PEG0
       link: "x1 2.5GT/s"
-      note: "carte x1 dans le slot x16 ou NIC soudé routé sur PEG0 ; à vérifier visuellement"
+      note: "carte x1 dans le slot CPU ou NIC soudé routé sur PEG0 ; à vérifier visuellement"
 
 storage:
   disks: []
@@ -291,6 +321,14 @@ sensors:
     core1_c: 25.0
   fan_tach: false
 
+rtc:
+  device: "/dev/rtc0"
+  initial_date: "2009-01-01"
+  battery_suspect: true
+  set_at: "2026-12-01T17:17:20Z"
+  set_method: "date -u -s + ioctl RTC_SET_TIME (hwclock absent)"
+  persistence: "à vérifier après le prochain cycle power ; si retour en 2009, remplacer la CR2032"
+
 power:
   bmc: false
   ipmi: false
@@ -327,14 +365,15 @@ firmware:
     cards_detected: 0
 
 limitations:
-  - "Pas de SATA énuméré, pas de disque."
-  - "Pas de xHCI/USB 3.0."
+  - "SATA et xHCI/USB 3.0 désactivés dans le BIOS ; à activer."
   - "RAM single-channel 8 Go."
   - "Pas d'ECC, pas de VT-d, pas de TPM."
   - "Pas de BMC/IPMI."
   - "BIOS générique sans support constructeur identifié."
-  - "3 slots x16 non décrits par le SMBIOS ; mapping à confirmer."
-  - "Le NIC derrière PEG0 peut occuper le seul slot x16."
+  - "3 slots CPU PEG + 5 slots PCH x1 ; 5 seulement décrits par le SMBIOS."
+  - "Les 3 slots CPU partagent 16 lanes : impossible d'avoir 3× x16 simultanément."
+  - "Le NIC derrière PEG0 occupe probablement le slot CPU le plus large."
+  - "RTC initial 2009-01-01 ; réglé le 2026-12-01 ; pile CR2032 suspecte."
   - "Horloge du rig non fiable (pas de RTC/NTP stable)."
 
 collection:
