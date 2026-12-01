@@ -1,0 +1,13 @@
+#!/bin/sh
+# Managed by equipment-rig.
+# Le script overlayroot de Debian utilise grep/sed/awk, mais son hook amont
+# ne les copie pas dans l'initramfs. Sans grep, search_fs_driver échoue et le
+# montage overlay plante (observé en QEMU le 2026-12-01).
+set -e
+
+. /usr/share/initramfs-tools/hook-functions
+
+for tool in grep sed awk cut tr; do
+    path="$(command -v "${tool}" 2>/dev/null || true)"
+    [ -n "${path}" ] && copy_exec "${path}" /bin
+done
