@@ -54,7 +54,12 @@
 
 ## 4. Vérifier
 
+Depuis Hauru (le script est envoyé au rig par SSH) :
+
 ```bash
-bash scripts/slots_pcie.sh          # le tableau + l'alerte root ports
-bash scripts/slots_pcie.sh --json   # pour un journal de bringup
+make slots                # le tableau + l'alerte root ports
+make slots ARGS=--json    # pour un journal de bringup
 ```
+
+`scripts/slots_pcie.sh` peut aussi être copié sur le rig ou exécuté via
+`ssh lab@gw-b856d.lab.rig 'bash -s' < scripts/slots_pcie.sh`.

@@ -5,6 +5,13 @@ d'accélération**. La machine n'a pas de disque : elle démarre en PXE depuis
 **Hauru**, qui sert également de serveur de contrôle, de build et de stockage
 persistant.
 
+> **État déployé au 2026-12-01** : le rig tourne sur l'image stable en racine
+> NFS **lecture seule**, sans overlayroot actif. `/var/lib` n'est donc pas
+> inscriptible, `systemd-logind` échoue et chaque session SSH paie ~25 s.
+> La description ci-dessous est la **cible** ; l'état réel et la reprise sont
+> suivis dans [l'incident overlayroot](docs/INCIDENT-2026-12-01-overlayroot.md)
+> et la [baseline réseau](docs/network-baseline-2026-12-01.md).
+
 ```
         Internet / box 192.168.1.1
                     │
@@ -27,7 +34,8 @@ persistant.
 2. dnsmasq lui donne `10.42.0.21`, le chargeur iPXE puis le menu de boot.
 3. Le noyau monte `/` en **NFS lecture seule** depuis Hauru.
 4. `overlayroot` pose un **tmpfs** par-dessus : la racine est inscriptible mais
-   volatile. **Un reboot remet la machine à zéro.**
+   volatile. **Un reboot remet la machine à zéro.** (cible ; voir l'état déployé
+   ci-dessus)
 5. Seul `/var/lib/rig` (export NFS dédié, accessible en écriture) survit aux
    reboots : sources, bitstreams, résultats, outils constructeurs.
 6. Hauru pilote le tout en SSH/Ansible : `make status`, `make ssh`,
@@ -51,6 +59,9 @@ Inventaire détaillé, versions BIOS/ME/microcode et topologie PCIe :
 [`docs/hardware.md`](docs/hardware.md) · données structurées
 [`inventory/gw-b856d.yml`](inventory/gw-b856d.yml) · collecte brute
 [`inventory/raw/gw-b856d-2026-12-01.txt`](inventory/raw/gw-b856d-2026-12-01.txt).
+
+Placement des cartes et largeur de lien réellement négociée :
+[`docs/pcie-slots.md`](docs/pcie-slots.md).
 
 ## Démarrage rapide
 
@@ -111,13 +122,14 @@ secrets/                clé privée SSH (ignoré par git)
 
 | Commande | Effet |
 |---|---|
-| `make doctor` | diagnostic lecture seule de Hauru et de l'image publiée |
+| `make doctor` | diagnostic lecture seule de Hauru, de l'image publiée et (par SSH) de la racine overlay / logind du nœud |
 | `make render` | rend les configs depuis `config/rig.env` |
 | `make image` | build Docker + export de la rootfs et du noyau |
 | `sudo make setup` | configure Hauru (NIC, DHCP/TFTP, NFS, firewall, NAT) |
 | `sudo make publish` | extrait la rootfs et copie noyau/initrd dans `/srv/rig` |
 | `sudo make deploy` | `setup` + `publish` |
 | `make leases` | baux DHCP du segment lab |
+| `make slots` | inventaire PCIe du rig (slots, LnkCap/LnkSta) |
 | `make status` / `make ssh` / `make logs` / `make reboot` | contrôle du rig |
 | `make power ACTION=on` | power via `power/hook` (prise pilotée) |
 | `make ansible` | provisioning/vérification Ansible |
@@ -156,20 +168,29 @@ uniquement dans ce contexte. Détails et limites :
   installer dans `/var/lib/rig/tools`, qui est persistant.
 - L'overlay tmpfs est plafonné à ~50 % de la RAM (4 Go). Les gros builds
   doivent écrire dans `/var/lib/rig/work`.
+- **État actuel** : image stable en racine NFS ro, overlayroot WIP ; `make doctor`
+  signale désormais `node / is nfs`, `/var/lib` en lecture seule et
+  `systemd-logind` en échec. Voir
+  [`INCIDENT-2026-12-01-overlayroot.md`](docs/INCIDENT-2026-12-01-overlayroot.md).
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Matériel et BIOS](docs/hardware.md)
+- [Slots PCIe et largeur négociée](docs/pcie-slots.md)
 - [Carte Stratix / PEG / Above 4G](docs/stratix-pcie.md)
 - [Inventaire structuré](inventory/gw-b856d.yml)
 - [Collecte brute du 2026-12-01](inventory/raw/gw-b856d-2026-12-01.txt)
+- [Méthode d'inventaire](inventory/README.md)
 - [Réseau et firewall](docs/network.md)
+- [Baseline réseau du 2026-12-01](docs/network-baseline-2026-12-01.md)
 - [Séquence de boot](docs/boot-flow.md)
+- [Validation d'image avant publication](docs/image-validation.md)
 - [Runbook](docs/runbook.md)
 - [Workflow FPGA](docs/fpga-workflow.md)
 - [Sécurité](docs/security.md)
 - [Dépannage](docs/troubleshooting.md)
+- [Incident overlayroot du 2026-12-01](docs/INCIDENT-2026-12-01-overlayroot.md)
 - [Décisions (ADR)](docs/adr/)
 
 ## Licence

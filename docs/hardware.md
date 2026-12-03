@@ -190,6 +190,9 @@ carte générique.
 
 ### 6.4 Les 8 slots : 3 CPU PEG + 5 PCH x1
 
+> Relevé de largeur négociée et règle de placement :
+> [`pcie-slots.md`](pcie-slots.md).
+
 L'observation du PCB (2026-12-01) est déterminante : **les 3 slots PCIe les plus
 proches du CPU ont beaucoup plus de pistes que les 5 autres**. Cela correspond
 exactement à la topologie B85/Haswell :

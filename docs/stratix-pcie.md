@@ -334,6 +334,7 @@ Le plan de développement du bitstream x1 est dans le dépôt voisin :
 ## 8. Références utiles
 
 - [`hardware.md`](hardware.md) — inventaire complet, topologie PCIe.
+- [`pcie-slots.md`](pcie-slots.md) — slots, NIC dans PEG0, largeur négociée.
 - [`runbook.md`](runbook.md) — exploitation du rig.
 - Intel FPGA PCIe bring-up : vérifier l'énumération, les BAR, le link training
   et l'alimentation auxiliaire avant de suspecter le bitstream.

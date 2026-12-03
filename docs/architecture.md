@@ -1,5 +1,11 @@
 # Architecture
 
+> **État déployé au 2026-12-01** : l'image stable tourne encore en racine NFS
+> **lecture seule**, overlayroot inactif ; `/var/lib` est non inscriptible et
+> `systemd-logind` échoue. Le schéma et les flux ci-dessous décrivent la
+> **cible**. Voir [l'incident](INCIDENT-2026-12-01-overlayroot.md) et la
+> [baseline réseau](network-baseline-2026-12-01.md).
+
 ## Vue d'ensemble
 
 ```

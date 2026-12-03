@@ -37,26 +37,35 @@ provoque le rebouclage.
 ## État au 2026-12-01
 
 - le rig tourne sur l'**ancienne image** (racine NFS en lecture seule) ;
-- SSH fonctionne (`make ssh CMD='echo OK; hostname; uptime'`) ;
+- SSH fonctionne (`make ssh CMD='echo OK; hostname; uptime'`), mais chaque
+  session paie ~25 s de timeout `pam_systemd`/logind (mesuré dans la
+  [baseline réseau](network-baseline-2026-12-01.md)) ;
 - un tmpfs de **2 Go** a été monté à chaud sur `/var/lib/rig/work` pour test ;
   il disparaîtra au reboot ;
 - 7,5 Go de RAM libres, 1,9 Go de zram.
 
 ## Travail en cours
 
-Les changements image sont conservés sur la branche :
+Les changements image sont conservés sur les branches de travail suivantes
+(état au 2026-12-02, **aucune n'est validée**) :
 
 ```text
-wip/overlayroot-tmpfs  (commit f57b2a7)
+wip/overlayroot-tmpfs  f57b2a7  première version overlayroot + tmpfs
+wip/overlayroot-v2     fc04e4e  fournit mount/umount util-linux
+test/overlayroot-9p    87af70c  test local 9p (non poussé)
 ```
 
 `main` a été remis sur l'image stable (revert `789e310`) pour qu'un
 `make image` / `make publish` ne reproduise pas la boucle par accident.
+La [baseline réseau](network-baseline-2026-12-01.md) a confirmé depuis que
+l'image stable en racine `ro` fait échouer logind et ajoute 25 s par session
+SSH.
 
 ## Prochaines étapes
 
 1. Corriger le test QEMU : export NFS dédié accessible à `10.0.2.0/24` ou
-   racine bloc (`mke2fs -d`).
+   racine bloc (`mke2fs -d`). Procédure :
+   [`image-validation.md`](image-validation.md).
 2. Valider l'overlayroot et le tmpfs de travail dans QEMU.
 3. Tester un boot réel avec `break=mount` / journal
    `/run/initramfs/overlayroot.log`.

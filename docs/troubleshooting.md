@@ -75,7 +75,39 @@ mount -t nfs -o vers=3,tcp,ro 10.42.0.1:/srv/rig/images/trixie/rootfs /root
   (`make image`) si `MODULES=most` a été modifié.
 
 Sans overlay, `/` est en lecture seule : sshd peut démarrer mais rien ne peut
-être écrit.
+être écrit. En particulier, `systemd-logind` ne peut pas créer son état dans
+`/var/lib` et chaque session SSH attend 25 s (voir la section suivante).
+
+## SSH lent — 25 s par session / `systemd-logind` en échec
+
+Symptômes : `make ssh`, `make logs` ou `make status` mettent ~25 s **avant**
+l'exécution de la commande ; `loginctl` répond `Connection timed out` ; le
+journal du nœud contient :
+
+```text
+systemd-logind.service: Failed to set up special execution directory in
+  /var/lib: Read-only file system
+pam_systemd(sshd:session): Failed to create session: Failed to activate
+  service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)
+```
+
+Vérifier sur le nœud :
+
+```sh
+findmnt -no FSTYPE /                 # attendu : overlay ; actuel : nfs
+sudo test -w /var/lib && echo writable
+systemctl is-active systemd-logind   # attendu : active
+sudo journalctl -b -u systemd-logind --no-pager -n 30
+```
+
+Cause : overlayroot n'est pas actif, `/var/lib` est sur la racine NFS `ro`,
+logind échoue et `pam_systemd` attend son timeout de 25 s. Ce n'est **pas** un
+problème de débit réseau : la charge utile SSH mesurée est de 911 Mb/s. Voir la
+[baseline réseau](network-baseline-2026-12-01.md) et
+[l'incident](INCIDENT-2026-12-01-overlayroot.md).
+
+Correctif : restaurer une image avec overlayroot validée. En attendant, utiliser
+`ControlMaster`/`ControlPersist` ou `DOCTOR_REMOTE=0` pour les diagnostics.
 
 ## SSH refuse la connexion
 

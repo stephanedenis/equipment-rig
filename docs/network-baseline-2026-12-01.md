@@ -200,9 +200,9 @@ timeout de 15 s du menu et suppose un TFTP plus rapide. Avec un timeout de menu
 
 C'est la correction du logind et des 25 s SSH, et le retour à l'architecture
 prévue (racine éphémère). Suivre
-[l'incident](INCIDENT-2026-12-01-overlayroot.md) : valider la branche
-`wip/overlayroot-tmpfs` en QEMU, puis en boot réel avec `break=mount`, avant
-`make publish`. Vérifier après boot :
+[l'incident](INCIDENT-2026-12-01-overlayroot.md) et la
+[procédure de validation](image-validation.md) : QEMU, puis boot réel avec
+`break=mount`, avant `make publish`. Vérifier après boot :
 
 ```sh
 findmnt -no FSTYPE /            # overlay

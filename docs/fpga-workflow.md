@@ -135,6 +135,10 @@ sourcé par le wrapper. Ne jamais committer de licence dans le dépôt.
 
 ## PCIe et accélérateurs
 
+Avant d'insérer une carte, lire le placement et la largeur réellement négociée :
+[`pcie-slots.md`](pcie-slots.md) et la procédure Stratix
+[`stratix-pcie.md`](stratix-pcie.md).
+
 Le Celeron G1840 **n'a pas de VT-d**. Le passthrough PCIe vers une VM n'est pas
 supporté de façon fiable ; les cartes sont utilisées par l'hôte.
 

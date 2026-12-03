@@ -1,5 +1,12 @@
 # Séquence de démarrage
 
+> **État déployé au 2026-12-01** : la timeline ci-dessous est la **cible**.
+> L'image stable actuelle n'active pas overlayroot : `/` reste en NFS `ro`.
+> Mesures du 2026-12-01 : TFTP 4,8 MB/s en blocs 512, 12,5 MB/s en 1468 ;
+> menu iPXE 15 s ; boot estimé **29–37 s**, pas 15 s. Voir la
+> [baseline réseau](network-baseline-2026-12-01.md) et
+> [l'incident](INCIDENT-2026-12-01-overlayroot.md).
+
 ## Vue chronologique
 
 ```
@@ -16,8 +23,9 @@ t≈12 s   systemd : networkd, sshd, zram, automount /var/lib/rig
 t≈15 s   SSH disponible sur 10.42.0.21:22
 ```
 
-Les temps dépendent du TFTP et du NFS ; sur un lien gigabit direct, le boot
-complet prend une quinzaine de secondes, dominé par le chargement de l'initrd.
+Les temps dépendent du TFTP et du menu ; sur un lien gigabit direct, le TFTP
+est limité par le protocole (~100 Mb/s) et le menu attend 15 s par défaut. La
+mesure complète est dans la [baseline réseau](network-baseline-2026-12-01.md).
 
 ## Étape 1 — PXE du firmware
 
