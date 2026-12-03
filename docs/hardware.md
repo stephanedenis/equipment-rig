@@ -588,3 +588,5 @@ sensors
 
 Les données brutes de cette collecte sont dans
 [`inventory/raw/gw-b856d-2026-12-01.txt`](../inventory/raw/gw-b856d-2026-12-01.txt).
+
+> Configuration BIOS PCIe : voir [`bios-rig.md`](bios-rig.md).
