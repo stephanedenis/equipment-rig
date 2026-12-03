@@ -39,8 +39,11 @@ ssh_node() {
     need_key
     # -n : ne pas laisser ssh attendre stdin pour une commande non interactive
     # (make status se bloquait après le ping sans cette option).
+    # RIG_SSH_STDIN=1 : cas où le script distant est fourni sur stdin (make slots).
+    local stdin_opts=(-n)
+    [ "${RIG_SSH_STDIN:-0}" = "1" ] && stdin_opts=()
     # shellcheck disable=SC2029  # remote command is expanded server-side on purpose
-    ssh "${SSH_OPTS[@]}" -n "${TARGET}" "$@"
+    ssh "${SSH_OPTS[@]}" "${stdin_opts[@]}" "${TARGET}" "$@"
 }
 
 ssh_probe() {

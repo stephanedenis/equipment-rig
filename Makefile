@@ -12,7 +12,7 @@ TIMEOUT ?= 180
 LINES ?= 120
 
 .PHONY: help doctor render keys image publish setup deploy leases status ssh logs \
-        reboot wait power ansible ansible-check lint clean distclean new check
+        reboot wait power ansible ansible-check lint clean distclean new check slots
 
 help: ## Show this help
 	@printf '\n  equipment-rig — GW-B856D diskless FPGA lab\n\n'
@@ -53,6 +53,9 @@ deploy: ## setup + publish in one go (needs root)
 
 leases: ## Show DHCP leases on the lab segment
 	@$(SCRIPTS)/leases.sh
+
+slots: ## Inventaire PCIe du rig (slots, LnkCap/LnkSta) via SSH
+	@RIG_SSH_STDIN=1 $(SCRIPTS)/rigctl.sh ssh "bash -s -- $(ARGS)" < $(SCRIPTS)/slots_pcie.sh
 
 status: ## Ping and query the rig
 	@$(SCRIPTS)/rigctl.sh status

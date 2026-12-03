@@ -7,8 +7,8 @@
 # ce script lit le DMI (type/largeur des slots), les root ports (présents/absents),
 # et le LnkCap/LnkSta de chaque pont (la largeur réellement formée).
 #
-# USAGE.  bash scripts/slots_pcie.sh [--json]
-#         (sur le rig : make ssh CMD='bash /chemin/slots_pcie.sh --json')
+# USAGE.  make slots [ARGS=--json]          (depuis Hauru, via SSH)
+#         bash scripts/slots_pcie.sh [--json] (sur le rig)
 #
 # LECTURES. dmidecode -t slot (sudo) ; lspci -vv (LnkCap/LnkSta) ; lspci -t (arbre) ;
 #           les root ports 00:1c.* (PCH) et 00:01.0 (PEG CPU).
@@ -21,7 +21,7 @@ dmi=$(sudo -n dmidecode -t slot 2>/dev/null || true)
 declare -a SLOTS
 while IFS= read -r line; do
   case "$line" in
-    *"Designation:"*) d=${line#*Designation: }; d=${d# }; cur=("$d") ;;
+    *"Designation:"*) d=${line#*Designation: }; d=${d# } ;;
     *"Type:"*) [[ ${line#*Type: } == *PCI\ Express* ]] && type="PCIe" || type="autre" ;;
     *"Current Usage:"*) usage=${line#*Current Usage: } ;;
     *"Bus Address:"*) addr=${line#*Bus Address: }; SLOTS+=("$d|$type|$usage|$addr"); unset d type usage addr ;;
@@ -30,9 +30,10 @@ done <<< "$dmi"
 
 # largeur négociée sur chaque pont PCIe (LnkCap = max du slot, LnkSta = formé)
 lien() {
-  local b="$1" cap sta
-  cap=$(sudo -n lspci -vv -s "$b" 2>/dev/null | grep -m1 "LnkCap:" | sed 's/.*Width //;s/,.*//')
-  sta=$(sudo -n lspci -vv -s "$b" 2>/dev/null | grep -m1 "LnkSta:" | sed 's/.*Width //;s/,.*//')
+  local b="$1" cap sta out
+  out=$(sudo -n lspci -vv -s "$b" 2>/dev/null || true)
+  cap=$(printf '%s\n' "$out" | sed -n 's/.*LnkCap:.*Width \([^,]*\).*/\1/p')
+  sta=$(printf '%s\n' "$out" | sed -n 's/.*LnkSta:.*Width \([^,]*\).*/\1/p')
   echo "${cap:-?}/${sta:-?}"
 }
 rp=$(lspci -Dnn 2>/dev/null | grep -cE "00:1c\.[0-9]+.*PCI bridge" || true)

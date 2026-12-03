@@ -15,7 +15,7 @@ NAME="${1:-}"
 DEST="${REPO_ROOT}/experiments/${NAME}"
 [ ! -e "${DEST}" ] || die "already exists: ${DEST#"${REPO_ROOT}/"}"
 
-cp -r "${REPO_ROOT}/experiments/template" "${DEST}"
+cp -R "${REPO_ROOT}/experiments/template" "${DEST}"
 grep -rl '@PROJECT@' "${DEST}" | while read -r file; do
     sed -i "s/@PROJECT@/${NAME}/g" "${file}"
 done

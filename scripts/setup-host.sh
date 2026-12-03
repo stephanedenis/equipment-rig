@@ -134,7 +134,7 @@ fi
 # ---------------------------------------------------------------------------
 info "configuring ${LAB_IFACE} as ${LAB_IP}/${LAB_PREFIX}"
 if command -v nmcli >/dev/null 2>&1 && systemctl is-active --quiet NetworkManager; then
-    if nmcli -t -f NAME connection show | grep -qx 'rig-lab'; then
+    if grep -qx 'rig-lab' < <(nmcli -t -f NAME connection show); then
         run nmcli connection modify rig-lab \
             connection.interface-name "${LAB_IFACE}" \
             ipv4.method manual \
@@ -167,7 +167,7 @@ else
 fi
 
 if [ "${DRY_RUN}" -eq 0 ]; then
-    ip -4 -brief address show dev "${LAB_IFACE}" | grep -q "${LAB_IP}/" \
+    grep -q "${LAB_IP}/" < <(ip -4 -brief address show dev "${LAB_IFACE}" 2>/dev/null) \
         || die "${LAB_IFACE} did not get ${LAB_IP}; check 'nmcli device status'"
 fi
 
@@ -194,7 +194,7 @@ run firewall-cmd --permanent --zone=trusted --change-interface="${LAB_IFACE}"
 if [ "${ENABLE_NAT}" = "1" ] && [ -n "${UPLINK}" ]; then
     run firewall-cmd --permanent --zone="${UPLINK_ZONE}" --add-masquerade
     if firewall-cmd --permanent --get-policies >/dev/null 2>&1; then
-        if ! firewall-cmd --permanent --get-policies | grep -qx 'rig-lab-forward'; then
+        if ! grep -qx 'rig-lab-forward' < <(firewall-cmd --permanent --get-policies 2>/dev/null); then
             run firewall-cmd --permanent --new-policy=rig-lab-forward
         fi
         run firewall-cmd --permanent --policy=rig-lab-forward --set-target=ACCEPT
@@ -213,7 +213,7 @@ elif [ "${ENABLE_NAT}" != "1" ]; then
         run firewall-cmd --permanent --zone="${UPLINK_ZONE}" --remove-masquerade
     fi
     if firewall-cmd --permanent --get-policies >/dev/null 2>&1 \
-       && firewall-cmd --permanent --get-policies | grep -qx 'rig-lab-forward'; then
+       && grep -qx 'rig-lab-forward' < <(firewall-cmd --permanent --get-policies 2>/dev/null); then
         run firewall-cmd --permanent --delete-policy=rig-lab-forward
     fi
 fi
