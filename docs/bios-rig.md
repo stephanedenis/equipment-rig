@@ -131,7 +131,11 @@ lspci -vv -s <bus>:00.0 | grep -E "LnkCap|LnkSta"
 
 Le BIOS n'est visible qu'au POST/à l'écran de setup. Avec un convertisseur **VGA → USB** branché sur **hauru** (la machine de l'agent) :
 
-1. Brancher le convertisseur ; repérer le périphérique : `v4l2-ctl --list-devices` (ou `ls /dev/video*` ; hauru a déjà `video0..4` pour ses caméras).
+1. Brancher le convertisseur ; repérer le périphérique : `ls /dev/video*` (hauru a déjà `video0..4` pour sa webcam ; le convertisseur est apparu en **`video5`**, nom « USB3.0 capture »). **Sans dépendance**, le script du dépôt capture directement :
+   ```bash
+   python3 scripts/capture_vga.py /dev/video5 /tmp/bios.png
+   ```
+   (V4L2 + PNG en Python stdlib ; testé le 2026-12-04 : 1920×1080 YUYV, 3,9 Mo.)
 2. Capturer une image :
    ```bash
    ffmpeg -f v4l2 -i /dev/videoN -frames:v 1 /tmp/bios.png
