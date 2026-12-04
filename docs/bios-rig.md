@@ -152,3 +152,12 @@ Si le convertisseur est branché sur le **rig**, capturer localement puis `scp` 
 | Date | Fait | Mesure |
 |---|---|---|
 | 2026-12-03 | Doc créée ; état mesuré | BIOS 5.6.5 ; 11 devices ; 0 root port PCH ; 4/4 cartes en JTAG |
+
+## 9. Captures
+
+| Fichier | Contenu |
+|---|---|
+| [`captures/bios-main-800x600.png`](captures/bios-main-800x600.png) | Page **Main** de l'Aptio, 800×600, **noir sur gris** (palette réduite à 2 niveaux) |
+| [`captures/bios-main-2x.png`](captures/bios-main-2x.png) | Même image ×2 (nearest), pour la lisibilité en documentation |
+
+**Méthode.** Capture VGA-USB en **800×600 YUYV** (12 trames de chauffe, mmap correct), puis **median cut 4 couleurs sans dithering** et remappage : le boîtier décale le noir du BIOS vers un **bleu sombre** (≈ `#242484`) ; la composante bleue est ramenée au **noir pur** (`#000000`), le fond au gris `#9E9E9E`. Le résultat est net, sans anti-aliasing, et fidèle à la palette du BIOS (2 couleurs).
