@@ -14,8 +14,8 @@ use v4l::prelude::*;
 use v4l::video::Capture;
 use v4l::FourCC;
 
-const W: usize = 640;
-const H: usize = 480;
+const W: usize = 800;
+const H: usize = 600;
 const PANEL: usize = 320;
 const WIN_W: usize = W + PANEL;
 const WIN_H: usize = H;
@@ -122,7 +122,13 @@ fn main() -> Result<()> {
         let (frame, _) = stream.next().context("frame V4L2")?;
         n += 1;
         if n <= WARMUP { continue; }
-        let rgb = yuyv_to_rgb(frame);
+        let mut rgb = yuyv_to_rgb(frame);
+        // palette réduite du BIOS : texte noir, fond gris (le boîtier décale le noir en bleu)
+        for px in rgb.chunks_exact_mut(3) {
+            let l = (299 * px[0] as u32 + 587 * px[1] as u32 + 114 * px[2] as u32) / 1000;
+            let v: u8 = if l < 100 { 0 } else { 158 };
+            px[0] = v; px[1] = v; px[2] = v;
+        }
         for y in 0..H {
             for x in 0..W {
                 let j = (y * W + x) * 3;
