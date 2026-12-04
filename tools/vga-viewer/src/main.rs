@@ -1,10 +1,11 @@
 // vga-viewer — affiche /dev/videoN (VGA-USB) et décode le texte par OCR (ocrs, pur Rust).
+// Palette VGA 16 couleurs (EGA/IBM), OCR sur l'image d'origine agrandie x2.
 use anyhow::{Context, Result};
 use font8x8::{UnicodeFonts, BASIC_FONTS};
 use minifb::{Key, Window, WindowOptions};
 use ocrs::{OcrEngine, OcrEngineParams};
-use rten_tensor::{NdTensor, AsView};
 use rten::Model;
+use rten_tensor::{AsView, NdTensor};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::thread;
 use std::time::Duration;
@@ -20,6 +21,34 @@ const PANEL: usize = 320;
 const WIN_W: usize = W + PANEL;
 const WIN_H: usize = H;
 const WARMUP: u64 = 20;
+const OCR_SCALE: usize = 2;
+
+// Palette VGA/EGA standard (16 couleurs, 0xAA = 170, 0x55 = 85).
+const VGA: [(u8, u8, u8); 16] = [
+    (0, 0, 0), (0, 0, 170), (0, 170, 0), (0, 170, 170),
+    (170, 0, 0), (170, 0, 170), (170, 85, 0), (170, 170, 170),
+    (85, 85, 85), (85, 85, 255), (85, 255, 85), (85, 255, 255),
+    (255, 85, 85), (255, 85, 255), (255, 255, 85), (255, 255, 255),
+];
+
+fn vga_lut() -> Vec<[u8; 3]> {
+    let mut lut = Vec::with_capacity(32768);
+    for r in 0..32usize {
+        for g in 0..32usize {
+            for b in 0..32usize {
+                let (rr, gg, bb) = ((r * 8 + 4) as i32, (g * 8 + 4) as i32, (b * 8 + 4) as i32);
+                let mut best = VGA[0];
+                let mut bd = i32::MAX;
+                for &(pr, pg, pb) in VGA.iter() {
+                    let d = (rr - pr as i32).pow(2) + (gg - pg as i32).pow(2) + (bb - pb as i32).pow(2);
+                    if d < bd { bd = d; best = (pr, pg, pb); }
+                }
+                lut.push([best.0, best.1, best.2]);
+            }
+        }
+    }
+    lut
+}
 
 fn yuyv_to_rgb(data: &[u8]) -> Vec<u8> {
     let mut out = vec![0u8; W * H * 3];
@@ -75,6 +104,7 @@ fn wrap(s: &str, n: usize) -> Vec<String> {
 fn main() -> Result<()> {
     let path = std::env::args().nth(1).unwrap_or_else(|| "/dev/video5".into());
     let models = std::env::args().nth(2).unwrap_or_else(|| "models".into());
+    let lut = vga_lut();
 
     let (tx_frame, rx_frame): (Sender<Vec<u8>>, Receiver<Vec<u8>>) = channel();
     let (tx_text, rx_text): (Sender<String>, Receiver<String>) = channel();
@@ -93,14 +123,19 @@ fn main() -> Result<()> {
             Some(e) => e,
             None => { let _ = tx_text.send("ERREUR: modeles OCR introuvables".into()); return; }
         };
+        let w2 = W * OCR_SCALE; let h2 = H * OCR_SCALE;
         while let Ok(rgb) = rx_frame.recv() {
-            let mut data = vec![0f32; 3 * W * H];
-            for i in 0..W * H {
-                data[i] = rgb[3 * i] as f32 / 255.0;
-                data[W * H + i] = rgb[3 * i + 1] as f32 / 255.0;
-                data[2 * W * H + i] = rgb[3 * i + 2] as f32 / 255.0;
+            let mut data = vec![0f32; 3 * w2 * h2];
+            for y in 0..h2 {
+                for x in 0..w2 {
+                    let si = ((y / OCR_SCALE) * W + (x / OCR_SCALE)) * 3;
+                    let di = y * w2 + x;
+                    data[di] = rgb[si] as f32 / 255.0;
+                    data[w2 * h2 + di] = rgb[si + 1] as f32 / 255.0;
+                    data[2 * w2 * h2 + di] = rgb[si + 2] as f32 / 255.0;
+                }
             }
-            let tensor = NdTensor::from_data([3, W, H], data);
+            let tensor = NdTensor::from_data([3, h2, w2], data);
             let input = match engine.prepare_input(tensor.view()) { Ok(i) => i, Err(_) => continue };
             let text = engine.get_text(&input).unwrap_or_default();
             let _ = tx_text.send(text);
@@ -113,26 +148,24 @@ fn main() -> Result<()> {
     let _ = dev.set_format(&fmt);
     let mut stream = MmapStream::with_buffers(&dev, Type::VideoCapture, 4).context("stream V4L2")?;
 
-    let mut window = Window::new("VGA + OCR (ocrs)", WIN_W, WIN_H, WindowOptions::default())?;
+    let mut window = Window::new("VGA + OCR (palette VGA 16)", WIN_W, WIN_H, WindowOptions::default())?;
     let mut buf = vec![0u32; WIN_W * WIN_H];
     let mut text = String::from("OCR en attente...");
     let mut n: u64 = 0;
-
     while window.is_open() && !window.is_key_down(Key::Escape) {
         let (frame, _) = stream.next().context("frame V4L2")?;
         n += 1;
         if n <= WARMUP { continue; }
-        let mut rgb = yuyv_to_rgb(frame);
-        // palette réduite du BIOS : texte noir, fond gris (le boîtier décale le noir en bleu)
-        for px in rgb.chunks_exact_mut(3) {
-            let l = (299 * px[0] as u32 + 587 * px[1] as u32 + 114 * px[2] as u32) / 1000;
-            let v: u8 = if l < 100 { 0 } else { 158 };
-            px[0] = v; px[1] = v; px[2] = v;
-        }
+        let rgb_orig = yuyv_to_rgb(frame);
+        if n % 45 == 0 { let _ = tx_frame.send(rgb_orig.clone()); }
         for y in 0..H {
             for x in 0..W {
                 let j = (y * W + x) * 3;
-                buf[y * WIN_W + x] = ((rgb[j] as u32) << 16) | ((rgb[j + 1] as u32) << 8) | (rgb[j + 2] as u32);
+                let idx = (((rgb_orig[j] as usize) >> 3) << 10)
+                    | (((rgb_orig[j + 1] as usize) >> 3) << 5)
+                    | ((rgb_orig[j + 2] as usize) >> 3);
+                let c = lut[idx];
+                buf[y * WIN_W + x] = ((c[0] as u32) << 16) | ((c[1] as u32) << 8) | (c[2] as u32);
             }
         }
         for y in 0..H { for x in W..WIN_W { buf[y * WIN_W + x] = 0x1E1E1E; } }
@@ -140,7 +173,6 @@ fn main() -> Result<()> {
         let mut y = 10;
         for line in wrap(&text, 38).iter().take(44) { draw_text(&mut buf, W + 8, y, line); y += 10; }
         window.update_with_buffer(&buf, WIN_W, WIN_H)?;
-        if n % 45 == 0 { let _ = tx_frame.send(rgb); }
         thread::sleep(Duration::from_millis(5));
     }
     Ok(())
