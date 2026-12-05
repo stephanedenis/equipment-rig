@@ -196,3 +196,19 @@ uniquement dans ce contexte. Détails et limites :
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+## Carte des dépôts
+
+Ce dépôt ne contient que ce qui est **spécifique au banc** (matériel, réseau, BIOS, JTAG, images,
+PXE/NFS). Les autres sujets vivent dans leurs dépôts :
+
+| Sujet | Dépôt | Contenu |
+|---|---|---|
+| **Ce banc** (rig GW-B856D, PXE/NFS, BIOS, réseau, JTAG) | `equipment-rig` (ce dépôt) | `ansible/`, `docs/`, `scripts/`, captures BIOS |
+| **Cartes FPGA** (Stratix V Storey Peak, designs, build, programmation) | [`FPGA-Stratix-V`](https://github.com/stephanedenis/FPGA-Stratix-V) | RTL, Qsys, `build_*.sh`, 2ᵉ HIP, SVF, LED de lien |
+| **Drave** (modèle natif, bancs, résultats, théorie) | [`Qtrinet`](https://github.com/stephanedenis/drave) | `docs/`, `reports/`, `journal/`, `tools/` |
+| **Capture de menus BIOS** (outil générique VGA-USB + OCR) | [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) | `bios_capture.py`, `bios_view.py` |
+
+Règles de partage : un **design FPGA** ou une **procédure de programmation** va dans `FPGA-Stratix-V` ;
+un **résultat de modèle** va dans `Qtrinet` ; un **outil de capture réutilisable** va dans
+`bios-menu-capture` ; ce dépôt référence et ne duplique pas.
