@@ -180,3 +180,9 @@ la cible.
 Un vrai multi-nœuds demandera de rendre l'inventaire et les réservations
 paramétrables par une liste (`NODES`), plutôt qu'un seul `RIG_*`. C'est une
 évolution naturelle du dépôt, pas encore implémentée.
+
+## Voir aussi
+
+- [`pcie-slots.md`](pcie-slots.md) — la NIC Realtek est sur `PEG0` (`J6B2`), en x1 ; c'est le seul lien réseau du rig.
+- [`stratix-pcie.md`](stratix-pcie.md) — déplacer la NIC vers un slot PCH x1 pour libérer `PEG0`.
+- [`hardware.md`](hardware.md) — inventaire matériel et topologie PCIe.

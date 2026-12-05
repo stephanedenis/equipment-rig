@@ -196,3 +196,10 @@ make ssh CMD='journalctl -b -u ssh'
 
 En cas d'échec avant SSH, brancher un écran ou un câble série (115200 8N1) :
 le menu iPXE et l'initramfs s'affichent sur les deux consoles.
+
+## Voir aussi
+
+- [`bios-rig.md`](bios-rig.md) — CSM/PXE et réglages BIOS.
+- [`bios/README.md`](bios/README.md) — captures des menus BIOS.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — capture VGA-USB + OCR.
+- [`troubleshooting.md`](troubleshooting.md) — diagnostics de boot.

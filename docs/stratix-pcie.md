@@ -35,21 +35,17 @@ le banc de Hauru. Une Storey Peak d'usine se configure en **endpoint PCIe x8**
   seulement le pull-up faible du FPGA) ;
 - seules deux LED de la carte sont pilotées (LED7 fixe = mode sûr, LED0 clignote).
 
-```bash
-cd ~/GitHub/FPGA-Stratix-V/safe_idle
-source ../tools/quartus_env.sh
-quartus_sh --flow compile safe_idle          # ~2 min
-# SRAM d'abord (volatile), pour valider :
-bash ../tools/quartus_pgm_otma.sh -m jtag -o "p;output_files/safe_idle.sof"
-# puis flash (persistant, survit à la coupure) :
-quartus_cpf -c -d EPCQ256 -s 5SGSMD5K1F40C1 output_files/safe_idle.sof safe_idle.jic
-bash ../tools/quartus_pgm_otma.sh -m jtag -o "p;safe_idle.jic"
-```
+La compilation, la programmation SRAM/flash (SFL, `.jic`) et le retour usine
+sont décrits, avec les commandes à jour, dans
+[`safe_idle/README.md`](../../FPGA-Stratix-V/safe_idle/README.md) (dépôt local
+`FPGA-Stratix-V`) : cette procédure appartient au dépôt FPGA, elle n'est pas
+dupliquée ici.
 
 Une fois la carte dans un slot du rig : `lspci -Dnn | grep -i 1414` doit **ne
 rien renvoyer**. Le slot est occupé mécaniquement, mais muet sur le bus — le
 BIOS passe outre. Sauvegarder l'image d'usine avant la première écriture flash
-(procédure et image publique dans `FPGA-Stratix-V/safe_idle/README.md`).
+(procédure et image publique dans le même
+[`safe_idle/README.md`](../../FPGA-Stratix-V/safe_idle/README.md)).
 
 ## 1. Avant d'insérer la carte
 
@@ -329,12 +325,16 @@ une seule carte** dans PEG0 et valider l'énumération avant de toucher aux
 bitstreams.
 
 Le plan de développement du bitstream x1 est dans le dépôt voisin :
-`../../FPGA-Stratix-V/docs/projet-pcie-x1.md` (projet `pcie_x1/`).
+[`projet-pcie-x1.md`](../../FPGA-Stratix-V/docs/projet-pcie-x1.md) (projet `pcie_x1/`).
 
 ## 8. Références utiles
 
 - [`hardware.md`](hardware.md) — inventaire complet, topologie PCIe.
 - [`pcie-slots.md`](pcie-slots.md) — slots, NIC dans PEG0, largeur négociée.
 - [`runbook.md`](runbook.md) — exploitation du rig.
+- [`../../FPGA-Stratix-V/README.md`](../../FPGA-Stratix-V/README.md) — designs, builds et programmation (SVF, OpenOCD, 2ᵉ HIP) ; dépôt local, pas de remote public.
+- [`../../FPGA-Stratix-V/docs/toolchain.md`](../../FPGA-Stratix-V/docs/toolchain.md) — Quartus 21.1, licence, chaîne JTAG FT232H.
+- [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) — registre des quatre cartes.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — capture VGA-USB et OCR des menus BIOS.
 - Intel FPGA PCIe bring-up : vérifier l'énumération, les BAR, le link training
   et l'alimentation auxiliaire avant de suspecter le bitstream.

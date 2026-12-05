@@ -590,3 +590,10 @@ Les données brutes de cette collecte sont dans
 [`inventory/raw/gw-b856d-2026-12-01.txt`](../inventory/raw/gw-b856d-2026-12-01.txt).
 
 > Configuration BIOS PCIe : voir [`bios-rig.md`](bios-rig.md).
+
+## Voir aussi
+
+- [`pcie-slots.md`](pcie-slots.md) — placement des cartes et largeur négociée.
+- [`stratix-pcie.md`](stratix-pcie.md) — réglages BIOS et diagnostic pour la carte Stratix.
+- [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) — registre des cartes Storey Peak (étiquettes, sauvegardes, emplacement) ; dépôt local.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — capture VGA-USB et OCR des menus BIOS.

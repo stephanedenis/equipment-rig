@@ -133,6 +133,28 @@ La licence (fichier `.lic`) doit être placée dans l'environnement
 `XILINXD_LICENSE_FILE`, par exemple via `/var/lib/rig/tools/xilinx/license.env`
 sourcé par le wrapper. Ne jamais committer de licence dans le dépôt.
 
+## Carte Stratix V (Storey Peak)
+
+Le flow ci-dessus couvre les petites cartes iCE40/ECP5/Gowin. La carte
+Microsoft **Storey Peak** (Stratix V GS) a son propre dépôt : `FPGA-Stratix-V`
+(dépôt local `../../FPGA-Stratix-V`, pas de remote public). Il porte les designs,
+les builds et la programmation :
+
+- [`docs/toolchain.md`](../../FPGA-Stratix-V/docs/toolchain.md) — Quartus Standard
+  21.1, licence, chaîne JTAG FT232H, hack 2ᵉ HIP `preload_me.so` ;
+- [`tools/build_x8.sh`](../../FPGA-Stratix-V/tools/build_x8.sh) — Qsys,
+  compilation, SVF ;
+- [`tools/jtag_program_svf.sh`](../../FPGA-Stratix-V/tools/jtag_program_svf.sh) et
+  [`tools/quartus_pgm_otma.sh`](../../FPGA-Stratix-V/tools/quartus_pgm_otma.sh) —
+  programmation SRAM et flash (SFL, `.jic`, CRC) ;
+- [`safe_idle/README.md`](../../FPGA-Stratix-V/safe_idle/README.md) — bitstream
+  inerte et procédure flash complète.
+
+**Le build Quartus se fait sur Hauru, pas sur le rig** (Celeron, 8 Go, pas de
+licence) ; seul le SVF est copié dans `/var/lib/rig/tools/` pour la
+programmation depuis le rig. Le registre des cartes (étiquette, sauvegarde,
+slot) est [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md).
+
 ## PCIe et accélérateurs
 
 Avant d'insérer une carte, lire le placement et la largeur réellement négociée :
@@ -188,3 +210,10 @@ make ssh CMD='cd /var/lib/rig/work/blinky && make synth pnr'
 - Vérifier les tensions d'E/S (1,8 V vs 3,3 V) avant de relier un programmateur.
 - Utiliser un bracelet antistatique et un plan de travail relié à la terre.
 - Les risers x1 USB sont fragiles : ne pas les déplacer sous tension.
+
+## Voir aussi
+
+- [`pcie-slots.md`](pcie-slots.md) — placement des cartes et largeur négociée.
+- [`stratix-pcie.md`](stratix-pcie.md) — réglages BIOS et diagnostic de la carte Stratix.
+- [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) — registre des cartes.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — capture VGA-USB et OCR des menus BIOS.

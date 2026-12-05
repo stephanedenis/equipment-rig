@@ -99,7 +99,7 @@
 **Après.**
 7. `lspci -Dnn | grep -c 00:1c` doit être **> 0** (les root ports apparaissent).
 8. `dmidecode -t slot` : vérifier la cohérence.
-9. Programmer la carte 1 en SRAM (SVF + OpenOCD, cf. `docs/jtag-rig.md`) puis `echo 1 > /sys/bus/pci/rescan` ; `lspci -Dnn | grep -i 1414` doit montrer l'endpoint.
+9. Programmer la carte 1 en SRAM (SVF + OpenOCD, cf. [`stratix-pcie.md`](stratix-pcie.md) et [`../../FPGA-Stratix-V/docs/toolchain.md`](../../FPGA-Stratix-V/docs/toolchain.md) §4) puis `echo 1 > /sys/bus/pci/rescan` ; `lspci -Dnn | grep -i 1414` doit montrer l'endpoint.
 10. Lire le **LnkSta** : `lspci -vv -s <bus>:00.0 | grep -E "LnkCap|LnkSta"` → largeur **x1** dans un slot x1, **x8** dans le PEG.
 
 **Rollback.** `Restore Defaults` (ou remettre les valeurs notées) ; si le POST bloque après un changement, couper l'alimentation, retirer la carte du slot concerné, redémarrer, puis rétablir.
@@ -147,6 +147,10 @@ Le BIOS n'est visible qu'au POST/à l'écran de setup. Avec un convertisseur **V
 
 Si le convertisseur est branché sur le **rig**, capturer localement puis `scp` l'image sur hauru.
 
+Pour la capture **en série** (navigation clavier, OCR, déduplication par empreinte),
+utiliser l'outil public [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) ;
+`scripts/capture_vga.py` ne prend qu'une image.
+
 ## 8. Journal
 
 | Date | Fait | Mesure |
@@ -161,3 +165,10 @@ Si le convertisseur est branché sur le **rig**, capturer localement puis `scp` 
 | [`captures/bios-main-2x.png`](captures/bios-main-2x.png) | Même image ×2 (nearest), pour la lisibilité en documentation |
 
 **Méthode.** Capture VGA-USB en **800×600 YUYV** (12 trames de chauffe, mmap correct), puis **median cut 4 couleurs sans dithering** et remappage : le boîtier décale le noir du BIOS vers un **bleu sombre** (≈ `#242484`) ; la composante bleue est ramenée au **noir pur** (`#000000`), le fond au gris `#9E9E9E`. Le résultat est net, sans anti-aliasing, et fidèle à la palette du BIOS (2 couleurs).
+
+## Voir aussi
+
+- [`bios/README.md`](bios/README.md) — les 165 écrans capturés et leur index.
+- [`pcie-slots.md`](pcie-slots.md) — slots et largeur négociée.
+- [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) — quelle carte est dans quel slot.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — outil de capture VGA-USB + OCR.

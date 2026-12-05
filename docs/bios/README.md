@@ -6,7 +6,7 @@ archivés par empreinte perceptuelle : `captures/<sha256>.png` (palette VGA 16),
 
 ## Méthode
 
-- Visionneuse/capture web (`bios-menu-capture`, repo public) : image live + OCR + archivage.
+- Visionneuse/capture web ([`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture), repo public) : image live + OCR + archivage.
 - Palette VGA/EGA 16 couleurs (couleurs d'origine du BIOS) ; `--mono` pour noir sur gris.
 - Navigation libre au clavier ; chaque écran stable et nouveau est capturé une seule fois.
 - L'OCR (RapidOCR) fournit les **coordonnées** des blocs, ce qui permet de reconstituer la
@@ -191,4 +191,11 @@ D'après [`../bios-rig.md`](../bios-rig.md) :
 - **System Agent (SA) Configuration** : PEG / bifurcation x8x8 si proposé.
 - **Above 4G Decoding** (PCI Subsystem) → *Enabled*.
 - Ne jamais désactiver le PEG (la NIC = seul lien réseau).
+
+## Voir aussi
+
+- [`../bios-rig.md`](../bios-rig.md) — configuration PCIe et méthode de capture.
+- [`../pcie-slots.md`](../pcie-slots.md) — slots et largeur négociée.
+- [`../../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../../FPGA-Stratix-V/docs/inventaire-cartes.md) — registre des cartes.
+- [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) — outil de capture VGA-USB + OCR.
 

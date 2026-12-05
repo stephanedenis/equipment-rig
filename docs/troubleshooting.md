@@ -166,6 +166,14 @@ ls -l /dev/bus/usb/*/*
   reconnecter après modification) ;
 - certains câbles clone FTDI nécessitent `-c ft2232` explicite.
 
+Pour une **Storey Peak** (Stratix V), la chaîne est celle du dépôt
+`FPGA-Stratix-V` (dépôt local) : FT232H embarqué, `jtag_scan.sh`,
+`jtag_read_id.sh`, `jtag_program_svf.sh`, `quartus_pgm_otma.sh`. Voir
+[`stratix-pcie.md`](stratix-pcie.md) et
+[`../../FPGA-Stratix-V/docs/toolchain.md`](../../FPGA-Stratix-V/docs/toolchain.md) §4.
+Le port JTAG n'apparaît pas : vérifier d'abord le câble USB et la présence dans
+`lsusb` (`0403:6014`), puis le slot et le BIOS ([`pcie-slots.md`](pcie-slots.md)).
+
 ## L'heure est fausse
 
 Normal sans RTC fiable et sans NAT. `timedatectl` sur le nœud ; si le NAT est

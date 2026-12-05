@@ -173,10 +173,16 @@ même image servent tous les nœuds.
 ## 7. Ajouter une carte PCIe
 
 1. couper l'alimentation (prise + PSU) ;
-2. installer la carte, vérifier le riser et l'alimentation auxiliaire ;
-3. redémarrer, `make ssh CMD='lspci -Dnn'` ;
-4. vérifier la largeur négociée : `sudo lspci -vv -s <slot> | grep LnkSta` ;
-5. tester la stabilité (`stress-ng`, charge de la carte) avant de l'intégrer.
+2. lire [`pcie-slots.md`](pcie-slots.md) : slot, largeur attendue, NIC sur `PEG0` ;
+3. pour une **Storey Peak**, vérifier que la flash porte `safe_idle` avant
+   insertion ([`stratix-pcie.md`](stratix-pcie.md) et
+   [`../../FPGA-Stratix-V/safe_idle/README.md`](../../FPGA-Stratix-V/safe_idle/README.md)) ;
+4. installer la carte, vérifier le riser et l'alimentation auxiliaire ;
+5. redémarrer, `make ssh CMD='lspci -Dnn'` ;
+6. vérifier la largeur négociée : `sudo lspci -vv -s <slot> | grep LnkSta` ;
+7. noter le slot dans
+   [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) ;
+8. tester la stabilité (`stress-ng`, charge de la carte) avant de l'intégrer.
 
 Pas de passthrough PCIe : le Celeron G1840 n'a pas de VT-d. La carte est
 utilisée par l'hôte.

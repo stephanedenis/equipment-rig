@@ -49,4 +49,6 @@ le nœud vivent uniquement sur ce segment. Le NAT vers la box est optionnel
 ## Références
 
 - [`docs/network.md`](../network.md)
+- [`pcie-slots.md`](../pcie-slots.md) — la NIC est sur `PEG0`/`J6B2`, en x1.
+- [`stratix-pcie.md`](../stratix-pcie.md) — déplacer la NIC pour libérer `PEG0`.
 - `scripts/setup-host.sh`

@@ -63,3 +63,10 @@ make slots ARGS=--json    # pour un journal de bringup
 
 `scripts/slots_pcie.sh` peut aussi être copié sur le rig ou exécuté via
 `ssh lab@gw-b856d.lab.rig 'bash -s' < scripts/slots_pcie.sh`.
+
+## Voir aussi
+
+- [`stratix-pcie.md`](stratix-pcie.md) — réglages BIOS (PEG, Above 4G) et diagnostic « écran noir ».
+- [`../../FPGA-Stratix-V/docs/projet-pcie-auto.md`](../../FPGA-Stratix-V/docs/projet-pcie-auto.md) — négociation de largeur par le LTSSM, x8x8, repli inerte (dépôt local).
+- [`../../FPGA-Stratix-V/docs/inventaire-cartes.md`](../../FPGA-Stratix-V/docs/inventaire-cartes.md) — quelle carte (SP-1…SP-4) est dans quel slot.
+- [`../../FPGA-Stratix-V/safe_idle/README.md`](../../FPGA-Stratix-V/safe_idle/README.md) — bitstream inerte à programmer avant d'insérer une carte.
