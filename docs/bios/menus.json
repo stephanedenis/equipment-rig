@@ -1,0 +1,3193 @@
+{
+ "bios": "AMI Aptio 5.6.5",
+ "carte": "B85-K",
+ "captures": 165,
+ "pages": [
+  {
+   "id": "main",
+   "onglet": "Main",
+   "titre": "Main",
+   "titre_ocr": null,
+   "parent": null,
+   "note": "Page d'informations (lecture seule) ; sections en gras.",
+   "items": [
+    {
+     "nom": "BIOS Information",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "BIOS Vendor",
+     "valeur": "American Megatrends",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Core Version",
+     "valeur": "5.010",
+     "note": null,
+     "ocr": "Core version"
+    },
+    {
+     "nom": "Compliancy",
+     "valeur": "UEFI 2.4; PI 1.3",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Project Version",
+     "valeur": "B85-K 0.01 X64",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Processor Information",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "Name",
+     "valeur": "Haswell",
+     "note": "OCR « Haswe 11 »",
+     "ocr": "Haswe 11"
+    },
+    {
+     "nom": "Brand String",
+     "valeur": "Intel(R) Celeron(R) CPU G1840 @ 2.80GHz",
+     "note": "sur deux lignes",
+     "ocr": null
+    },
+    {
+     "nom": "Frequency",
+     "valeur": "2800 MHz",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Processor ID",
+     "valeur": "306c3",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Stepping",
+     "valeur": null,
+     "note": "non lisible",
+     "ocr": "stepping"
+    },
+    {
+     "nom": "Number of Processors",
+     "valeur": "2Core(s) / 2Thread(s)",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Microcode Revision",
+     "valeur": null,
+     "note": "valeur non lue par l'OCR",
+     "ocr": null
+    },
+    {
+     "nom": "GT Info",
+     "valeur": "GT1 (700 MHz)",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "IGFX VBIOS Version",
+     "valeur": "1030",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory RC Version",
+     "valeur": "1.8.0.3",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Total Memory",
+     "valeur": "8192 MB (DDR3)",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory Frequency",
+     "valeur": "1333 MHz",
+     "note": null,
+     "ocr": "Memory Frecuency"
+    },
+    {
+     "nom": "PCH Information",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "Name",
+     "valeur": "LynxPoint",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PCH SKU",
+     "valeur": "B85",
+     "note": "OCR « 885 » ; lecture pixel « B85 »",
+     "ocr": "885"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "671c9f1f",
+     "blocs": 53,
+     "items_visibles": 21,
+     "sha256": "671c9f1fca4abf9828eb462ee809dd453a17706564696fba126c0429c285ba96"
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "onglet": "Advanced",
+   "titre": "Advanced (racine)",
+   "titre_ocr": null,
+   "parent": null,
+   "note": "Liste des sous-menus de l'onglet ; aucun item n'a de valeur.",
+   "items": [
+    {
+     "nom": "CPU Configuration",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "ACPI Settings",
+     "valeur": null,
+     "note": "sous-menu → page ACPI Settings",
+     "ocr": null
+    },
+    {
+     "nom": "RTC Power On Configuration",
+     "valeur": null,
+     "note": "sous-menu → page RTC Power On",
+     "ocr": null
+    },
+    {
+     "nom": "SATA Configuration",
+     "valeur": null,
+     "note": "sous-menu → page SATA",
+     "ocr": null
+    },
+    {
+     "nom": "CSM Configuration",
+     "valeur": null,
+     "note": "OCR « csh » ; sous-menu → page CSM",
+     "ocr": null
+    },
+    {
+     "nom": "NVMe Configuration",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "USB Configuration",
+     "valeur": null,
+     "note": "sous-menu → page USB (Advanced)",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "2933b3af",
+     "blocs": 23,
+     "items_visibles": 7,
+     "sha256": "2933b3af30b6bcdea2e3c455c39c91d708a1a0df76af9292e24bd9b68302afee"
+    },
+    {
+     "sha256_court": "300d5fd0",
+     "blocs": 22,
+     "items_visibles": 7,
+     "sha256": "300d5fd00b5cc261ed85e1fa6d5bea058cc55cb2eb3b432b910926e455c1cfcf"
+    },
+    {
+     "sha256_court": "496a1c2d",
+     "blocs": 22,
+     "items_visibles": 7,
+     "sha256": "496a1c2de96bb046915f0e2b121554eccb14c35f0b959d1e79fc6c99af103683"
+    },
+    {
+     "sha256_court": "5547aad2",
+     "blocs": 22,
+     "items_visibles": 7,
+     "sha256": "5547aad285aa8111eb96c18945d6d0dea969d949673e6b1aca9ee278c8a286b3"
+    },
+    {
+     "sha256_court": "b000a34a",
+     "blocs": 22,
+     "items_visibles": 7,
+     "sha256": "b000a34ae6e60f298f19e1046cf053aca297e2d76dbd6e5feac1991ded5c44fb"
+    },
+    {
+     "sha256_court": "fcf0dbd2",
+     "blocs": 23,
+     "items_visibles": 6,
+     "sha256": "fcf0dbd2066ed194d738194c985b17883bb04859b637dd3170134512490b4b67"
+    }
+   ]
+  },
+  {
+   "id": "acpi",
+   "onglet": "Advanced",
+   "titre": "ACPI Settings",
+   "titre_ocr": null,
+   "parent": "Advanced (racine)",
+   "note": null,
+   "items": [
+    {
+     "nom": "Enable ACPI Auto Configuration",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "Enable AcI Auto Conf iguration"
+    },
+    {
+     "nom": "Enable Hibernation",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "ACPI Sleep State",
+     "valeur": "S1 (CPU Stop Clock)",
+     "note": null,
+     "ocr": "AcPI sleep state"
+    },
+    {
+     "nom": "Lock Legacy Resources",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "S3 Video Repost",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Wake Up",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PS2 Wake Up",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "Ps2 Wake Up"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "266caa3e",
+     "blocs": 32,
+     "items_visibles": 8,
+     "sha256": "266caa3e413d9736bad4eb27ed38fe1d33022158705c2aa2b7b1dcb1bc7164e4"
+    },
+    {
+     "sha256_court": "48ef4b23",
+     "blocs": 35,
+     "items_visibles": 8,
+     "sha256": "48ef4b239412fd3dd8f9f615b7ebb87fb0aafcecacf797646d8c91de1c962caf"
+    },
+    {
+     "sha256_court": "96d184aa",
+     "blocs": 32,
+     "items_visibles": 8,
+     "sha256": "96d184aa2147c750ff48f7fe165de60a73c4be764015cc1069f6dbaaa9c1932e"
+    },
+    {
+     "sha256_court": "c1bd0624",
+     "blocs": 34,
+     "items_visibles": 8,
+     "sha256": "c1bd0624a330306c4e021dc9cec943d2755fbc6be3ef577cba5fb4235f5a504a"
+    }
+   ]
+  },
+  {
+   "id": "rtc",
+   "onglet": "Advanced",
+   "titre": "RTC Power On Configuration",
+   "titre_ocr": null,
+   "parent": "Advanced (racine)",
+   "note": "Une seule capture, menu déroulant ouvert : la valeur du seul item est lue deux fois.",
+   "items": [
+    {
+     "nom": "RTC Power On Function",
+     "valeur": "Disabled",
+     "note": "OCR « [0 isabled] » ; menu déroulant : Disabled / Enabled / Dynamic Time",
+     "ocr": "RTC Pouer (n Function"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "e58c4a42",
+     "blocs": 22,
+     "items_visibles": 1,
+     "sha256": "e58c4a42c0782ffa9bdcac531626f15bfeea89fcd0a408dd2e5cc4b41c2271bb"
+    }
+   ]
+  },
+  {
+   "id": "sata",
+   "onglet": "Advanced",
+   "titre": "SATA Configuration",
+   "titre_ocr": null,
+   "parent": "Advanced (racine)",
+   "note": "L'en-tête « Serial ATA Port N » porte l'état du port (Empty) ; les items du port suivent.",
+   "items": [
+    {
+     "nom": "SATA Controller(s)",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "SATA Mode Selection",
+     "valeur": "AHCI",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "SATA Test Mode",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "SATA TeSt MOCe"
+    },
+    {
+     "nom": "Aggressive LPM Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Aggressive Lpm support"
+    },
+    {
+     "nom": "SATA Controller Speed",
+     "valeur": "Default",
+     "note": "OCR « Defauit »",
+     "ocr": "sATA Controller Speed"
+    },
+    {
+     "nom": "Software Feature Mask Configuration",
+     "valeur": null,
+     "note": "sous-menu → page dédiée",
+     "ocr": null
+    },
+    {
+     "nom": "Serial ATA Port 0",
+     "valeur": "Empty",
+     "note": "en-tête de port ; état = Empty",
+     "ocr": null
+    },
+    {
+     "nom": "  Software Preserve",
+     "valeur": "Unknown",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Port 0",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Port o"
+    },
+    {
+     "nom": "  Hot Plug",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  External SATA",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "External sATA"
+    },
+    {
+     "nom": "  SATA Device Type",
+     "valeur": "Solid State Drive",
+     "note": null,
+     "ocr": "SATA Device Type"
+    },
+    {
+     "nom": "  Spin Up Device",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "spin Up Device"
+    },
+    {
+     "nom": "Serial ATA Port 1",
+     "valeur": "Empty",
+     "note": "en-tête de port",
+     "ocr": null
+    },
+    {
+     "nom": "  Software Preserve",
+     "valeur": "Unknown",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Port 1",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Port i"
+    },
+    {
+     "nom": "  Hot Plug",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  External SATA",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  SATA Device Type",
+     "valeur": "Hard Disk Drive",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Spin Up Device",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Serial ATA Port 2",
+     "valeur": "Empty",
+     "note": "en-tête de port",
+     "ocr": null
+    },
+    {
+     "nom": "  Software Preserve",
+     "valeur": "Unknown",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Port 2",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Hot Plug",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  External SATA",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  SATA Device Type",
+     "valeur": "Hard Disk Drive",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Spin Up Device",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Serial ATA Port 3",
+     "valeur": "Empty",
+     "note": "en-tête de port ; fin de page partiellement capturée",
+     "ocr": null
+    },
+    {
+     "nom": "  Software Preserve",
+     "valeur": "Unknown",
+     "note": "OCR « Unknoun »",
+     "ocr": null
+    },
+    {
+     "nom": "  Port 3",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "1cbdd5bc",
+     "blocs": 63,
+     "items_visibles": 24,
+     "sha256": "1cbdd5bc2c3a3fefc805643a86fef5e75c082b131de5ad6acd0ab28e4f91189a"
+    },
+    {
+     "sha256_court": "1f17b2be",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "1f17b2be3c3352e9244ce43fe03d29c5136b59913dc1c9d598abee025ddbd828"
+    },
+    {
+     "sha256_court": "25b80d98",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "25b80d989760be929dc6fa538aa7486a47f8b3e46a62a92f3a62f550e4ee3ee0"
+    },
+    {
+     "sha256_court": "27420b8c",
+     "blocs": 61,
+     "items_visibles": 24,
+     "sha256": "27420b8cb37b395d9a2d41f0d5847e4a650e2d545cc366e6008d2a077c2f0aea"
+    },
+    {
+     "sha256_court": "4fdfd222",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "4fdfd2228d21be40c1acd8bc0380b4b0487c0967a9e3f91995b7ed6642853e4f"
+    },
+    {
+     "sha256_court": "688782bb",
+     "blocs": 59,
+     "items_visibles": 23,
+     "sha256": "688782bbf4eb2fc465a8c3f03ba767d6d88d6a7701d5f482347e089155f92e23"
+    },
+    {
+     "sha256_court": "7c8d2718",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "7c8d2718e72232f227fad0243fae71c01d38c22e985dd4601fc94a4043380cb7"
+    },
+    {
+     "sha256_court": "a3d824bd",
+     "blocs": 63,
+     "items_visibles": 24,
+     "sha256": "a3d824bdeb13a84e76eb0e077a0add281c235cc1a03e63f216fa4ff4d42dc9a4"
+    },
+    {
+     "sha256_court": "c90c1ffb",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "c90c1ffbec94c0ba4d97d1777da1fe23bb486e12c7f3e032ad3d8fcaf935dc80"
+    },
+    {
+     "sha256_court": "d1fb2ca5",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "d1fb2ca5781e19ac657c990089aefefada86bd0d16969bddac6f9ed69ba43942"
+    },
+    {
+     "sha256_court": "e304f706",
+     "blocs": 61,
+     "items_visibles": 24,
+     "sha256": "e304f706e35494b42341cf14d06ebef106372c237fcc8e36cf8364d521ced935"
+    },
+    {
+     "sha256_court": "e3ac3ec4",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "e3ac3ec4aa0839dfb10b77c61e4929e2ff265abb4f480c4431c54593b6fde132"
+    },
+    {
+     "sha256_court": "f60ac43e",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "f60ac43eebb39f8a34a79fa417f7fa112c9a1d48d9864d6acea0b2963d7abd66"
+    }
+   ]
+  },
+  {
+   "id": "sfmc",
+   "onglet": "Advanced",
+   "titre": "Software Feature Mask Configuration",
+   "titre_ocr": null,
+   "parent": "SATA Configuration",
+   "note": "Page atteinte depuis SATA Configuration ; aucune ligne de titre visible (première ligne = RAID0).",
+   "items": [
+    {
+     "nom": "RAID0",
+     "valeur": "Enabled",
+     "note": "OCR « [Enatb led] »",
+     "ocr": "RAID0"
+    },
+    {
+     "nom": "RAID1",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "RAID10",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "RAID5",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Intel Rapid Recovery Technology",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "OROM UI and BANNER",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "HDD Unlock",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "LED Locate",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "IRRT Only on eSATA",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "IRRT OnIy On eSATA"
+    },
+    {
+     "nom": "Smart Response Technology",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "OROM UI Delay",
+     "valeur": null,
+     "note": "valeur masquée par le menu déroulant (commence par « 2 »)",
+     "ocr": "OROM VI Delay"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "40ca9665",
+     "blocs": 39,
+     "items_visibles": 11,
+     "sha256": "40ca966550f10c4e01726f955b91fa85572a0d6cad32fd91765c71b129e0a4ca"
+    },
+    {
+     "sha256_court": "d0a29a1f",
+     "blocs": 40,
+     "items_visibles": 11,
+     "sha256": "d0a29a1fc8244b077f071152ab9e754eb42ed98fed9493d680e3423b9a5cdb70"
+    }
+   ]
+  },
+  {
+   "id": "csm",
+   "onglet": "Advanced",
+   "titre": "CSM Configuration",
+   "titre_ocr": "Compatibility Support Module Configuration",
+   "parent": "Advanced (racine)",
+   "note": "Titre complet : « Compatibility Support Module Configuration ».",
+   "items": [
+    {
+     "nom": "CSM Support",
+     "valeur": "Enabled",
+     "note": "libellé non lu par l'OCR (valeur seule)",
+     "ocr": "csM suport"
+    },
+    {
+     "nom": "CSM16 Module Version",
+     "valeur": "07.76",
+     "note": null,
+     "ocr": "CsM16 Module version"
+    },
+    {
+     "nom": "GateA20 Active",
+     "valeur": "Upon Request",
+     "note": "OCR « Upon Recuest »",
+     "ocr": null
+    },
+    {
+     "nom": "Option ROM Messages",
+     "valeur": "Force BIOS",
+     "note": "OCR « Force BIos »",
+     "ocr": null
+    },
+    {
+     "nom": "Boot Option Filter",
+     "valeur": "Legacy only",
+     "note": null,
+     "ocr": "Boot option filter"
+    },
+    {
+     "nom": "Option ROM Execution",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "  Network",
+     "valeur": null,
+     "note": "non lisible (masqué par le menu déroulant)",
+     "ocr": "Net work"
+    },
+    {
+     "nom": "  Storage",
+     "valeur": null,
+     "note": "non lisible (masqué par le menu déroulant)",
+     "ocr": null
+    },
+    {
+     "nom": "  Video",
+     "valeur": "Legacy",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "  Other PCI Devices",
+     "valeur": "Legacy",
+     "note": "OCR « ILegacyl »",
+     "ocr": "other PcI devices"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "1522e55e",
+     "blocs": 35,
+     "items_visibles": 10,
+     "sha256": "1522e55ef4bc5dfb164e881a747720a4ffa803d4ebc0f062c2c7681a8e15c1c1"
+    },
+    {
+     "sha256_court": "3c8d69d6",
+     "blocs": 33,
+     "items_visibles": 10,
+     "sha256": "3c8d69d6e8ac5fcff788be9dc754df373ef879db62dc3c7e3921145e36847b66"
+    },
+    {
+     "sha256_court": "56ff6976",
+     "blocs": 34,
+     "items_visibles": 10,
+     "sha256": "56ff6976ebbf8f9e6ed42fb464707b8027474eeadac4cf39d5ca604418fc7653"
+    },
+    {
+     "sha256_court": "6fa7a5cc",
+     "blocs": 39,
+     "items_visibles": 11,
+     "sha256": "6fa7a5cc2ff09ad180c75096bf17d7f3b0dc778366d2e0980551fd257f83ee3f"
+    },
+    {
+     "sha256_court": "7658f691",
+     "blocs": 34,
+     "items_visibles": 11,
+     "sha256": "7658f6915371f104e12ac4b7a4f5ffb3dad17df3e611ebd816ce6acf1f24e5ed"
+    },
+    {
+     "sha256_court": "9be3ba12",
+     "blocs": 35,
+     "items_visibles": 11,
+     "sha256": "9be3ba128a27dacd4e4e319ab32ca91402ab281da737c7e9c364037fa5dd033d"
+    },
+    {
+     "sha256_court": "c947ad9b",
+     "blocs": 34,
+     "items_visibles": 10,
+     "sha256": "c947ad9b4785cc7e1baace65797a35fa46afeca6b2557e2315112654538da892"
+    }
+   ]
+  },
+  {
+   "id": "usbadv",
+   "onglet": "Advanced",
+   "titre": "USB Configuration",
+   "titre_ocr": null,
+   "parent": "Advanced (racine)",
+   "note": "Version « USB (Advanced) » pour la distinguer de Chipset → PCH-IO → USB Configuration.",
+   "items": [
+    {
+     "nom": "USB Module Version",
+     "valeur": "17",
+     "note": null,
+     "ocr": "UsB Module version"
+    },
+    {
+     "nom": "USB Controllers",
+     "valeur": "1 XHCI",
+     "note": "ligne d'information",
+     "ocr": "UsB Controllers:"
+    },
+    {
+     "nom": "USB Devices",
+     "valeur": "1 Keyboard, 1 Hub",
+     "note": "ligne d'information",
+     "ocr": "USB Devices:"
+    },
+    {
+     "nom": "Legacy USB Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Legacy Us8 support"
+    },
+    {
+     "nom": "XHCI Hand-off",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Mass Storage Driver Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB hardware delays and time-outs",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "  USB Transfer Time-out",
+     "valeur": "20 sec",
+     "note": null,
+     "ocr": "UsB transfer time-out"
+    },
+    {
+     "nom": "  Device Reset Time-out",
+     "valeur": "20 sec",
+     "note": "OCR « 20 3e0 » dans une capture",
+     "ocr": null
+    },
+    {
+     "nom": "  Device Power-up Delay",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "0f9692f7",
+     "blocs": 33,
+     "items_visibles": 13,
+     "sha256": "0f9692f7a6c14fcfc31cc88e9176c869c86044ae58b0e99ab32f450ce9f0ddd5"
+    },
+    {
+     "sha256_court": "2f838d5b",
+     "blocs": 37,
+     "items_visibles": 13,
+     "sha256": "2f838d5b5929a975c64e7e4af96aef224c0456a940ddbe3c68202f5eaeeb61dc"
+    },
+    {
+     "sha256_court": "57407fc1",
+     "blocs": 33,
+     "items_visibles": 13,
+     "sha256": "57407fc1d4a5ae8e360bf46a1d6b1ce63aef14ab81665c1d96e220077414cc6b"
+    },
+    {
+     "sha256_court": "a00f8087",
+     "blocs": 40,
+     "items_visibles": 13,
+     "sha256": "a00f80873a58c8f5ceb141eb75f48007dff31f24ffe704cb0967fc5cc11e5057"
+    },
+    {
+     "sha256_court": "a7dbe306",
+     "blocs": 40,
+     "items_visibles": 13,
+     "sha256": "a7dbe306b15f65d9aac54493b83e47efc20e7e033d908e67244d6c3687ddc837"
+    },
+    {
+     "sha256_court": "cc5195fb",
+     "blocs": 38,
+     "items_visibles": 13,
+     "sha256": "cc5195fb2715f8882f544032604777a6a063bc7cf70fdc7cd70d531da2e5274b"
+    }
+   ]
+  },
+  {
+   "id": "chipset",
+   "onglet": "Chipset",
+   "titre": "Chipset (racine)",
+   "titre_ocr": null,
+   "parent": null,
+   "note": "Deux captures partielles de la même page (transition d'écran) ; la page ne contient que deux items.",
+   "items": [
+    {
+     "nom": "System Agent (SA) Configuration",
+     "valeur": null,
+     "note": "sous-menu → page SA",
+     "ocr": null
+    },
+    {
+     "nom": "PCH-IO Configuration",
+     "valeur": null,
+     "note": "sous-menu → page PCH-IO",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "13d2caaa",
+     "blocs": 15,
+     "items_visibles": 2,
+     "sha256": "13d2caaadd6bab39b0bd9399d16165770ec41883af02a1a41b20be155067f1ba"
+    },
+    {
+     "sha256_court": "29ef384e",
+     "blocs": 15,
+     "items_visibles": 2,
+     "sha256": "29ef384e7fe630a572d9faa0444c62cccad30ec9a2b99bcbabcc6da53861e592"
+    }
+   ]
+  },
+  {
+   "id": "sa",
+   "onglet": "Chipset",
+   "titre": "System Agent (SA) Configuration",
+   "titre_ocr": null,
+   "parent": "Chipset (racine)",
+   "note": "Pas de ligne de titre : la page commence par « System Agent Bridge Name ».",
+   "items": [
+    {
+     "nom": "System Agent Bridge Name",
+     "valeur": "Haswell",
+     "note": "OCR « Haswe 11 »",
+     "ocr": null
+    },
+    {
+     "nom": "System Agent RC Version",
+     "valeur": "2.9.1.0",
+     "note": null,
+     "ocr": "system Agent Rc version"
+    },
+    {
+     "nom": "VT-d Capability",
+     "valeur": "Unsupported",
+     "note": null,
+     "ocr": "vT-d Capability"
+    },
+    {
+     "nom": "CPU SA Audio Device (B0:D3:F0)",
+     "valeur": "Enabled",
+     "note": "OCR « (BO:D3:FO) »",
+     "ocr": null
+    },
+    {
+     "nom": "Audio Vanilla Mode",
+     "valeur": "Enabled",
+     "note": "OCR « Audio vanilla Moce »",
+     "ocr": null
+    },
+    {
+     "nom": "Above 4GB MMIO BIOS assignment",
+     "valeur": "Enabled",
+     "note": "OCR « Above 4G8 MMIo BIos assigment »",
+     "ocr": null
+    },
+    {
+     "nom": "Graphics Configuration",
+     "valeur": null,
+     "note": "sous-menu → page Graphics",
+     "ocr": null
+    },
+    {
+     "nom": "DMI/OPI Configuration",
+     "valeur": null,
+     "note": "sous-menu → page DMI/OPI",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Port Configuration",
+     "valeur": null,
+     "note": "sous-menu → page PEG",
+     "ocr": null
+    },
+    {
+     "nom": "Memory Configuration",
+     "valeur": null,
+     "note": "sous-menu ; page intermédiaire non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "GT - Power Management Control",
+     "valeur": null,
+     "note": "sous-menu → page GT",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "2d8bd6de",
+     "blocs": 34,
+     "items_visibles": 11,
+     "sha256": "2d8bd6de7680578f5fb01ccf49f089e61cc08a330bcb77a197ca8476123939ab"
+    },
+    {
+     "sha256_court": "495eb407",
+     "blocs": 34,
+     "items_visibles": 11,
+     "sha256": "495eb4077509a59a554277099918a4397222b9bb57e6b2efbb4c6d543c232e8e"
+    },
+    {
+     "sha256_court": "4c1195d2",
+     "blocs": 29,
+     "items_visibles": 10,
+     "sha256": "4c1195d28ca206251e02100a8e840b2e24031e96b674ddca0465013a140711fa"
+    },
+    {
+     "sha256_court": "4c6e163f",
+     "blocs": 29,
+     "items_visibles": 10,
+     "sha256": "4c6e163fd32e7945b261d0f48f52af9eac3b2902693e7fb55ca65f837050f84b"
+    },
+    {
+     "sha256_court": "8b08f188",
+     "blocs": 30,
+     "items_visibles": 11,
+     "sha256": "8b08f1889de5b4b2972faaf25296ba0f61d96050e09dd78525761c0e4f7e3156"
+    },
+    {
+     "sha256_court": "ab7321f2",
+     "blocs": 29,
+     "items_visibles": 10,
+     "sha256": "ab7321f244eb2a65a264c3ee35c9a5f15e3ade96bd971063bcb3f039e280b782"
+    },
+    {
+     "sha256_court": "d6ba2283",
+     "blocs": 30,
+     "items_visibles": 10,
+     "sha256": "d6ba2283bbc4c2e586a5bfda66b65857a6b483a4b699836185e1833b2410fe3c"
+    },
+    {
+     "sha256_court": "deddb77f",
+     "blocs": 34,
+     "items_visibles": 11,
+     "sha256": "deddb77f2d6567e391ac61deeb84850b6e2456768e72369b124746e64e45b439"
+    },
+    {
+     "sha256_court": "fe5c1164",
+     "blocs": 30,
+     "items_visibles": 10,
+     "sha256": "fe5c1164f86da3262d51ca36f76297060636e6544015846367869cf40e369140"
+    }
+   ]
+  },
+  {
+   "id": "graphics",
+   "onglet": "Chipset",
+   "titre": "Graphics Configuration",
+   "titre_ocr": null,
+   "parent": "System Agent (SA) Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "IGFX VBIOS Version",
+     "valeur": "1030",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "IGFX Frequency",
+     "valeur": "700 MHz",
+     "note": null,
+     "ocr": "IGfx Frequency"
+    },
+    {
+     "nom": "Graphics Turbo IMON Current",
+     "valeur": "31",
+     "note": "OCR « IMoN Cunnent »",
+     "ocr": null
+    },
+    {
+     "nom": "Primary Display",
+     "valeur": "IGFX",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Internal Graphics",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Aperture Size",
+     "valeur": "256MB",
+     "note": "OCR « [256M8] » (pixel : MB)",
+     "ocr": "Aperture size"
+    },
+    {
+     "nom": "DVMT Pre-Allocated",
+     "valeur": "32M",
+     "note": null,
+     "ocr": "DvMt Pre-Allocated"
+    },
+    {
+     "nom": "CD Clock Frequency",
+     "valeur": "540MHz",
+     "note": "OCR « cd Cik Frequency »",
+     "ocr": null
+    },
+    {
+     "nom": "DVMT Total Gfx Mem",
+     "valeur": "256M",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gfx Low Power Mode",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Gfx Low Power Moce"
+    },
+    {
+     "nom": "Primary IGFX Boot Display",
+     "valeur": "VBIOS Default",
+     "note": "OCR « VBIoS Defauit »",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "260a2046",
+     "blocs": 39,
+     "items_visibles": 12,
+     "sha256": "260a20469b5e1cc6c922b4d1d812ba49c510419a33dcef38b1112787e9d9d9a8"
+    },
+    {
+     "sha256_court": "2e2d230f",
+     "blocs": 42,
+     "items_visibles": 12,
+     "sha256": "2e2d230fca054182bc5f136ce300a3dc99b1e3f2fe7659bde7c128372958b6f7"
+    },
+    {
+     "sha256_court": "714b23ef",
+     "blocs": 37,
+     "items_visibles": 12,
+     "sha256": "714b23ef43ba5f6b6bdbf98c4cff1228f0d16f6638be61c369088245adf181d2"
+    },
+    {
+     "sha256_court": "bf071fe5",
+     "blocs": 38,
+     "items_visibles": 12,
+     "sha256": "bf071fe572e11ff878ebc6c0a108d8ad94264fc3a89a0421d650255ec69b5157"
+    },
+    {
+     "sha256_court": "f80cf083",
+     "blocs": 47,
+     "items_visibles": 12,
+     "sha256": "f80cf083d41e1cca3525ab411cb739aa6711916a8b446af03682605e39c1793f"
+    },
+    {
+     "sha256_court": "fd54df8f",
+     "blocs": 37,
+     "items_visibles": 12,
+     "sha256": "fd54df8ffc2c2a678028bd091a3b7c695699b5e71299825bf52501da1476384c"
+    }
+   ]
+  },
+  {
+   "id": "dmi",
+   "onglet": "Chipset",
+   "titre": "DMI/OPI Configuration",
+   "titre_ocr": null,
+   "parent": "System Agent (SA) Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "DMI",
+     "valeur": "Gen2 X4",
+     "note": "ligne d'information",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Vc1 Control",
+     "valeur": "Disabled",
+     "note": "OCR « DMI Vci Control »",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Vp0 Control",
+     "valeur": "Enabled",
+     "note": "OCR « DMI Vep Control »",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Vcm Control",
+     "valeur": "Enabled",
+     "note": "OCR « DMI vcm Control »",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Link ASPM Control",
+     "valeur": "L0sL1",
+     "note": "OCR « [LOSL1] » / « [LOsLi] »",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Extended Synch Control",
+     "valeur": "Disabled",
+     "note": "OCR « [0 isab led] »",
+     "ocr": null
+    },
+    {
+     "nom": "DMI Gen 2",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DMI De-emphasis Control",
+     "valeur": null,
+     "note": "valeur non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "DMI IOT",
+     "valeur": null,
+     "note": "valeur non capturée",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "1b60a62b",
+     "blocs": 37,
+     "items_visibles": 10,
+     "sha256": "1b60a62b661647d20d0450728d78cc9fbd693bd4f9e9d3fefd16d0e68d2ec189"
+    },
+    {
+     "sha256_court": "6a60013d",
+     "blocs": 35,
+     "items_visibles": 10,
+     "sha256": "6a60013d6f0334c5a30165362a58f459cbc78831fea37417ab29b6c408f843e3"
+    },
+    {
+     "sha256_court": "8d5963c6",
+     "blocs": 34,
+     "items_visibles": 10,
+     "sha256": "8d5963c65f2e3d3ce33e7682edda7b64391501b8314280ad0ab13545160a4b50"
+    }
+   ]
+  },
+  {
+   "id": "peg",
+   "onglet": "Chipset",
+   "titre": "PEG Port Configuration",
+   "titre_ocr": null,
+   "parent": "System Agent (SA) Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "PEG 0",
+     "valeur": "x1 Gen1",
+     "note": "ligne d'information : largeur/vitesse du lien PEG 0",
+     "ocr": "PEGO"
+    },
+    {
+     "nom": "PEG 0 - Gen X",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 1",
+     "valeur": "Not Present",
+     "note": "OCR « PEGi » pour l'item voisin",
+     "ocr": null
+    },
+    {
+     "nom": "PEG 1 - Gen X",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 2",
+     "valeur": "Not Present",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 2 - Gen X",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Run-time C7 Allowed",
+     "valeur": "Disabled",
+     "note": "OCR « Run-time c7 A1lowed »",
+     "ocr": null
+    },
+    {
+     "nom": "Enable PEG",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Detect Non-Compliance Device",
+     "valeur": "Disabled",
+     "note": "OCR « Non-Comoliance »",
+     "ocr": null
+    },
+    {
+     "nom": "Program PCIe ASPM after OpROM",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 0 De-emphasis Control",
+     "valeur": "-3.5 dB",
+     "note": "OCR illisible (« 8 5'8-] ») ; lu au pixel : [-3.5 dB]",
+     "ocr": null
+    },
+    {
+     "nom": "PEG 1 De-emphasis Control",
+     "valeur": "-3.5 dB",
+     "note": "idem",
+     "ocr": null
+    },
+    {
+     "nom": "PEG 2 De-emphasis Control",
+     "valeur": "-3.5 dB",
+     "note": "idem",
+     "ocr": null
+    },
+    {
+     "nom": "PEG 0 - ASPM",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 1 - ASPM",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG 2 - ASPM",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Sampler Calibrate",
+     "valeur": "Auto",
+     "note": "OCR « Samoler »",
+     "ocr": null
+    },
+    {
+     "nom": "Swing Control",
+     "valeur": "Full",
+     "note": "OCR « [Fll] » / « [Fuil] »",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 Equalization",
+     "valeur": "Enabled",
+     "note": "OCR « Eoualization »",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 Root Port Preset value for each Lane",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 Endpoint Preset value each Lane",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 Endpoint Hint Value each Lane",
+     "valeur": null,
+     "note": "sous-menu → page endpoint hint",
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Eq Preset search",
+     "valeur": "Enabled",
+     "note": "OCR « Ec »",
+     "ocr": null
+    },
+    {
+     "nom": "Always re-search Gen3 Eq Preset",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Number of Presets to test",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Allow PERST# GPIO Usage",
+     "valeur": "Enabled",
+     "note": "OCR « A1loW PERST# GPI0 Usage »",
+     "ocr": null
+    },
+    {
+     "nom": "Preset search Enable Voc",
+     "valeur": "Auto",
+     "note": "OCR « voc »",
+     "ocr": null
+    },
+    {
+     "nom": "Jitter Dwell Time",
+     "valeur": "1000",
+     "note": "unité probable µs (aide), non lue dans la valeur",
+     "ocr": null
+    },
+    {
+     "nom": "Jitter Error Target",
+     "valeur": null,
+     "note": "valeur non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "Voc Dwell Time",
+     "valeur": "10000",
+     "note": "unité probable µs (aide)",
+     "ocr": null
+    },
+    {
+     "nom": "Voc Error Target",
+     "valeur": null,
+     "note": "valeur non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "Lane Reversal Support",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Generate BDAT PEG Margin Data",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG RXCTLE Loopback Mode",
+     "valeur": "Disabled",
+     "note": "OCR « RXCEM LOOpBacK MOde »",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RXCTLE Control",
+     "valeur": null,
+     "note": "sous-menu → page RxCTLE",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "02f271b3",
+     "blocs": 57,
+     "items_visibles": 24,
+     "sha256": "02f271b3b9d9c7d30ac4ef2f38d86dc443c57992d8e4bbacee73f99f9d1e4477"
+    },
+    {
+     "sha256_court": "03e8a5ab",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "03e8a5ab1f79611ba3b3d5a318617633dc51158cfb263a540ce0e82ed0dcfe8a"
+    },
+    {
+     "sha256_court": "15d2fdac",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "15d2fdac5e087e0dafeb23e8c248dd79c11968b0483920ca3d767b3f33a7ac4c"
+    },
+    {
+     "sha256_court": "16c1bca0",
+     "blocs": 59,
+     "items_visibles": 25,
+     "sha256": "16c1bca03541c775f3589d24bef24545b737c83d74a65b230b1768f17b383338"
+    },
+    {
+     "sha256_court": "1834bc65",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "1834bc65eb851d25ea138fa3b36c4ce5b89c68f50e921bb31ddb69eba2a73b9f"
+    },
+    {
+     "sha256_court": "1ef03ca8",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "1ef03ca8b47b93aa86a03014cb1e96a43866c89e266cd87454e49695bf7c1d5d"
+    },
+    {
+     "sha256_court": "2c61eaab",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "2c61eaab6f403d872fd4269dbe6d99e6daea0d7181eda3a7884517889ec7405f"
+    },
+    {
+     "sha256_court": "3fce250d",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "3fce250dafc2809a348d56fa91c12a88d998975d8afd20cd4672acf2e9b45afa"
+    },
+    {
+     "sha256_court": "456d5cb1",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "456d5cb142357e99e42a2659be655e5d33ddfb863ee2d0a3e1608f5c8fc13e1d"
+    },
+    {
+     "sha256_court": "53da88c5",
+     "blocs": 59,
+     "items_visibles": 25,
+     "sha256": "53da88c59acfa9c1ae2060b1dc20d528254a10c2dfa8348e814b93e415057efa"
+    },
+    {
+     "sha256_court": "5bd7a27f",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "5bd7a27fb6a56c525c0e64d9800d1dc4016e9a6679a3097e04a0d6804df078b9"
+    },
+    {
+     "sha256_court": "6090421d",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "6090421db90c73d7eeb729cabe7c9d793bbc7a7c024abf1518a14d16d7aee85e"
+    },
+    {
+     "sha256_court": "60fd5050",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "60fd5050e28c72c4fa2103b0623a4354dbbfdcdf3bbd9ca32a6ea23629c1c94f"
+    },
+    {
+     "sha256_court": "6b2aa485",
+     "blocs": 60,
+     "items_visibles": 25,
+     "sha256": "6b2aa485871d8bb0285102c693156e8b59b39928d148acbbe0eb86553d065b67"
+    },
+    {
+     "sha256_court": "734e9dde",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "734e9dde82f7fa2761ecf9c9882c1ab232760d2697742a5d9188061c7765665a"
+    },
+    {
+     "sha256_court": "75cfdf8f",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "75cfdf8f86a56b69ae743514a4a805e5107a7c948f1a2e7694548ddd0a86a06c"
+    },
+    {
+     "sha256_court": "7daaef7f",
+     "blocs": 61,
+     "items_visibles": 24,
+     "sha256": "7daaef7f068de41d9baa95318310a67768fc6e415a4d0a0009c7411f35d785ec"
+    },
+    {
+     "sha256_court": "9523ebae",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "9523ebae774042a001d61954ff981aca7ffd0d501553afe96944947991fff7ba"
+    },
+    {
+     "sha256_court": "9b46cb14",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "9b46cb147a593a1503c5c3219c208e42daf0c874d21ec43b968e785d9bb6370e"
+    },
+    {
+     "sha256_court": "9e55b2ae",
+     "blocs": 60,
+     "items_visibles": 25,
+     "sha256": "9e55b2ae4d70c4f9bf86df9e21d9e877192c7a5464e8381687b9f6fae27235e4"
+    },
+    {
+     "sha256_court": "a582bc96",
+     "blocs": 58,
+     "items_visibles": 25,
+     "sha256": "a582bc962e091dd9e46a6309bf33a99a02eb4f4e4b4976fcc1359a330c9a9d1a"
+    },
+    {
+     "sha256_court": "a5ae50f5",
+     "blocs": 55,
+     "items_visibles": 24,
+     "sha256": "a5ae50f5e00642dd837163dcfad729cd7253f39e35d99f6fe780406812ce23e3"
+    },
+    {
+     "sha256_court": "a7ac3c31",
+     "blocs": 59,
+     "items_visibles": 24,
+     "sha256": "a7ac3c31d985a06d52fd904b9ac797fdc686e6132a9b955c0f4773576928f1a4"
+    },
+    {
+     "sha256_court": "ae92919c",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "ae92919c359b4923422c254e8ebcecbae669e6dc25059d8125a0e39815c7e5a6"
+    },
+    {
+     "sha256_court": "b33bf1a2",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "b33bf1a22828cea69ab8420d12f146fd548e8495b3ee7d40d532b6d190a1ae0e"
+    },
+    {
+     "sha256_court": "b8a89e8b",
+     "blocs": 59,
+     "items_visibles": 25,
+     "sha256": "b8a89e8b2eee458c2e8559a02adcd54a2680d323e607b8f042c3fcfc63263a70"
+    },
+    {
+     "sha256_court": "ba80ffdc",
+     "blocs": 62,
+     "items_visibles": 25,
+     "sha256": "ba80ffdc4050ff4b94d50cb7c851a9e8e25a8cbf33475b5c05c8b76ab2825a27"
+    },
+    {
+     "sha256_court": "c0e4bb5e",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "c0e4bb5ec40127afc4f6aeef98e8a28004c52ee3c7266ce2c09665801bfa6179"
+    },
+    {
+     "sha256_court": "d13b2e5e",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "d13b2e5e861f02aa89d4b87f604cfb19db0377d6c90bcfce929c6dcd48974e31"
+    },
+    {
+     "sha256_court": "dc7a8b4b",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "dc7a8b4b2cf5819a088fa92bee4269068520f4deb204e95031f13c75fd737584"
+    },
+    {
+     "sha256_court": "dc9739f4",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "dc9739f4ec3c745689c813ceea3b9ab6e85d844258541bcd7a97a7ce17fc80e2"
+    },
+    {
+     "sha256_court": "e39d0236",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "e39d02362d906fd6e58170af65afaed421d1c214d392606346d53cdbca5a6f23"
+    },
+    {
+     "sha256_court": "fb6b7a4d",
+     "blocs": 61,
+     "items_visibles": 25,
+     "sha256": "fb6b7a4d02908270c9f19ef605ebdd9a09f0e6d39303930d26710324d17189e4"
+    }
+   ]
+  },
+  {
+   "id": "rxctle",
+   "onglet": "Chipset",
+   "titre": "PEG Gen3 RxCTLE Control",
+   "titre_ocr": null,
+   "parent": "PEG Port Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle0",
+     "valeur": null,
+     "note": "OCR « Bund1eo »",
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle1",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle2",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle3",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle4",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle5",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle6",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PEG Gen3 RxCTLE for Bundle7",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "69db6e1e",
+     "blocs": 23,
+     "items_visibles": 9,
+     "sha256": "69db6e1e5c08bf51d473db6c8944eeb76edb9cc45799a9ecb48853c6f4c75c9f"
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "onglet": "Chipset",
+   "titre": "PEG Gen3 Endpoint Hint Value each Lane",
+   "titre_ocr": null,
+   "parent": "PEG Port Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "Gen3 Endpoint Hint Lane 0",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 1",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 2",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 3",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 4",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 5",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 6",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 7",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 8",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 9",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 10",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 11",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 12",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 13",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 14",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Gen3 Endpoint Hint Lane 15",
+     "valeur": null,
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "7b7f28b8",
+     "blocs": 45,
+     "items_visibles": 17,
+     "sha256": "7b7f28b87d5735f2016ecad2da54b7bdd0b4648729075ed9a83a17595e2be7a3"
+    }
+   ]
+  },
+  {
+   "id": "mem",
+   "onglet": "Chipset",
+   "titre": "Memory Information",
+   "titre_ocr": null,
+   "parent": "System Agent (SA) Configuration → Memory Configuration (non capturée)",
+   "note": "Titre observé « Memory Information » ; rattachement à « Memory Configuration » déduit, non observé. Une ligne vide suit le titre.",
+   "items": [
+    {
+     "nom": "Memory RC Version",
+     "valeur": "1.8.0.3",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory Frequency",
+     "valeur": "1333 MHz",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Total Memory",
+     "valeur": "8192 MB (DDR3)",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory Voltage",
+     "valeur": "1.50v",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DIMM#0",
+     "valeur": "8192 MB (DDR3)",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DIMM#1",
+     "valeur": "Not Present",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DIMM#2",
+     "valeur": "Not Present",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DIMM#3",
+     "valeur": "Not Present",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "CAS Latency (tCL)",
+     "valeur": null,
+     "note": "non lisible (masqué par le menu déroulant)",
+     "ocr": "CAs Latency (tCL)"
+    },
+    {
+     "nom": "Minimum Delay Time",
+     "valeur": null,
+     "note": "non lisible (masqué)",
+     "ocr": null
+    },
+    {
+     "nom": "CAS to RAS (tRCDmin)",
+     "valeur": null,
+     "note": "non lisible (masqué)",
+     "ocr": null
+    },
+    {
+     "nom": "Row Precharge (tRPmin)",
+     "valeur": null,
+     "note": "non lisible (masqué)",
+     "ocr": null
+    },
+    {
+     "nom": "Active to Precharge (tRAsmin)",
+     "valeur": "24",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "XMP Profile 1",
+     "valeur": "Not supported",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "XMP Profile 2",
+     "valeur": "Not Supported",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DIMM Profile",
+     "valeur": "Default DIMM profile",
+     "note": null,
+     "ocr": "DIMM orofile"
+    },
+    {
+     "nom": "Memory Frequency Limiter",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": "Memory Frecuency Limiter"
+    },
+    {
+     "nom": "ECC Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Ecc support"
+    },
+    {
+     "nom": "Max TOLUD",
+     "valeur": "Dynamic",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Enhanced Interleave Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Enh Inter leave support"
+    },
+    {
+     "nom": "RI Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "RI support"
+    },
+    {
+     "nom": "DLL Weak Lock Support",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Dll Weak Lock support"
+    },
+    {
+     "nom": "Enable RH Prevention",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Mc Lock",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Ch Hash Support",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "NMode Support",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory Scrambler",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Rmt Crosser Support",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "MRC Fast Boot",
+     "valeur": "Enabled",
+     "note": "OCR « Enata led »",
+     "ocr": null
+    },
+    {
+     "nom": "DIMM Exit Mode",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Memory Remap",
+     "valeur": "Enabled",
+     "note": "OCR « Memory Remarp »",
+     "ocr": "Memory Remarp"
+    },
+    {
+     "nom": "Channel A DIMM Control",
+     "valeur": "Enable Both DIMMs",
+     "note": null,
+     "ocr": "Channel A DIMm Control"
+    },
+    {
+     "nom": "Channel B DIMM Control",
+     "valeur": "Enable Both DIMMs",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "GDXC Support",
+     "valeur": "Disabled",
+     "note": "OCR « GDXC SuoRt »",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "0220ea9c",
+     "blocs": 56,
+     "items_visibles": 24,
+     "sha256": "0220ea9c64d026104cfd84e56a6bb42a3927ed4b887f1345376c00573a71d561"
+    },
+    {
+     "sha256_court": "06bb1109",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "06bb1109a6c7a6efe9afd6452b9bc310755047abd3947df3891affc555e3cf86"
+    },
+    {
+     "sha256_court": "23d9a2a9",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "23d9a2a9e905c0234d31d55a4d3bd4af75d69a29d17d41edb148a9e898725130"
+    },
+    {
+     "sha256_court": "3496ad5d",
+     "blocs": 56,
+     "items_visibles": 22,
+     "sha256": "3496ad5dcb7d45d7aa18f9936a4ac205856af240a02f424545748630e1c688a5"
+    },
+    {
+     "sha256_court": "549080ec",
+     "blocs": 62,
+     "items_visibles": 23,
+     "sha256": "549080ec82bf698d79d259b252721f2a39cce77f88e8749d88aa157f77652bc3"
+    },
+    {
+     "sha256_court": "56861ce7",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "56861ce709bff6fe44ed6eb71eb70717e01e35a5e55df1c86693792ef67861ba"
+    },
+    {
+     "sha256_court": "590fd069",
+     "blocs": 60,
+     "items_visibles": 24,
+     "sha256": "590fd06932fe638e72dfad494ffcc906c92e17992aad33c456451cb740070c54"
+    },
+    {
+     "sha256_court": "7d54371a",
+     "blocs": 59,
+     "items_visibles": 23,
+     "sha256": "7d54371a564e007cee1e03560fe4fb1787ded67a57c837e682ac87b663bdca74"
+    },
+    {
+     "sha256_court": "82afe26f",
+     "blocs": 58,
+     "items_visibles": 24,
+     "sha256": "82afe26fbd22ebd185dae90c186562b9d22ba51519c9d3923ef188eb5f98943e"
+    },
+    {
+     "sha256_court": "82d684c9",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "82d684c999d63379984793c1faa1898de7708d518da3ebb902239a0e8a900be9"
+    },
+    {
+     "sha256_court": "948c3b4a",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "948c3b4a995d138ec7145b9587b605902b75d03a3aa46feac009014827b61d68"
+    },
+    {
+     "sha256_court": "abd5645d",
+     "blocs": 57,
+     "items_visibles": 24,
+     "sha256": "abd5645d6d4f27a61ec675d965291722ffa1bee40c9617a6f654cf7e254878e1"
+    },
+    {
+     "sha256_court": "bcdd21d3",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "bcdd21d38053354162349b881a479a929ddc975826f6f023dbb5397b3f9428c9"
+    }
+   ]
+  },
+  {
+   "id": "gt",
+   "onglet": "Chipset",
+   "titre": "GT - Power Management Control",
+   "titre_ocr": null,
+   "parent": "System Agent (SA) Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "GT Info",
+     "valeur": "GT1 (700 MHz)",
+     "note": "ligne d'information",
+     "ocr": null
+    },
+    {
+     "nom": "RC6 (Render Standby)",
+     "valeur": "Enabled",
+     "note": "OCR « [Enat led] »",
+     "ocr": "RC6 (Render Standhy)"
+    },
+    {
+     "nom": "GT Overclocking Support",
+     "valeur": "Disabled",
+     "note": "OCR « Gt verclocking support »",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "e57403f7",
+     "blocs": 24,
+     "items_visibles": 4,
+     "sha256": "e57403f751ab99ac886b89310787c9de8febe5527cf43e098160239042055c47"
+    }
+   ]
+  },
+  {
+   "id": "pchio",
+   "onglet": "Chipset",
+   "titre": "PCH-IO Configuration",
+   "titre_ocr": null,
+   "parent": "Chipset (racine)",
+   "note": "Pas de ligne de titre : la page commence par « Intel PCH RC Version ».",
+   "items": [
+    {
+     "nom": "Intel PCH RC Version",
+     "valeur": "2.9.1.0",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Intel PCH SKU Name",
+     "valeur": "B85",
+     "note": "OCR « 885 » dans toutes les captures",
+     "ocr": "885"
+    },
+    {
+     "nom": "Intel PCH Rev ID",
+     "valeur": "05/C2",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Configuration",
+     "valeur": null,
+     "note": "sous-menu → page PCI Express Configuration",
+     "ocr": null
+    },
+    {
+     "nom": "USB Configuration",
+     "valeur": null,
+     "note": "sous-menu → page USB (PCH)",
+     "ocr": null
+    },
+    {
+     "nom": "PCH Azalia Configuration",
+     "valeur": null,
+     "note": "sous-menu → page Azalia",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 4",
+     "valeur": "Enabled",
+     "note": "item direct sous PCH-IO (rôle exact non expliqué par les captures) ; OCR « [Enablec] »",
+     "ocr": "FcI Express Root Port 4"
+    },
+    {
+     "nom": "Serial IRQ Mode",
+     "valeur": "Continuous",
+     "note": "OCR « [Cont inuous] »",
+     "ocr": null
+    },
+    {
+     "nom": "Restore AC Power Loss",
+     "valeur": "Power On",
+     "note": "menu déroulant : Power Off / Power On / Last State",
+     "ocr": "Restore Ac Power Loss"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "045ae570",
+     "blocs": 31,
+     "items_visibles": 9,
+     "sha256": "045ae5701b38f8ef4f37f0c4d620a1327e9bcce1cacce0f2d30c5896fa988b99"
+    },
+    {
+     "sha256_court": "41e8b09d",
+     "blocs": 30,
+     "items_visibles": 9,
+     "sha256": "41e8b09d1dcb15b0f740395160cf8c42bc6b5b998b38e217538aa6868a80a2e1"
+    },
+    {
+     "sha256_court": "9781a7df",
+     "blocs": 29,
+     "items_visibles": 9,
+     "sha256": "9781a7df2711f3e75a524bc14deecdc5cd61c04ecc995a4aad7963e1b515d384"
+    },
+    {
+     "sha256_court": "bec24f2d",
+     "blocs": 29,
+     "items_visibles": 9,
+     "sha256": "bec24f2df742a5bed8aaf142c65a4d1fa67b92f0b9c3ef2ddd78dec7055765eb"
+    },
+    {
+     "sha256_court": "dcbb443d",
+     "blocs": 33,
+     "items_visibles": 9,
+     "sha256": "dcbb443de9886fc9723660e22952bebebe8eea817091bf3314dd1b37bf4422ec"
+    },
+    {
+     "sha256_court": "ff431e6b",
+     "blocs": 28,
+     "items_visibles": 9,
+     "sha256": "ff431e6bbfdb7bf67da903692d930a3e8fee82c77f4056fa351d6bcdebb1e54a"
+    }
+   ]
+  },
+  {
+   "id": "pcie",
+   "onglet": "Chipset",
+   "titre": "PCI Express Configuration",
+   "titre_ocr": null,
+   "parent": "PCH-IO Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "PCI Express Clock Gating",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "Pci Express Clock Gating"
+    },
+    {
+     "nom": "DMI Link ASPM Control",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "DMI Link Extended Synch Control",
+     "valeur": "Enabled",
+     "note": "OCR « sunch »",
+     "ocr": null
+    },
+    {
+     "nom": "PCIE Root Port Function Swapping",
+     "valeur": "Enabled",
+     "note": "OCR « swapping/suapping »",
+     "ocr": null
+    },
+    {
+     "nom": "Subtractive Decode",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 1",
+     "valeur": null,
+     "note": "sous-menu → page Root Port 1",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 2",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 3",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 4",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 5",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 6",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 7",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    },
+    {
+     "nom": "PCI Express Root Port 8",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "2cd2d259",
+     "blocs": 32,
+     "items_visibles": 13,
+     "sha256": "2cd2d259042088acf8d2bb90f5ad4afb42921393f73e16f23d93453bd668d403"
+    },
+    {
+     "sha256_court": "5172d2e7",
+     "blocs": 32,
+     "items_visibles": 13,
+     "sha256": "5172d2e73a166ad29d8849c9d59ab675a28e9e4bf00cd83d2dc5dc8472bf6a11"
+    },
+    {
+     "sha256_court": "5c6313ea",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "5c6313ea55888ecb5f67adbfc666a59d75891297f220f2cb09e22bcfbc1dc19e"
+    },
+    {
+     "sha256_court": "60b6ab44",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "60b6ab44b6e49949f2d1d4efb85598006abed954e012ebc3b24134bfc1ee298d"
+    },
+    {
+     "sha256_court": "a2445dc9",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "a2445dc9950c041bab37413b3e7a7dcb015f341e7afc4e884b59edfb2fbddd19"
+    },
+    {
+     "sha256_court": "aa5ac00f",
+     "blocs": 36,
+     "items_visibles": 14,
+     "sha256": "aa5ac00fcb2599d9d7fc08f9eaf38a532fd3297569418bf67ce7d9b43c0ce1a1"
+    },
+    {
+     "sha256_court": "aea2dabe",
+     "blocs": 38,
+     "items_visibles": 14,
+     "sha256": "aea2dabe991e5c4570586416533b783f0dd7e28a1d8fe765e791730191cb7695"
+    },
+    {
+     "sha256_court": "bc9e26ba",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "bc9e26baf2f36fb0820afd48fa6eae51bfa9bfea12a397516d2fa6b8aa14ae9c"
+    },
+    {
+     "sha256_court": "c9e3eabd",
+     "blocs": 37,
+     "items_visibles": 14,
+     "sha256": "c9e3eabdce26168b10aef165db2dda2a5d3fe040cdbc3f99529cabe4ba016828"
+    },
+    {
+     "sha256_court": "db1ada95",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "db1ada95702bba575064dc2a141d8f4975fcbf3c6c11b45e2006e8fd387c2cc2"
+    },
+    {
+     "sha256_court": "ddbe8861",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "ddbe88612b4da4ca61b5b204326c745f3acc5a9bc9e807b7ce826adad7b1f469"
+    },
+    {
+     "sha256_court": "de86ff06",
+     "blocs": 33,
+     "items_visibles": 14,
+     "sha256": "de86ff06fff7a6154b96936144fc1bf7b7c9ad59c55ef2b3acea8f61ae7ca51b"
+    },
+    {
+     "sha256_court": "fc6a6edd",
+     "blocs": 36,
+     "items_visibles": 14,
+     "sha256": "fc6a6edd09632c2f6648b44abd5a02ca587e29d71a289938b92504cb8fbbe7cf"
+    }
+   ]
+  },
+  {
+   "id": "rp1",
+   "onglet": "Chipset",
+   "titre": "PCI Express Root Port 1",
+   "titre_ocr": null,
+   "parent": "PCI Express Configuration",
+   "note": "Seule page de root port ouverte ; les pages 2 à 8 n'ont pas été capturées.",
+   "items": [
+    {
+     "nom": "PCI Express Root Port 1",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": "PcI Express Root Port 1"
+    },
+    {
+     "nom": "ASPM",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "L1 Substates",
+     "valeur": "L1.1 & L1.2",
+     "note": "OCR « [L1.1 8 L1.2] » ; une capture lit « & »",
+     "ocr": "Li substates"
+    },
+    {
+     "nom": "URR",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "FER",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "NFER",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "CER",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "CTO",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "SEFE",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "SENFE",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "SECE",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PME SCI",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Hot Plug",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PCIe Speed",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": "PcIe speed"
+    },
+    {
+     "nom": "Detect Non-Compliance Device",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "Detect Non-Compliance Device"
+    },
+    {
+     "nom": "Extra Bus Reserved",
+     "valeur": null,
+     "note": "valeur non affichée (aide : 0-7)",
+     "ocr": null
+    },
+    {
+     "nom": "Reserved Memory",
+     "valeur": "10",
+     "note": null,
+     "ocr": "Reseved Memory"
+    },
+    {
+     "nom": "Prefetchable Memory",
+     "valeur": "10",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Reserved I/O",
+     "valeur": null,
+     "note": "valeur non affichée",
+     "ocr": "Reserved I/0"
+    },
+    {
+     "nom": "PCIE LTR",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "PCIE LTR LOCK",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": "PCIE LTR LOCk"
+    },
+    {
+     "nom": "Snoop Latency Override",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": "Snoop Latency Ocerride"
+    },
+    {
+     "nom": "Non Snoop Latency Override",
+     "valeur": "Auto",
+     "note": null,
+     "ocr": "Non snoop Latency ocerride"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "1c3b5af8",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "1c3b5af8bea86cfc5677d5c1cdeb1b0a0933925218311791da39a5bfab83d582"
+    },
+    {
+     "sha256_court": "22f6c60e",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "22f6c60e2137ed34e5748a8c8120f98c276b34601cb7d39b153e227f88956c82"
+    },
+    {
+     "sha256_court": "243ef572",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "243ef57273132ba6e2959a1e34543771e29f5154b7f1873a536d0c6776ec9a8a"
+    },
+    {
+     "sha256_court": "299a5423",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "299a542352d396f618249e6770f75746d1552f394c5b85c1288f04d6c6c288e0"
+    },
+    {
+     "sha256_court": "309911e8",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "309911e882358e3991683e1ed608802ebacb8af3d5a89e952057abb2802301a5"
+    },
+    {
+     "sha256_court": "4065bacc",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "4065bacc0735f36c4bc2399bd6daa25ec809c2fb79c9b393b3381f019104504e"
+    },
+    {
+     "sha256_court": "47a1b123",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "47a1b1235b16a4d244ae122ee7fd9b16942b6f54b4426cecba66ffa23ebc5899"
+    },
+    {
+     "sha256_court": "57af046a",
+     "blocs": 59,
+     "items_visibles": 23,
+     "sha256": "57af046afbf6a17e6a7bb279b4490a9f6e8b30c15c2179fe40dbfa90f970b4ea"
+    },
+    {
+     "sha256_court": "680261a5",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "680261a54e237803d10c2ac2b59c9c3fe39c567f2198dfe66059f0283ab968ba"
+    },
+    {
+     "sha256_court": "6b817aa1",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "6b817aa1106aec72dd68a357a1dd313fe1edc46010fbca9375fbe96407b0e5d2"
+    },
+    {
+     "sha256_court": "7d6ac9fd",
+     "blocs": 55,
+     "items_visibles": 23,
+     "sha256": "7d6ac9fddce890a5e38e118e8b6babf914389a89f306066b2cd90636ef6b86ee"
+    },
+    {
+     "sha256_court": "93ae5074",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "93ae5074bc1e5fbb0fa3912cc786b406cd55740d15863d7a83f2969b6d8125a9"
+    },
+    {
+     "sha256_court": "a9611c3d",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "a9611c3d43008e4c6b775a925b3261ec524c9cffa24f7c0c00ea894100e6bea5"
+    },
+    {
+     "sha256_court": "af06d798",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "af06d798519b273e7eb6c2060209b5d5990bd6eeed44b54724adc8f832a37684"
+    },
+    {
+     "sha256_court": "c2bdd7f8",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "c2bdd7f83ba7dbe49ec486fc96677f6f0ae77f8f2dbad1c45972d07d46ce39e6"
+    },
+    {
+     "sha256_court": "c999a2b4",
+     "blocs": 57,
+     "items_visibles": 23,
+     "sha256": "c999a2b4c2755c8b6d985e6b8d7b1f5493ec16d223e1f07d497a19cb955b44f6"
+    },
+    {
+     "sha256_court": "cbdb237f",
+     "blocs": 58,
+     "items_visibles": 23,
+     "sha256": "cbdb237fbc6f1cf524fd18fb3c23089d5e68da880ef5d0766020a4101d016070"
+    },
+    {
+     "sha256_court": "da825068",
+     "blocs": 56,
+     "items_visibles": 23,
+     "sha256": "da82506820661c3acc6f6823ab3924403c93386117973377e3ab2970fc9f5606"
+    },
+    {
+     "sha256_court": "fac64a20",
+     "blocs": 59,
+     "items_visibles": 23,
+     "sha256": "fac64a2041627fbac7de5f0a164f57dfcfb56be4cc6b336658bb35203e1497ff"
+    }
+   ]
+  },
+  {
+   "id": "usbpch",
+   "onglet": "Chipset",
+   "titre": "USB Configuration",
+   "titre_ocr": null,
+   "parent": "PCH-IO Configuration",
+   "note": "Version « USB (PCH) » ; 14 ports déclarés.",
+   "items": [
+    {
+     "nom": "USB Precondition",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "XHCI Mode",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "BTCG",
+     "valeur": "Enabled",
+     "note": "OCR « TEnab ledl »",
+     "ocr": null
+    },
+    {
+     "nom": "USB Ports Per-Port Disable Control",
+     "valeur": "Enabled",
+     "note": "OCR « us Ports Per-Port Disabie Control »",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #0",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #1",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #2",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #3",
+     "valeur": "Enabled",
+     "note": "valeur partiellement lue (« [E », « 31 »)",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #4",
+     "valeur": "Enabled",
+     "note": "valeur partiellement lue (« [E », « 31 »)",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #5",
+     "valeur": "Enabled",
+     "note": "valeur partiellement lue (« [E », « 31 »)",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #6",
+     "valeur": "Enabled",
+     "note": "valeur partiellement lue (« [E », « 31 »)",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #7",
+     "valeur": "Enabled",
+     "note": "valeur partiellement lue (« [E », « 31 »)",
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #8",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #9",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #10",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #11",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #12",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "USB Port #13",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "10d8164e",
+     "blocs": 49,
+     "items_visibles": 19,
+     "sha256": "10d8164e2e9d8f08333df08550ba136b257887cc2f5d39d7c22152740e7f4a2d"
+    },
+    {
+     "sha256_court": "6acc9f74",
+     "blocs": 50,
+     "items_visibles": 19,
+     "sha256": "6acc9f748fed885b49f8619836273b93002f3462c4c276434eb02ee857a6a353"
+    },
+    {
+     "sha256_court": "8c21b993",
+     "blocs": 54,
+     "items_visibles": 19,
+     "sha256": "8c21b9937d59f3c72da19ab3cec35205959b0204753626d86f13cebc591f7c15"
+    },
+    {
+     "sha256_court": "f6d5959b",
+     "blocs": 50,
+     "items_visibles": 19,
+     "sha256": "f6d5959b44c4adfa63aa89416a0326753554c5a2a1d5b72f7d552eb4c5536446"
+    }
+   ]
+  },
+  {
+   "id": "azalia",
+   "onglet": "Chipset",
+   "titre": "PCH Azalia Configuration",
+   "titre_ocr": null,
+   "parent": "PCH-IO Configuration",
+   "note": null,
+   "items": [
+    {
+     "nom": "Azalia",
+     "valeur": "Enabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Azalia Docking Support",
+     "valeur": "Enabled",
+     "note": "OCR « Azalia Dock ing support »",
+     "ocr": null
+    },
+    {
+     "nom": "Azalia PME",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "0ad8aaeb",
+     "blocs": 25,
+     "items_visibles": 4,
+     "sha256": "0ad8aaeb7338cabc030c7bd14da1ca7a533b6da4106d4ec2f8a5de9af70f10d8"
+    },
+    {
+     "sha256_court": "627c815f",
+     "blocs": 25,
+     "items_visibles": 4,
+     "sha256": "627c815ffeebd3b227fcaac8b174fe944d89f76f1f5d42eb8bea615e62fbc59d"
+    },
+    {
+     "sha256_court": "bcadd835",
+     "blocs": 22,
+     "items_visibles": 4,
+     "sha256": "bcadd835676a5caebaad72c782ea7d0bbd60f993e60d09c2b3eda8f5101ae6fd"
+    },
+    {
+     "sha256_court": "ea3fc27a",
+     "blocs": 31,
+     "items_visibles": 4,
+     "sha256": "ea3fc27af368ffc71c3160d5f169c2630d8dac38e4c4bccfb0db79aa6a673873"
+    }
+   ]
+  },
+  {
+   "id": "boot",
+   "onglet": "Boot",
+   "titre": "Boot Configuration",
+   "titre_ocr": null,
+   "parent": null,
+   "note": "Une capture supplémentaire montre le menu déroulant de « Boot Option #1 ».",
+   "items": [
+    {
+     "nom": "Setup Prompt Timeout",
+     "valeur": null,
+     "note": "aucune valeur affichée dans les captures",
+     "ocr": "Setup Promt Timeout"
+    },
+    {
+     "nom": "Bootup NumLock State",
+     "valeur": "On",
+     "note": "OCR « [40] » dans une capture ; lecture pixel « [On] »",
+     "ocr": "Bootup Numlock state"
+    },
+    {
+     "nom": "Quiet Boot",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Fast Boot",
+     "valeur": "Disabled",
+     "note": null,
+     "ocr": null
+    },
+    {
+     "nom": "Boot Option Priorities",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "  Boot Option #1",
+     "valeur": "Realtek PXE B01 D00",
+     "note": "menu déroulant : Realtek PXE B01 D00 / Disabled",
+     "ocr": "Boot option #i"
+    },
+    {
+     "nom": "Network Device BBS Priorities",
+     "valeur": null,
+     "note": "sous-menu, page non capturée",
+     "ocr": "Network Device BBs Priorities"
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "06765520",
+     "blocs": 31,
+     "items_visibles": 8,
+     "sha256": "06765520c7fdca833ea14cc27f760c41f173d6d63c9e38fd6695e81d47f9367a"
+    },
+    {
+     "sha256_court": "4ffd204e",
+     "blocs": 18,
+     "items_visibles": 1,
+     "sha256": "4ffd204e6f82dff24684a466a5eb8cc8a910eee3db86743fd3c4d5d466b9c6c2"
+    },
+    {
+     "sha256_court": "d673e073",
+     "blocs": 31,
+     "items_visibles": 8,
+     "sha256": "d673e0736e92e785f9aa94d250ab4c8f78d3d2256645f3fca5db94694e8567aa"
+    },
+    {
+     "sha256_court": "e5c6cade",
+     "blocs": 29,
+     "items_visibles": 8,
+     "sha256": "e5c6cade45ccbe911ae7beb964007edb07864c7a04e67e5fe91cda67f0c4b956"
+    },
+    {
+     "sha256_court": "fd0514e4",
+     "blocs": 34,
+     "items_visibles": 8,
+     "sha256": "fd0514e46d2b2ae38a410cb1e9af7dedc467613a3b87832b268a19aaacedc57c"
+    },
+    {
+     "sha256_court": "fdf0d5fd",
+     "blocs": 28,
+     "items_visibles": 8,
+     "sha256": "fdf0d5fd5e8fce770d2942b534e79d48c845aae08659642a900b41f1d2edd667"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "onglet": "Security",
+   "titre": "Security",
+   "titre_ocr": "Password Description",
+   "parent": null,
+   "note": "Page de mots de passe ; un bloc de texte décrit les règles, les deux champs de mot de passe n'affichent pas de valeur lisible.",
+   "items": [
+    {
+     "nom": "Minimum length",
+     "valeur": null,
+     "note": "ligne du bloc de règles ; aucune valeur affichée",
+     "ocr": null
+    },
+    {
+     "nom": "Maximum length",
+     "valeur": "20",
+     "note": "ligne du bloc de règles",
+     "ocr": null
+    },
+    {
+     "nom": "Administrator Password",
+     "valeur": null,
+     "note": "valeur non affichée",
+     "ocr": "Administraton Passuord"
+    },
+    {
+     "nom": "User Password",
+     "valeur": null,
+     "note": "valeur non affichée",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "cb5d9894",
+     "blocs": 29,
+     "items_visibles": 13,
+     "sha256": "cb5d989489c30822d5f78c2627b7ad4518962b62970b29cf0cf84820a025b54d"
+    }
+   ]
+  },
+  {
+   "id": "saveexit",
+   "onglet": "Save & Exit",
+   "titre": "Save & Exit",
+   "titre_ocr": null,
+   "parent": null,
+   "note": "Items d'action (pas de valeurs) ; des menus déroulants sont ouverts dans certaines captures.",
+   "items": [
+    {
+     "nom": "Save Changes and Exit",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Discard Changes and Exit",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Save Changes and Reset",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Discard Changes and Reset",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Save Options",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "  Save Changes",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "  Discard Changes",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Restore Defaults",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Save as User Defaults",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Restore User Defaults",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Boot Override",
+     "valeur": null,
+     "note": "en-tête de section",
+     "ocr": null
+    },
+    {
+     "nom": "  Realtek PXE B01 D00",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    },
+    {
+     "nom": "Launch EFI Shell from filesystem device",
+     "valeur": null,
+     "note": "action",
+     "ocr": null
+    }
+   ],
+   "captures": [
+    {
+     "sha256_court": "0f0ae7b3",
+     "blocs": 29,
+     "items_visibles": 12,
+     "sha256": "0f0ae7b3b76b01d5b11ead239480fb04bdd568aeef35bb202598b0b45b4a3e4e"
+    },
+    {
+     "sha256_court": "2b3e8b96",
+     "blocs": 33,
+     "items_visibles": 13,
+     "sha256": "2b3e8b96c8116492d702bdfdeae3d297148eb280e9894ee128e143d4884157e6"
+    },
+    {
+     "sha256_court": "5547bb01",
+     "blocs": 30,
+     "items_visibles": 13,
+     "sha256": "5547bb01e95a09edd45d5389fd14b7819e4f496b3a88625836972d2e8ae5a1b8"
+    }
+   ]
+  }
+ ]
+}

@@ -13,6 +13,10 @@ archivés par empreinte perceptuelle : `captures/<sha256>.png` (palette VGA 16),
   grille de caractères, les régions (en-tête, onglets, contenu, aide, pied), la barre de
   défilement et de fusionner les vues d'une même page prises à des défilements différents.
 
+## Menus reconstitués
+
+Voir [`menus.md`](menus.md) : 25 pages, 316 items, valeurs observées, section PCIe et tableau de preuve (165 captures).
+
 ## Index des écrans
 
 | Hash | Blocs | Titre / première ligne | Fichiers |
