@@ -1,0 +1,33 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  155  Chipset
+  65   25  Intel PCH RC version
+  64  318  2.9.1.0
+  65  535  select Ac power state when
+  82   23  Intel PCH SKU Name
+  83  319  885
+  85  534  power is re-applied after a
+ 100  532  power failure.
+ 104   25  Intel PCH Rev ID
+ 103  319  05/C2
+ 139    4   PcI Express Conf igurat ion
+ 161    6  + usB Conf iguration
+ 179    6  + Pch Azalia Configuration
+ 218   23  PcI Express Root Port 4
+ 216  322  [Enab led]
+ 236   23  Serial IRQ Mode
+ 236  322  [Cont inuous]
+ 254   20  Restore AC Power Loss
+ 254  310  Restore Ac Power Loss
+ 273  286  Power Off
+ 292  287  Power on
+ 313  288  Last state
+ 310  543  t: select screen
+ 328  543  +: select Item
+ 349  544  nter: select
+ 368  535  +/-: Change Opt.
+ 386  534  F1: General Help
+ 406  534  F2: Previous Values
+ 426  535  Fg: ptimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

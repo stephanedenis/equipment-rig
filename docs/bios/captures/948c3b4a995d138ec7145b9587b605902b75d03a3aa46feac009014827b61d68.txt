@@ -1,0 +1,57 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153  Chipset
+  64   23  Memory Informat ion
+  65  535  Enable or disable Enhanced
+  85  537  Interleave support.
+ 102  319  1.8.0.3
+ 104   23  Memory RC version
+ 121   23  Memory Frequency
+ 122  320  1333 Mhz
+ 138   22  Total Memory
+ 140  319  8192 MB (DDR3)
+ 156   22  Memory Voltage
+ 158  319  1.50v
+ 176   21  DIMM#O
+ 179  320  8192 MB (DDR3)
+ 196   22  DIMM#1
+ 197  319  Not Present
+ 216   22  DIMM#2
+ 216  319  Not Present
+ 235   22  DIMM#3
+ 236  319  Not Present
+ 254   23  CAs Latency (tCL)
+ 254  310  Enh Interleave support
+ 275   23  Minimum delay time
+ 273  278  Disabled
+ 293   56  CAS to RAS (tRCDmin)
+ 291  279  Enab led
+ 311   55  Row Precharge (tRPmin)
+ 310  543  t: select screen
+ 328  543  +: select Item
+ 330   55  Active to Precharge tRAsmin
+ 349   23  XMP Profile 1
+ 349  319  Not supported
+ 349  533  Enter: select
+ 368   23  XMP Profile 2
+ 367  318  Not Supported
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406   22  DIMM profile
+ 406  322  [Default DIMM profile]
+ 406  534  F2: Previous Values
+ 425  321  [AUto]
+ 424  534  Fg: optimized Defaults
+ 426   23  Memory Freduency Limiter
+ 444   22  Ecc support
+ 443  322  [Enab led]
+ 444  535  Fi0: save 8 Exit
+ 463   22  Max TOLUD
+ 463  322  [Dynamic]
+ 463  534  Esc: Exit
+ 482   21  Enh Interleave Support
+ 482  321  [Enab led]
+ 500   22  RI support
+ 501  322  [Enab led]
+ 519   22  DLL Weak Lock support
+ 520  321  [Enab led]
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

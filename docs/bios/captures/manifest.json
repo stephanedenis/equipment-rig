@@ -1,0 +1,8 @@
+{
+ "13d2caaadd6bab39b0bd9399d16165770ec41883af02a1a41b20be155067f1ba": {
+  "file": "13d2caaadd6bab39b0bd9399d16165770ec41883af02a1a41b20be155067f1ba",
+  "date": "2026-12-05T09:44:37",
+  "blocks": 15,
+  "text": "Main AdvancedChipset 11x3 2Aes1008611.n02s systen Agent (sA) Configuration system Agent (sa) Parameters * Pch-Io Conf igurat ion +t: select screen tl: select Item Enter: select +/-: Change Opt. Fi: General Help F2: Previous Values F9: Optimized Defaults Fi0: save 8 Exit Esc: Exit version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc."
+ }
+}

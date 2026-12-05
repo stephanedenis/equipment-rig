@@ -1,0 +1,40 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  24   74  Advanced
+  65   24  usB Conf iguration
+  63  534  Maximum time the device wiil
+  82  535  take bhefore it properly
+ 102   23  UsB Module version
+ 102  318  17
+ 102  535  reports itself to the Host
+ 121  535  Controller. 'Auto' uses
+ 139   22  UsB Controllers:
+ 139  535  default value: for a Root port
+ 159   70  1 XHCI
+ 158  535  it is 1oo ms, for a Huh port
+ 179   23  USB Devices:
+ 179  536  the delay is taken from Hub
+ 197   70  1 Keyboard, 1 Hub
+ 197  535  descriptor.
+ 236   22  Legacy Us8 support
+ 235  322  [Enab led]
+ 254   23  XHCI Hand-off
+ 253  309  Device power-up delay
+ 272   22  usB Mass storage Driver support
+ 272  285  Auto
+ 293  285  Manual
+ 311   23  UsB hardware delays and time-ou
+ 310  543  t: select screen
+ 329   22  usB transfer time-out
+ 328  543  +: select Item
+ 351   23  Device reset time-out
+ 349  322  [20 sec]
+ 349  534  Enter: Select
+ 368   21  Device power-up delay
+ 368  320  [Ato]
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

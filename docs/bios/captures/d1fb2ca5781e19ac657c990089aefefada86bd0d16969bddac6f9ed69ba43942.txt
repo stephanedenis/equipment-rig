@@ -1,0 +1,60 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  24   73  Advanced
+  64   23  SATA Controller(s)
+  62  321  [Enab led]
+  65  535  Identify the sATA port is
+  82   22  SATA Mode Selection
+  82  320  [AHCI]
+  82  534  connected to solid state Drive
+ 101  322  [D isabled]
+ 102  535  or Hard Disk Drive.
+ 104   23  SATA TeSt MOCe
+ 121   23  Aggressive Lpm support
+ 121  322  [Enab led]
+ 140   23  sATA Controller Speed
+ 139  322  [Defauit]
+ 159    5  + software Feature Mask Conf iguration
+ 198   23  Serial ATA Port 
+ 195  317  Empty
+ 215   38  Software Preserve
+ 214  318  Unknown
+ 235   38  Port o
+ 236  323  [Enabled]
+ 253   37  Hot Plug
+ 254  343  sATA Device Type
+ 275   40  External sATA
+ 273  296  Hard Disk Drive
+ 292   37  SATA Device Tupe
+ 293  295  solid state Drive
+ 311   39  spin Up Device
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 330   23  Serial ATA Port 1
+ 349   39  Software Preserve
+ 350  319  Unknown
+ 351  535  Enter: select
+ 366  320  [Enab led]
+ 368   39  Port i
+ 368  535  +/-: Change opt.
+ 385   37  Hot Plug
+ 385  321  [Disab led]
+ 386  534  Fi: General Help
+ 408   40  External SATA
+ 406  322  [Disabled]
+ 406  535  F2: Previous values
+ 425   38  SATA Device Type
+ 424  534  Fg: Optimized Defaults
+ 426  323  [Hard Disk Drive]
+ 446   40  spin Up Device
+ 443  322  [D isabled]
+ 444  534  Fi0: save 8 Exit
+ 462   22  Serial ATA Port 2
+ 462  317  Empty
+ 463  534  Esc: Exit
+ 483   40  software Preserve
+ 481  318  Unknown
+ 501   39  Port 2
+ 500  320  [Enab led]
+ 518   37  Hot Plug
+ 520  322  [Disabled]
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

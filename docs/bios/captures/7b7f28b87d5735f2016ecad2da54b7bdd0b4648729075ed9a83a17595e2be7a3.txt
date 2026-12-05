@@ -1,0 +1,45 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  156  Chipset
+  64   30  PEG Gen3 Endpoint Hint Value each Lane
+  65  535  Lane o End point Hint value
+  82  535  for Gens Equalizat ion.
+ 103   23  Gen3 End point Hint Lane 0
+ 121   22  Gen3 End point Hint Lane 1
+ 141   23  Gen3 End point Hint Lane 2
+ 161   23  Gen3 Enc point Hint Lane 3
+ 179   23  Gen3 End point Hint Lane 4
+ 200   24  Gen3
+ 200   89  point
+ 218   23  Gen3
+ 219   90  point
+ 219  190  ane
+ 238   24  Gen3
+ 257   24  Gen3
+ 257   95  point
+ 258  190  ane 
+ 276   24  Gen3
+ 276   95  point
+ 277  191  ane
+ 293   94  point
+ 293  221  10
+ 295   24  Gen3
+ 295  142  int
+ 295  184  Lane
+ 313   23  Gen3
+ 314   90  point
+ 314  142  Hint
+ 314  184  Lane
+ 310  534  +t: select screen
+ 328   21  Gens End point Hint Lane 12
+ 328  535  tl: Select Item
+ 351   23  Gen3 Enc point Hint Lane 13
+ 351  535  Enter: select
+ 369   23  Gen3 End point Hint Lane 14
+ 368  535  +/-: Change opt.
+ 388   23  Gen3 End point Hint Lane 15
+ 386  534  Fi: General Help
+ 406  535  F2: Previous values
+ 426  535  Fg: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

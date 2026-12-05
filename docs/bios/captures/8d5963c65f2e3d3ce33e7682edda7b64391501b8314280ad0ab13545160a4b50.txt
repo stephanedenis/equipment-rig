@@ -1,0 +1,34 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  156  Chipset
+  64   24  DMI/oPI Conf igurat ion
+  65  535  Enable/Disable DMI IoT
+ 101   22  DMI
+ 102  349  Gen2
+ 103  319  X4
+ 140   23  DMI Vci Control
+ 139  322  [D isabled]
+ 158   22  DMI Vep Control
+ 159  321  [Enabled]
+ 179   23  DMI vcm Control
+ 176  320  [Enab led]
+ 196   22  DMI Link AsPM Control
+ 196  321  [LOsLi]
+ 215   22  DMI Extended synch Control
+ 214  321  [Disabled]
+ 236   23  DMI Gen 2
+ 235  322  [Enab led]
+ 254   22  DMI De-emphasis Control
+ 254  366  DMI IOT
+ 274   22  DMI IOT
+ 273  342  Enabled
+ 292  344  Disabled
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 349  535  Enter: select
+ 368  535  +/-: Change Opt.
+ 386  534  Fi: General Help
+ 406  535  F2: Previous values
+ 426  535  Fg: ptimized Defaults
+ 443  533  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

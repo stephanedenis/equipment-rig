@@ -1,0 +1,58 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  64  535  The voc margin search dwell
+  84   24  Run-time c7 Allowed
+  83  322  [Disabled]
+  84  536  time [0..65535] in [usec].
+ 102   23  Enable PEG
+ 102  322  [Enab led]
+ 122   23  Detect Non-Comoliance Device
+ 121  322  [Disabled]
+ 139   22  Program PCIe AsPM after OpRoM
+ 139  322  [D isab led]
+ 158   22  PEGo De-emphasis Control
+ 159  321  8 5'6-]
+ 179   23  PEGi De-emohasis Contro1
+ 177  320  [-3.5 08]
+ 197   23  PEG2 De-emphasis Control
+ 196  321  [-3.5 08]
+ 215   22  PEGO - ASPM
+ 216  322  [Auto]
+ 235   22  PEG1 - ASPM
+ 235  321  [Auto]
+ 255   23  PEG2 - ASPM
+ 253  321  [Auto]
+ 272   22  PEG Sampler Calibrate
+ 274  322  [AUto]
+ 293   23  swing Control
+ 290  320  [Fll]
+ 312   23  PEG Gen3 Eoualization
+ 311  322  [Enab led]
+ 310  534  +t: select screen
+ 329   30  PEG Gen3 Root Port Preset Value for each Lane
+ 328  535  tl: Select Item
+ 348   30  PEG Gen3 Endpoint Preset Value each Lane
+ 349  535  Enter: select
+ 368   30  PEG Gen3 Endpoint Hint Value each Lane
+ 368  535  +/-: Change opt.
+ 389   32  Gen3 Ec Preset search
+ 386  322  [Enab led]
+ 387  534  Fi: General Help
+ 408   40  Always re-search Gen3 Ec Preset
+ 406  321  [Enab led]
+ 406  534  F2: Previous Values
+ 424  321  [Auto]
+ 424  534  Fg: optimized Defaults
+ 426   40  Number of Presets to test
+ 443   38  A1loW PERST# GPI0 Usage
+ 443  322  [Enab led]
+ 444  534  Fi0: save 8 Exit
+ 465   40  Preset search Enable voc
+ 463  321  [Auto]
+ 463  535  Esc: Exit
+ 483   40  Jitter Dwell Time
+ 480  317  1000
+ 501   40  Jitter Error Target
+ 519   38  voc Dweli Tine
+ 519  319  10000
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

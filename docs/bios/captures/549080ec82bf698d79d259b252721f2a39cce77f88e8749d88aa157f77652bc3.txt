@@ -1,0 +1,62 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  64   23  Memory Informat ion
+  64  533  Maximum value of TOLUD
+  82  535  Dynamic ass ignment would
+ 100  318  1.8.0.3
+ 104   23  Memory RC version
+ 103  535  adjust ToLuD automatically
+ 121   22  Memory Frequency
+ 121  319  1333 Mhz
+ 121  535  based on largest MMI0 length
+ 138   22  Total Memory
+ 141  319  8192 MB (DDR3)
+ 140  535  of installed graphic controller
+ 157   22  Memory Voltage
+ 157  317  1.50v
+ 176   21  DIMM#O
+ 176  356  Max TOLUD
+ 196   22  DIMM#1
+ 194  333  Dynamic
+ 216   22  DIMM#2
+ 215  333  1 G8
+ 235   22  DIMM#3
+ 234  333  1.25 G8
+ 254   23  CAs Latency (tCL)
+ 254  334  1.5 G8
+ 275   23  Minimum delay time
+ 272  333  1.75 G8
+ 293   56  CAS to RAS (tRCDmin)
+ 292  333  2 G8
+ 311   54  Row Precharge (tRPmin)
+ 311  334  2.25 G8
+ 310  534  +t: select screen
+ 328  534  tl: Select Item
+ 330   55  Active to Precharge (tRAsmin)
+ 330  334  2.5 G8
+ 349   23  XMP Profile 1
+ 349  333  2.75 G8
+ 349  534  Enter: Select
+ 368   23  XMP Profile 2
+ 368  333  3 G8
+ 368  535  +/-: Change opt.
+ 387  333  3.25 G8
+ 386  534  Fi: General Help
+ 406   22  DIMM profile
+ 406  535  F2: Previous values
+ 425  321  [A
+ 424  534  Fg: optimized Defaults
+ 426   23  Memory Frecuency Limiter
+ 444   22  Ecc support
+ 443  322  [Enab led]
+ 444  534  Fi0: save 8 Exit
+ 463   21  Max TOLUD
+ 463  321  (ognanic!
+ 463  534  Esc: Exit
+ 483   22  Enh Interleave support
+ 482  322  [Enab led]
+ 501   23  RI support
+ 501  322  [Enab led]
+ 519   22  DLL Weak Lock support
+ 520  322  [Enab led]
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

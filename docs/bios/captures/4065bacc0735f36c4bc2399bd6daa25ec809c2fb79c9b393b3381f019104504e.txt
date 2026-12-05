@@ -1,0 +1,58 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  64   23  PcI Express Root Port 1
+  64  322  [Enab led]
+  65  535  Detect Non-Comoliance PcI
+  82   22  ASPM
+  82  321  [Auto]
+  83  535  Express Device. If enable, it
+ 102  322  [L1.1 8 L1.2]
+ 101  534  will take more time at PosT
+ 103   22  Li substates
+ 121   38  URR
+ 121  322  [Disabled]
+ 121  535  t ime.
+ 140   38  FER
+ 139  322  [D isabled]
+ 160   39  NFER
+ 157  321  [D isabled]
+ 179   39  CER
+ 178  322  [Disabled]
+ 197   38  CTO
+ 197  322  [Disabled]
+ 215   38  SEFE
+ 216  322  [Disabled]
+ 236   39  SENFE
+ 235  322  [Disabled]
+ 254   38  SECE
+ 254  285  Detect Non-Compliance Device
+ 273   38  PME SCI
+ 272  255  Disabled
+ 291   37  Hot Plug
+ 291  254  Enabled
+ 311   23  PcIe Speed
+ 310  568  select screen
+ 332   23  Detect Non-Compliance Device
+ 330  569  Select Item
+ 351   23  Extra Bus Reserved
+ 349  534  Enter: Select
+ 368   23  Reseved Memory
+ 368  319  10
+ 368  535  +/-: Change opt.
+ 386   22  Prefetchable Memory
+ 386  319  10
+ 386  534  Fi: General Help
+ 406   22  Reserved I/0
+ 406  535  F2: Previous values
+ 425   23  PCIE LTR
+ 425  321  [Enabled]
+ 426  535  Fg: ptimized Defaults
+ 443   22  PCIE LTR LOCk
+ 442  321  [D isab led]
+ 444  534  Fi0: save 8 Exit
+ 462   22  Snoop Latency Ocerride
+ 463  321  [Auto]
+ 463  534  Esc: Exit
+ 483   23  Non snoop Latency ocerride
+ 482  321  [Auto]
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

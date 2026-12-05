@@ -1,0 +1,34 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  154  Chipset
+  64   23  System Agent Bridge Name
+  63  319  Haswe 11
+  65  535  Enable/Disable above 4GB
+  85   24  system Agent Rc version
+  82  318  2.9.1.0
+  83  534  Memoryhappedi0 Bios assignment
+  99   22  VT-d Capability
+ 101  319  Unsupported
+ 141   23  CPU SA Audio Device (BO:D3:FO)
+ 138  320  [Enab led]
+ 160   31  Audio vanilla Mode
+ 159  321  [Enab led]
+ 179   23  Ab0ve 4GE MMI0 BI0s assigment
+ 178  320  [Enab led]
+ 218    7   Graphics Conf igurat ion
+ 236   21  DMI/oPI Conf iguration
+ 254   11   PEG Port Configuration
+ 254  278  Above 4GB MMI0 BI0s assigment
+ 275   18  Memory Conf igurat ion
+ 273  255  Enabled
+ 293    6   Gt - Power Management Contr
+ 293  255  Disabled
+ 311  576  elect screen
+ 330  576  elect Item
+ 349  534  Enter: Select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

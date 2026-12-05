@@ -1,0 +1,49 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  65   24  usB Conf iguration
+  64  535  Control each of the usB ports
+  83  537  (o"i3) disabling.
+ 102   23  usB Precondition
+ 101  322  [Enab led]
+ 121   22  XHCI Mode
+ 121  321  [Enab led]
+ 139   21  BTCG
+ 138  320  [Enab led]
+ 179   23  usB Ports Per-Port Disabie Control
+ 176  320  [Enab led]
+ 198   39  usB Port #o
+ 197  322  [Enab led]
+ 216   38  uSB Port #i
+ 216  322  [Enab led]
+ 235   38  US8 Port #2
+ 235  322  [Enab led]
+ 255   39  usB Port #3
+ 255  263  UsB Ports Per-Port Disable Control
+ 274   39  usB Port #4
+ 272  231  Disabled
+ 292   38  US8 Port #5
+ 292  231  Enabled
+ 311   38  uSB Port #6
+ 311  593  ect screen
+ 330   38  US8 Port #7
+ 330  592  ect Item
+ 349   38  uS8 Port #8
+ 349  322  [Enab led]
+ 349  534  Enter: Select
+ 369   39  usB Port #9
+ 368  321  [Enab led]
+ 368  535  +/-: Change opt.
+ 387   38  usB Port #i0
+ 386  321  [Enab led]
+ 386  534  F1: General Help
+ 406   38  usB Port #ii
+ 406  321  [Enab led]
+ 406  534  F2: Previous Values
+ 424   38  Us8 Port #12
+ 425  322  [Enab led]
+ 424  534  Fg: optimized Defaults
+ 444   39  Us8 Port #13
+ 443  322  [Enab led]
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

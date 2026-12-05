@@ -1,0 +1,33 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  24   74  Advanced
+  65   24  usB Conf igurat ion
+  64  534  Enable/Disable UsB Mass
+  82  534  storage Driver support.
+ 102   23  UsB Module version
+ 139   22  UsB Controllers:
+ 159   70  1 XHCI
+ 179   23  USB Devices:
+ 197   70  1 Keyboard, 1 Hub
+ 236   22  Legacy Us8 support
+ 235  322  [Enab led]
+ 255   23  XhCI Hand-off
+ 254  269  UsB Mass storage Driver support
+ 272   21  UsB Nass storage Driver Su
+ 273  246  Disabled
+ 292  247  Enabled
+ 312   24  usB hardware delays and ti
+ 311  585  lect screen
+ 329   22  UsB transfer time-out
+ 330  585  lect Item
+ 351   23  Device reset time-out
+ 349  322  [20 sec]
+ 349  534  Enter: Select
+ 367   21  Device power-up delay
+ 368  321  [Auto]
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  Fg: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

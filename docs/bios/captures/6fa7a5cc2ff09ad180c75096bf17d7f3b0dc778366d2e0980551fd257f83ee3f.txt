@@ -1,0 +1,39 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26   75  Advanced
+  64   23  Compatibility Support Module Configuration
+  65  535  UPON REQUEST - GA2O Can be
+  83  535  disabled using Bios services.
+ 102   23  csM suport
+ 101  322  [Enab led]
+ 101  535  ALWAYS - do not allow
+ 121  535  disabling GA20; this option is
+ 141   23  CsMi6 Module version
+ 139  318  07.76
+ 140  535  useful when any RT code is
+ 158  534  executed above 1MB.
+ 179   22  GateA20 Active
+ 178  321  [Upon Request]
+ 197   23  Option RoM Messages
+ 197  321  [Force BIos]
+ 235   22  Boot option filter
+ 236  322  [legacy only]
+ 254  342  GateA20 Act ive
+ 274   23  Option RoM execution
+ 272  310  Upon Request
+ 292  309  Always
+ 311   22  Net work
+ 310  534  +t: select screen
+ 329   21  storage
+ 328  534  tl: Select Item
+ 348   22  Video
+ 349  321  [legacy]
+ 349  535  Enter: select
+ 368   22  other PcI devices
+ 368  321  [legacy]
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

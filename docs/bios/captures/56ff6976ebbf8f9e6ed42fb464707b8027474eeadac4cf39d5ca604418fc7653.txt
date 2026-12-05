@@ -1,0 +1,34 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26   75  Advanced
+  64   23  Compatibility Support Module Configuration
+  64  535  Controls the execution of uEFI
+  82  534  and Legacy PXE OpROM
+ 101  322  [Enab led]
+ 141   23  CsMi6 Module version
+ 139  318  07.76
+ 179   23  GateA20 Active
+ 178  322  [upon Recuest]
+ 197   23  Option RoM Messages
+ 197  321  [Force Blos]
+ 233  320  [Legacy only]
+ 236   23  Boot option fiiter
+ 254  366  Net work.
+ 275   23  option RoM execution
+ 273  342  Do not launch
+ 292  342  UEFI
+ 310   20  Network
+ 310  343  Legacy
+ 310  534  +t: select screen
+ 329   21  storage
+ 328  535  tl: select Item
+ 348   22  Video
+ 349  535  Enter: select
+ 365  319  [Legacy]
+ 368   22  Other PcI devices
+ 368  535  +/-: Change Opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

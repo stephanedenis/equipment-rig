@@ -1,0 +1,15 @@
+  27   31  Main AdvancedChipset
+  29  231  11x3 2Aes1008611.n02s
+  63  534  PCH Parameters
+  66   23  system Agent (sa) Configuration
+  83    6   PcH-I0 Conf iguration
+ 311  534  +t: select screen
+ 328  534  tl: select Item
+ 351  535  Enter: select
+ 370  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 425  534  F9: Optimized Defaults
+ 446  535  Fi0: save & Exit
+ 464  535  Esc: Exit
+ 578  144  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

@@ -1,0 +1,59 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  24   73  Advanced
+  64   23  SATA COntrOIIer(s)
+  62  321  [Enab led]
+  64  533  Enable PCH to aggressively
+  82   22  SATA Mode Selection
+  82  321  [AHCI]
+  83  535  enter link power state.
+  99  321  [D isabled]
+ 104   23  SATA TeSt MOCe
+ 121   22  Aggressive LPM Suport
+ 121  321  [Enab led]
+ 139   22  SATA Controller Speed
+ 139  322  [Defauit]
+ 158    4   Software Feature Mask Conf iguration
+ 198   23  Serial ATA Port 
+ 195  317  Empty
+ 215   38  Software Preserve
+ 214  318  Unknown
+ 235   38  Port o
+ 235  322  [Enab led]
+ 253   37  Hot Plug
+ 255  310  Aggressive LPM support
+ 270  277  Enabled
+ 275   40  External sATA
+ 292   38  SATA Device Type
+ 291  277  Disabled
+ 311   39  spin Up Device
+ 311  543  t: select screen
+ 328  543  +: select Item
+ 330   23  Serial ATA Port 1
+ 349   39  Software Preserve
+ 350  319  Unknouwn
+ 349  533  Enter: select
+ 366  320  [Enab led]
+ 368   39  Port i
+ 368  535  +/-: Change opt.
+ 385   37  Hot Plug
+ 385  321  [Disab led]
+ 386  534  Fi: General Help
+ 408   40  External SATA
+ 406  322  [Disabled]
+ 406  535  F2: Previous values
+ 425   38  SATA Device Type
+ 424  534  Fg: optimized Defaults
+ 426  323  [Hard Disk Drive]
+ 446   40  spin Up Device
+ 443  322  [D isabled]
+ 444  534  Fi0: save 8 Exit
+ 462   22  Serial ATA Port 2
+ 462  317  Empty
+ 463  534  Esc: Exit
+ 483   40  Software Preserve
+ 481  318  Unknown
+ 501   39  Port 2
+ 499  320  [Enab led]
+ 518   37  Hot Plug
+ 520  322  [Disabled]
+ 576  143  version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

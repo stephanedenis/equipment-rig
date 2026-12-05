@@ -1,0 +1,37 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26   75  Advanced
+  65   24  usB Conf iguration
+  65  537  This is a workaround for oses
+  82  535  without XHcI hand-off support.
+ 102   23  UsB Module version
+ 102  318  17
+ 101  535  The XHcI ownership change
+ 120  535  should be claimed by XHcI
+ 139   22  UsB Controllers:
+ 140  535  driver.
+ 159   70  1 XHCI
+ 179   23  USB Devices:
+ 197   70  1 Keyboard, 1 Hub
+ 236   22  Legacy Us8 support
+ 235  323  [Enabled]
+ 255   23  XHCI Hand-of f
+ 254  341  XHCI Hand-off
+ 272   22  usB Mass storage Driver support
+ 272  319  Enabled
+ 292  319  Disabled
+ 312   24  usB hardware delays and time-outs:
+ 310  534  +t: select screen
+ 329   22  UsB transfer time-out
+ 328  534  tl: Select Item
+ 351   23  Device reset time-out
+ 349  321  [20 3e0]
+ 349  535  Enter: select
+ 366  320  [Auto]
+ 367   21  Device power-up delay
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  Fg: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

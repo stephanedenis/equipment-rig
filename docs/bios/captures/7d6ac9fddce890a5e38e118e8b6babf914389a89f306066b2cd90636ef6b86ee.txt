@@ -1,0 +1,55 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  64   23  PcI Express Root Port 1
+  64  322  [Enab led]
+  65  535  PcIE LTR Conf iguration Lock.
+  82   22  ASPM
+  82  321  [Auto]
+ 102  322  [L1.1 8 L1.2]
+ 103   22  Li substates
+ 121   39  URR
+ 121  322  [Disabled]
+ 140   38  FER
+ 139  322  [D isabled]
+ 160   39  NFER
+ 157  321  [D isabled]
+ 179   39  CER
+ 178  322  [Disabled]
+ 197   38  CTO
+ 196  321  [Disab led]
+ 215   38  SEFE
+ 216  322  [Disabled]
+ 236   39  SENFE
+ 235  323  [Disabled]
+ 254   38  SECE
+ 254  341  PCIE LTR Lock
+ 273   38  PME SCI
+ 273  319  Disabled
+ 290   37  Hot Plug
+ 292  319  Enabled
+ 311   23  PcIe Speed
+ 310  534  +t: select screen
+ 328  534  tl: Select Item
+ 330   23  Detect Non-Compliance Device
+ 351   23  Extra Bus Reserved
+ 349  535  Enter: select
+ 368   23  Reseved Memory
+ 368  319  10
+ 368  535  +/-: Change opt.
+ 386   22  Prefetchable Memory
+ 386  319  10
+ 386  534  Fi: General Help
+ 406   22  Reserved I/0
+ 406  535  F2: Previous values
+ 425   23  PCIE LTR
+ 423  320  [Enab led]
+ 426  535  Fg: Optimized Defaults
+ 443   20  PCIE LTR LOCK
+ 443  320  [Disat led]
+ 444  534  Fi0: save 8 Exit
+ 461   21  Snoop Latency ocerride
+ 463  321  [Auto]
+ 463  534  Esc: Exit
+ 483   23  Non snoop Latency ocerride
+ 482  321  [Auto]
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

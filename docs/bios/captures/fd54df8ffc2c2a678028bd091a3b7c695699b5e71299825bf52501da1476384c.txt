@@ -1,0 +1,37 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  65   24  Graphics Conf iguration
+  64  536  This option is applicable for
+  82   24  IGFX VBIOS Version
+  82  319  1030
+  81  534  SFF only.
+ 101   23  IGfx Frequency
+ 100  318  700 MHZ
+ 122   23  Graphics Turbo IMon Current
+ 121  319  31
+ 158   22  Primary Display
+ 158  321  [IGFX]
+ 179   25  Internal Graphics
+ 178  321  [AUto]
+ 197   23  Aperture size
+ 196  321  [256M8]
+ 216   22  cd Cik Frequency
+ 215  322  [540Mhz]
+ 236   23  DvMt Pre-Allocated
+ 235  321  [32M]
+ 254   22  DvmT Total Gfx Mem
+ 254  326  Gfx Low Power Mode
+ 275   22  Gfx Lou Pouer Mode
+ 273  295  Enabled
+ 291  293  Disabled
+ 311   22  Primary IGFx Boot Display
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 349  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  535  F2: Previous values
+ 426  535  Fg: ptimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

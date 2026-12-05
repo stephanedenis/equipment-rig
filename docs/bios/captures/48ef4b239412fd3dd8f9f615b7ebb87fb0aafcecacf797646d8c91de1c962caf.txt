@@ -1,0 +1,35 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26   75  Advanced
+  63   22  ACPI Settings
+  64  534  Select the highest AcPI sleep
+  83  535  state the system will enter
+ 100  321  [D isabled]
+ 101  534  when the SusPEND button is
+ 104   24  Enable AcI Auto Conf iguration
+ 121  534  pressed.
+ 139   22  Enable Hibernat ion
+ 139  321  [Enab led]
+ 161   23  AcPI Sleep State
+ 159  321  [S1 (CPU Sto C10ck)]
+ 178   21  Lock Legacy Resources
+ 176  321  [Disabled]
+ 196   21  s3 Video Repost
+ 196  321  [Disab led]
+ 215   21  USB Wake Up
+ 216  322  [Enab led]
+ 234   21  Ps2 Wake Up
+ 234  321  [Disabled]
+ 253  333  ACPI sleep state
+ 273  215  suspend Disabled
+ 291  215  s1 (CPU stop Clock)
+ 311  215  Both s1 and s3 available for os to choose from
+ 311  622  screen
+ 330  623  Item
+ 350  615  ect
+ 368  535  +/-: Change opt.
+ 386  533  Fi: General Help
+ 406  535  F2: Previous values
+ 424  533  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

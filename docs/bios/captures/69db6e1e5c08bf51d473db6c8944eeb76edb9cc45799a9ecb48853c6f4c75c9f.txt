@@ -1,0 +1,23 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  26  156  Chipset
+  65   23  PEG Gen3 RxCTLE Control
+  64  534  PEG Gen3 RxCTLE setting for
+  83  535  Bundleo (Laneo, Lanei).
+ 104   23  PEG Gen3 RxCTLE for Bund1eo
+ 122   23  PEG Gen3 RxCTLE for Bundlei
+ 140   23  PEG Gen3 RxCTLE for Bundle2
+ 159   23  PEG Gen3 RxCTLE for Bundle3
+ 179   23  PEG Gen3 RxCTLE for Bundle4
+ 197   23  PEG Gen3 RxCTLE for Bundle5
+ 216   23  PEG Gen3 RxCTLE for Bundle6
+ 236   23  PEG Gen3 RxCTLE for Bundle7
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 351  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: ptimized Defaults
+ 443  533  Fi0: Save 8 Exit
+ 463  535  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

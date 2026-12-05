@@ -1,0 +1,23 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  26   30  Main
+  28   73  Aovancec
+  27  149  Chipset security Boot save & Exit
+  64   22  cPu Conf igurat ion
+  64  535  csh conf igurat ion:
+  84   22  AcPI settings
+  85  535  Enable/Disable, option Rom
+ 103   23  RTc Power on Conf igurat ion
+ 103  535  execution settings, etc.
+ 121    5  + SATA Conf iguration
+ 161    6  + NvMe Conf igurat ion
+ 178    5   usB Conf iguration
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 351  535  Enter: select
+ 368  534  +/-: Change Opt.
+ 389  535  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: optimized Defaults
+ 446  535  Fi0: save 8 Exit
+ 463  535  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

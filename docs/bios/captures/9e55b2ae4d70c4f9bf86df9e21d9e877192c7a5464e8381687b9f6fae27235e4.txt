@@ -1,0 +1,60 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153  Chipset
+  65   24  Program PcIe AsPM after OpRoM
+  63  322  [Disabled]
+  65  534  Enabled/Disabled PEG RxCEM
+  85   24  PEGo De-emphasis Control
+  82  321  [80 5'8-]
+  82  534  Loopback Mode
+ 102  321  [80 56-]
+ 104   24  PEGi De-emohasis Control
+ 122   23  PEG2 De-emohasis Control
+ 121  321  [-3.5 08]
+ 141   23  PEGO - ASPM
+ 139  321  [Auto]
+ 159   22  PEG1 - ASPM
+ 157  320  [Auto]
+ 179   23  PEG2 - ASPM
+ 178  321  [Auto]
+ 197   23  PEG Sampler Calibrate
+ 196  321  [Auto]
+ 218   23  Swing Control
+ 214  320  [Fll]
+ 236   23  PEG Gen3 Eoualization
+ 235  322  [Enab led]
+ 255   31  PEG Gen3 Root Port Preset val
+ 254  302  PEG RxCEM LoopBack Mode
+ 272   30  PEG Gen3 Endpoint Preset Valu
+ 273  278  Enabled
+ 293   31  PEG Gen3 Endpoint Hint value
+ 291  279  Disabled
+ 311   31  Gen3 E Preset search
+ 310  556   select screen
+ 332   40  Always re-search Gen3 Ec Prese
+ 330  565  Select Item
+ 351   40  Numier of Presets to test
+ 349  321  [Auto]
+ 349  532  Enter: Select
+ 368   39  A1loW PERST# GPI0 Usage
+ 368  321  [Enab led]
+ 368  535  +/-: Change opt.
+ 388   40  Preset search Enable voc
+ 385  320  [Auto]
+ 387  535  Fi: General Help
+ 405   39  Jitter Dwell Time
+ 405  319  1000
+ 406  534  F2: Previous Values
+ 425   39  Jitter Error Target
+ 424  534  Fg: Optimized Defaults
+ 443   39  Voc Dwell Time
+ 445  319  10000
+ 444  534  Fi0: save 8 Exit
+ 464   40  voc Error Target
+ 463  534  Esc: Exit
+ 484   40  Lane Reversal support
+ 482  321  [Auto]
+ 503   24  Generate BDAT PEG Margin Data
+ 500  321  [Disab led]
+ 520  321  [D isabled]
+ 522   23  FEG RxCEM LOOpBacK Moe
+ 577  143  version 2.18.1263. Copyright c) 2020 Amer ican Megatrends, Inc.

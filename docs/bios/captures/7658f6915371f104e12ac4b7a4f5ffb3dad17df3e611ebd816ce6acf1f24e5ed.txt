@@ -1,0 +1,34 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26   75  Advanced
+  64   23  Compatibility Support Module Configuration
+  65  535  Enable/Disable Csh support.
+ 101   20  csM suport
+ 100  320  [Enab led]
+ 141   23  CsM16 Module version
+ 138  317  07.76
+ 179   23  GateA20 Active
+ 178  322  [Upon Recuest]
+ 197   23  Option RoM Messages
+ 197  321  [Force Blos]
+ 233  320  [Legacy only]
+ 235   22  Boot option filter
+ 253  348  csM support
+ 274   23  Option RoM execution
+ 273  327  Disabled
+ 290  327  Enab led
+ 311   22  Net work
+ 310  534  +t: select screen
+ 329   21  storage
+ 328  535  tl: Select Item
+ 348   22  Video
+ 349  321  [legacy]
+ 349  535  Enter: select
+ 368   22  other PcI devices
+ 368  321  [legacy]
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

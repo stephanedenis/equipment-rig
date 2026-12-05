@@ -1,0 +1,47 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  65   24  Graphics Conf iguration
+  65  535  select Dvmt 5.0 Pre-Allocated
+  82   23  IGFX VBIOS Version
+  82  319  1030
+  83  537  (Fixed) Graphics Memory size
+ 101   23  IGfx Frequency
+ 102  320  700 MHz
+ 104  535  used by the Internal Grahics
+ 121   23  Graphics Turbo IMoN Current
+ 122  327  DvMT Pre-Allocated
+ 121  534  Device.
+ 139  295  32M
+ 158   22  Primary Display
+ 160  294  64M
+ 179   24  Internal Grahics
+ 178  294  96M
+ 197   23  Aperture size
+ 195  294  128M
+ 216   22  cd cik Frequency
+ 216  294  160M
+ 236   22  DvMT Pre-Allocated
+ 235  294  192M
+ 254   22  DvmT Total Gfx Mem
+ 254  294  224M
+ 275   23  Gfx Low Power Moce
+ 272  294  256M
+ 292  294  288M
+ 311   23  Primary IGFx Boot Display
+ 311  294  320M
+ 310  534  +t: select screen
+ 329  294  352M
+ 328  534  tl: Select Item
+ 349  294  384M
+ 351  535  Enter: select
+ 368  294  416M
+ 368  535  +/-: Change Opt.
+ 388  295  448M
+ 387  535  Fi: General Help
+ 406  294  480M
+ 408  535  F2: Previous values
+ 425  294  512M
+ 424  533  F9: optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

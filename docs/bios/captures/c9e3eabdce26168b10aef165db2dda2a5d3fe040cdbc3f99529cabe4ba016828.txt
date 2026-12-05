@@ -1,0 +1,37 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  65   24  PcI Express Conf iguration
+  64  534  Enable or disable PcI Express
+  82  535  PcI Express Root Port Function
+ 101   23  Pci Express Clock Gating
+ 101  322  [Enab led]
+ 101  533  Swapping.
+ 122   23  DMI Link AsPM Control
+ 121  321  [Enab led]
+ 140   23  DmI Link Extencded sunch Control
+ 138  320  [Enab led]
+ 158   21  PcIE Root Port Function suapping
+ 159  321  [Enab led]
+ 179   23  subtractive Decode
+ 178  321  [Disabled]
+ 218    7   PcI Express Root Port 1
+ 234   10  + PcI Express Root Port 2
+ 254    6   PcI Express Root Port 3
+ 254  269  PCIE Root Port Function Suapping
+ 272   10  + PcI Express Root Port 4
+ 273  238  Disabled
+ 293    6   PcI Express Root Port 5
+ 291  239  Enab led
+ 311    7   PcI Express Root Port 6
+ 311  584  lect screen
+ 329    4   ci Express Root Port 7
+ 330  585  lect Item
+ 348    4   PcI Express Root Port 8
+ 349  534  Enter: Select
+ 368  535  +/-: Change opt.
+ 386  534  F1: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

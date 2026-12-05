@@ -1,0 +1,30 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  28   31  Main Advanced chipset security Boot
+  25  356  Save 8 Exit
+  64   23  Save Changes and Exit
+  83   23  Discard Changes and Exit
+ 103   24  save Changes and Reset
+ 122   23  Discard Changes and Reset
+ 159   23  Save Opt ions
+ 179   23  sSave Changes
+ 197   22  Discard Changes
+ 236   23  Restore Defaults
+ 237  351  Save & reset
+ 255   23  Save as User Defaults
+ 275   23  Restore User Defaults
+ 275  280  Save conf igurat ion and reset?
+ 312   23  Boot Override
+ 311  544  t: select screen
+ 329   21  Realtek PXE B01 D00
+ 329  334  Yes
+ 328  543  +: select Item
+ 330  422  No
+ 349  544  nter: select
+ 369   23  Launch EFI shell from filesysten
+ 367  543  Y-: Change opt.
+ 386  533  Fi: General Help
+ 406  535  F2: Previous values
+ 424  534  Fg: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

@@ -1,0 +1,33 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26   75  Advanced
+  64   23  Compatibility Support Module Configuration
+  65  535  set display mode for option Rom
+ 101  322  [Enab led]
+ 141   23  CsM16 Module version
+ 139  318  07.76
+ 179   23  GateA20 Active
+ 178  322  [Upon Recuest]
+ 196   20  Opt ion RoM Messages
+ 197  321  IForce Blos!
+ 235   22  Boot option filter
+ 236  322  [legacy only]
+ 254  319  Opt ion RoM Messages
+ 275   23  Option RoM execution
+ 271  294  Force BIos
+ 293  295  Keep Current
+ 311   22  Net work
+ 309  535  +t: select screen
+ 329   21  storage
+ 328  536  tl: select Item
+ 348   22  Video
+ 349  321  [Legacy]
+ 349  535  Enter: select
+ 368   22  other PcI devices
+ 368  321  [Legacy]
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

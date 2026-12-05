@@ -1,0 +1,31 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020 American Megatrends, Inc.
+  28   31  Main Advanced chipset security
+  27  305  Boot
+  25  356  Save & Exit
+  65   24  Boot Conf iguration
+  65  535  Enables or disables Quiet Boot
+  83   23  Setup Promt Timeout
+  81  534  opt ion
+ 101  320  [on]
+ 104   23  Bootup NumLock state
+ 140   21  Quiet Boot
+ 138  320  [Disabled]
+ 159   22  Fast Boot
+ 159  322  [Disabled]
+ 215   22  Boot Option Priorities
+ 236   23  Boot option #i
+ 236  323  [Realtek PxE B0i D00]
+ 254  358  Quiet Boot
+ 274   23  Network Device BBs Priorities
+ 272  327  Disabled
+ 291  325  Enabled
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 349  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  535  F2: Previous values
+ 426  535  Fg: ptimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

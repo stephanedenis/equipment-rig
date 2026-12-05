@@ -1,0 +1,36 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  154  Chipset
+  65   24  PcI Express Configuration
+  65  537  The control of Extended synch
+  82  534  on sB side of the DhI Link.
+ 101   23  Pci Express Clock Gating
+ 101  322  [Enab led]
+ 121   23  DMI Link AsPM Control
+ 121  321  [Enab led]
+ 141   23  DMI Link Extended sunch Controi
+ 138  320  [Enab led]
+ 157   22  PcIE Root Port Function swapping
+ 159  321  [Enab led]
+ 179   23  subtractive Decode
+ 178  321  [Disabled]
+ 218    7   PcI Express Root Port 1
+ 234   10  + PcI Express Root Port 2
+ 254    6   PcI Express Root Port 3
+ 255  270  DMI Link. Extended synch Control
+ 275   12   PcI Express Root Port 4
+ 273  247  Disabled
+ 293    6   PcI Express Root Port 5
+ 291  246  Enab led
+ 311    7   PcI Express Root Port 6
+ 311  585  lect screen
+ 329    4   ci Express Root Port 7
+ 330  585  lect Item
+ 348    4   PcI Express Root Port 8
+ 349  534  Enter: Select
+ 368  535  +/-: Change opt.
+ 386  534  F1: General Help
+ 406  534  F2: Previous Values
+ 424  534  F9: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

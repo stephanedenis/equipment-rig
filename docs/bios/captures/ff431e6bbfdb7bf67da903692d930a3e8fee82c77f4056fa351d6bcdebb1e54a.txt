@@ -1,0 +1,28 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  26  156  Chipset
+  65   25  Intel PCH RC version
+  64  318  2.9.1.0
+  64  534  usB Conf igurat ion settings
+  85   25  Intel PCH SKU Name
+  82  319  885
+ 102  319  05/C2
+ 104   25  Intel PCH Rev ID
+ 142    6   PcI Express Conf iguration
+ 161    6  + use Conf igurat ion
+ 179    6   PcH Azalia Conf iguration
+ 218   23  PcI Express Root Port 4
+ 215  322  [Enab led]
+ 232  321  [Cont inuous]
+ 236   23  Serial IRQ Mode
+ 256   23  Restore Ac Power Loss
+ 254  321  [Power on]
+ 310  534  +t: select screen
+ 328  535  tl: select Item
+ 351  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: Optimized Defaults
+ 444  535  Fi0: save 8 Exit
+ 463  535  Esc: Exit
+ 578  144  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

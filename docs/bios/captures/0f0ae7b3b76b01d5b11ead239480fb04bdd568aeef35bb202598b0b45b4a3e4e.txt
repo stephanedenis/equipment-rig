@@ -1,0 +1,29 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  28   31  Main Advanced chipset security Boot
+  28  356  Save 8 Exit
+  64   23  Save Changes and Exit
+  64  535  Attempts to Launch EFI shell
+  82   23  Discard changes and Exit
+  81  534  application (shell.efi) from
+ 104   24  save Changes and Reset
+ 103  535  one of the available
+ 121   23  Discard Changes and Reset
+ 119  535  filesystem devices
+ 159   23  Save Options
+ 179   23  sSave Changes
+ 197   23  Discard Changes
+ 236   23  Restore Defaults
+ 256   23  Save as User Defaults
+ 275   23  Restore User Defaults
+ 312   23  Boot Override
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 332   23  Realtek PxE B0i D00
+ 351  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  535  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: ort imized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  535  Esc: Exit
+ 578  144  version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

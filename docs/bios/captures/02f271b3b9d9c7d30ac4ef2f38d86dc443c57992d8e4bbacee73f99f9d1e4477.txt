@@ -1,0 +1,57 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153  Chipset
+  64   22  PEGO
+  64  318  xi Gen1
+  65  534  Always re-search Gen3 Preset
+  83   39  PEGO - Gen X
+  82  320  [Auto]
+  85  535  even it has been done once.
+ 102   22  PEG1
+ 102  319  Not Present
+ 120   37  PEG1 - Gen X
+ 121  321  [Auto]
+ 139   22  PEG2
+ 140  319  Not Present
+ 159   39  PEG2 - Gen X
+ 157  320  [Auto]
+ 198   23  Run-time c7 A1lowed
+ 196  321  [Disab led]
+ 217   23  Enable PEG
+ 216  322  [Enab led]
+ 236   23  Detect Non-Comoliance Device
+ 235  322  [Disabled]
+ 254   22  Program PcIe AsPM after
+ 253  277  Always re-search Gen3 Eq Preset
+ 272   22  PEco De-emphas is Control
+ 272  240  Enab led
+ 293   23  PEGi De-emphasis Control
+ 291  238  Disabled
+ 311   23  PEG2 De-emphasis Control
+ 311  592  ect screen
+ 330   23  PEGO - ASPM
+ 330  591  ect Item
+ 349   22  PEG1 - ASPM
+ 349  321  [Auto]
+ 349  532  Enter: Select
+ 369   23  PEG2 - ASPM
+ 368  321  [Auto]
+ 368  535  +/-: Change opt.
+ 387   23  PEG Sampler Calibrate
+ 386  321  [Auto]
+ 386  534  Fi: General Help
+ 408   23  Swing Control
+ 403  320  [Ful]
+ 406  535  F2: Previous values
+ 425  322  [Enab led]
+ 424  534  F9: Optimized Defaults
+ 426   23  PEG Gen3 Eaualization
+ 443   30  PEG Gen3 Root Port Preset Value for each Lane
+ 444  534  Fi0: save 8 Exit
+ 462   30  PEG Gen3 Endpoint Preset Value each Lane
+ 463  534  Esc: Exit
+ 483   31  PEG Gen3 Endpoint Hint value each Lane
+ 503   32  Gen3 Ec Preset search
+ 500  321  [Enab led]
+ 520  321  [Enab led]
+ 522   39  Aluays re-search Gens Ec Preset
+ 577  143  version 2.18.1263. Copyright c) 2020 Amer ican Megatrends, Inc.

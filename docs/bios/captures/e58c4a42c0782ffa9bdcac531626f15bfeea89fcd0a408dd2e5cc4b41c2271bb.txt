@@ -1,0 +1,22 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  26   75  Advanced
+  64   21  RTC Pouer (n Function
+  63  320  [0 isabled]
+  64  534  Enable or disable system wake
+  85  536  on alarm event. select Enable,
+ 102  535  system will wake on the
+ 121  535  hr::min::sec specif ied.
+ 253  308  RTC Power On Funct ion
+ 273  286  Disabled
+ 293  286  Enabled
+ 311  286  Dynamic Time
+ 311  543  t: select screen
+ 327  543  I: select Item
+ 351  544  nter: select
+ 368  534  +/-: Change opt.
+ 386  534  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: Optimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 578  144  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

@@ -1,0 +1,59 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  153  Chipset
+  63   38  PEGi - Gen X
+  63  321  [Auto]
+  64  534  Select Jitter & voc test
+  82   22  PEG2
+  83  319  Not Present
+  83  535  mode(default) or Jitter only
+ 102   39  PEG2 - Gen X
+ 101  321  [AUto]
+ 104  536  test moce, auto will Enable on
+ 122  535  BDw and disable on Hsw.
+ 140   23  Run-time c7 Allowed
+ 139  322  [Disabled]
+ 159   22  Enable PEG
+ 159  321  [Enab led]
+ 179   23  Detect Non-Comoliance Device
+ 178  322  [Disabled]
+ 196   22  Program PCIe AsPM after OpRoM
+ 196  320  [Disab led]
+ 216   23  PEGo De-emphasis Control
+ 216  321  8 5'8-]
+ 236   23  PEGi De-emohasis Control
+ 235  321  [8 5'6-]
+ 254   23  PEG2 De-emohasis Control
+ 254  310  Preset search Enable voc
+ 273   23  PEGO - ASPM
+ 272  262  Auto
+ 292   22  PEG1 - ASPM
+ 292  262  Jitter & voc Test Mode
+ 312   23  PEG2 - ASPM
+ 311  263  Jitter Only Test Mode
+ 310  566  select screen
+ 330   23  PEG Sampler Calibrate
+ 330  566  Select Item
+ 351   23  swing Control
+ 347  559  er: select
+ 369   23  PEG Gen3 Eoualization
+ 368  322  [Enab led]
+ 367  533  +/-: Change opt.
+ 386   30  PEG Gen3 Root Port Preset Value for each Lane
+ 386  534  Fi: General Help
+ 407   30  PEG Gen3 Endpoint Preset value each Lane
+ 406  535  F2: Previous values
+ 424   30  PEG Gen3 Endpoint Hint Value each Lane
+ 426  535  Fg: ptimized Defaults
+ 443   31  Gen3 Eg Preset search
+ 443  322  [Enab led]
+ 444  535  Fi0: save 8 Exit
+ 464   40  Always re-search Gen3 Eo Preset
+ 463  322  [Enab led]
+ 463  534  Esc: Exit
+ 483   40  Number of Presets to test
+ 482  321  [Auto]
+ 502   40  A11oW PERST# GPI0 USage
+ 501  322  [Enab led]
+ 520  320  [AUto]
+ 522   39  Preset Search Enable voc
+ 577  143  version 2.18.1263. Copyright c) 2020 Amer ican Megatrends, Inc.

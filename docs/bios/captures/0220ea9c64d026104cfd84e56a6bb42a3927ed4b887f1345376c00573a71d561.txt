@@ -1,0 +1,56 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  153  Chipset
+  62   23  Total Memory
+  64  319  8192 MB (DDR3)
+  65  531  Nmode support opt ion.
+  81   21  Memory Voltage
+  82  319  1.50v
+ 102   22  DIMM#O
+ 102  319  8192 MB (DDR3)
+ 119   21  DIMM#1
+ 121  319  Not Present
+ 140   22  DIMM#2
+ 141  319  Not Present
+ 159   22  DIMM#3
+ 159  319  Not Present
+ 179   23  CAs Latency (tCL)
+ 196   22  Minimum delay time
+ 215   54  CAS to RAS (tRCDmin)
+ 236   56  Row Precharge (tRPmin)
+ 255   56  Active to Precharge (tRAsmin)
+ 253  341  NMode support
+ 271   22  XMP Profile 1
+ 272  319  Auto
+ 292   23  XMP Profile 2
+ 292  319  1N Mode
+ 311  319  2N Mode
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 330   23  DIMM profile
+ 351   23  Memory Frecuency Limiter
+ 349  535  Enter: select
+ 367   22  Ecc support
+ 368  321  [Enab led]
+ 368  535  +/-: Change Opt.
+ 387   23  Max TOLUD
+ 387  322  [Dynamic]
+ 386  534  Fi: General Help
+ 406   23  Enh Inter leave support
+ 406  322  [Enab led]
+ 406  535  F2: Previous values
+ 425  322  [Enab led]
+ 426   23  RI support
+ 426  535  Fg: ptimized Defaults
+ 443   22  Dll Weak Lock support
+ 443  321  [Enab led]
+ 444  535  Fi0: save 8 Exit
+ 462   22  Enable RH Prevention
+ 463  322  [Enab led]
+ 463  535  Esc: Exit
+ 483   22  Mc Lock
+ 482  321  [Enab led]
+ 501   22  Ch Hash support
+ 501  321  [Auto]
+ 519   20  #Mode Sumort
+ 521  321  [Auto]
+ 576  143  version 2.18.1263. Copyright (c) 2020 Amer ican Megatrends, Inc.

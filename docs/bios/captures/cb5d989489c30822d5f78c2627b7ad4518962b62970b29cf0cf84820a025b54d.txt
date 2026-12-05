@@ -1,0 +1,29 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  27   31  Main Aduanced Chipset
+  28  231  security
+  28  306  Boot  Save & Exit
+  64   23  Password Description
+  65  535  set Administrator Password
+ 102   24  If ONLy the Administrator's password is set,
+ 142   24  only asked for when entering Setup.
+ 158   23  If oNLy the User's password is set, then this
+ 179   24  is a power on password and must be entered to
+ 197   23  boot or enter setup. In setup the User will
+ 218   23  have Administrator rights.
+ 236   24  The password length must be
+ 254   23  in the following range:
+ 272   22  Minimum length
+ 293   23  Maximum length
+ 292  319  20
+ 310  534  +t: select screen
+ 328  535  tl: select Item
+ 351   23  Administraton Passuord
+ 349  534  Enter: Select
+ 369   23  User Password
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 408  535  F2: Previous values
+ 426  535  Fg: Optimized Defaults
+ 443  533  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 578  144  version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

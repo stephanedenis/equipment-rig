@@ -1,0 +1,58 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  65   23  PEG Port Configuration
+  64  533  Endpoint Hint Value Per lane
+  82   22  PEGO
+  81  317  x1 Gen1
+  82  535  for Gen3 Equalizat ion.
+ 102   38  PEGO - Gen X
+ 102  321  [Auto]
+ 121   22  PEG1
+ 121  319  Not Present
+ 140   38  PEG1 - Gen X
+ 139  321  [Auto]
+ 159   22  PEG2
+ 159  319  Not Present
+ 179   39  PEG2 - Gen X
+ 178  321  [Auto]
+ 215   22  Run-time c7 Allowed
+ 214  321  [Disabled]
+ 234   22  Enable PEG
+ 235  322  [Enab led]
+ 256   23  Detect Non-compiiance Device
+ 253  321  [Disab led]
+ 274   23  Program PCIe AsPM after OpRoM
+ 273  322  [Disabled]
+ 293   23  PEGo De-emphasis Control
+ 292  321  8 5'8-]
+ 311   23  PEGi De-emphasis Control
+ 311  321  [-3.5 08]
+ 310  534  +t: select screen
+ 329  321  [8 5'-]
+ 327  534  tl: select Item
+ 330   23  PEG2 De-emphasis Control
+ 351   23  PEGO - ASPM
+ 349  321  [Auto]
+ 349  535  Enter: select
+ 368   22  PEG1 - ASPM
+ 368  321  [Auto]
+ 368  535  +/-: Change opt.
+ 387   23  PEG2 - ASPM
+ 386  321  [Auto]
+ 387  535  Fi: General Help
+ 408   23  PEG Samoler Calibrate
+ 406  321  [Auto]
+ 406  535  F2: Previous values
+ 423  320  [Fll]
+ 424  534  Fg: Optimized Defaults
+ 426   23  swing Control
+ 444   23  PEG Gen3 Ecualizat ion
+ 445  323  [Enabled]
+ 444  535  Fi0: save 8 Exit
+ 464   31  PEG Gen3 Root Port Preset value for each Lane
+ 463  534  Esc: Exit
+ 483   31  PEG Gen3 Endpoint Preset value each Lane
+ 503   31  FEG Gens Endpoint Hint value each Lane
+ 520  322  [Enab led]
+ 522   32  Gen3 Ec Preset search
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

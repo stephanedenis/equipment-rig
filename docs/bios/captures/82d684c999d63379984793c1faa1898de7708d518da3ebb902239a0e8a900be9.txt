@@ -1,0 +1,56 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153   Chipset
+  64  531  Actively prevent Row Hammer.
+  83   23  Memory RC version
+  83  319  1.8.0.3
+ 102   22  Memory Freguency
+ 102  319  1333 Mhz
+ 121   22  Total Memory
+ 121  319  8192 MB (DDR3)
+ 139   22  Memory Voltage
+ 139  319  1.50v
+ 159   22  DIMM#O
+ 159  319  8192 MB (DDR3)
+ 178   22  DIMM#1
+ 179  319  Not Present
+ 196   22  DIMM#2
+ 197  319  Not Present
+ 215   21  DIMM#3
+ 216  319  Not Present
+ 236   23  CAs Latency (tCL)
+ 253   22  Minimum delay time
+ 254  318  Enable RH Prevent ion
+ 274   56  CAS to RAS (tRCDmin)
+ 273  286  Disabled
+ 293   55  Row Precharge (tRPmin)
+ 291  286  Enab led
+ 311   56  Active to Precharge (tRAsmi
+ 309  535  +t: select screen
+ 328  535  t+: select Item
+ 330   23  XMP Profile 1
+ 347   22  XMP Profile 2
+ 349  319  Not supported
+ 349  534  Enter: Select
+ 368  535  +/-: Change Opt.
+ 388   23  DIMM orofile
+ 388  323  [Default DIMM profile]
+ 386  534  Fi: General Help
+ 408   23  Memory Frecuency Limiter
+ 407  322  [AUto]
+ 406  535  F2: Previous values
+ 425  321  [Enab led]
+ 424  534  F9: optimized Defaults
+ 426   23  Ecc support
+ 444   22  Max TOLUD
+ 444  322  [Dynamic]
+ 444  535  Fi0: save 8 Exit
+ 463   22  Enh Interleave support
+ 463  322  [Enab led]
+ 463  534  Esc: Exit
+ 483   23  RI support
+ 482  322  [Enab led]
+ 501   22  DLL Weak Lock support
+ 501  322  [Enab led]
+ 520  321  [Enab led]
+ 522   23  Enable RH Prevention
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.

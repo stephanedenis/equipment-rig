@@ -1,0 +1,58 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153  Chipset
+  64   56  CAS to RAS (tRCDmin)
+  64  532  Enable or disable dimms on
+  82   54  Row Precharge (tRPmin)
+  83  535  channel A.
+ 101   54  Active to Precharge (tRAsmin)
+ 102  318  24
+ 119   22  XMP Profile 1
+ 121  319  Not supported
+ 139   23  XMP Profile 2
+ 140  319  Not supported
+ 178   23  DIMM profile
+ 178  322  [Default DIMM profile]
+ 197   23  Memory Frequency Limiter
+ 196  322  [Auto]
+ 215   22  Ecc support
+ 216  322  [Enab led]
+ 235   22  Max TOLUD
+ 236  310  Channel A DIMM Control
+ 254   22  Enh Interleave support
+ 254  280  Enable Both DIMMS
+ 272   22  RI support
+ 274  278  Disable DIMMO
+ 291   22  Dll Weak Lock support
+ 293  279  Disable DIMM1
+ 312   23  Enable Rh Prevention
+ 311  277  Disable Both DIMMS
+ 311  543  t: select screen
+ 328  543  +: select Item
+ 330   22  Mc Lock
+ 348   22  Ch Hash support
+ 349  544  nter: select
+ 366  320  [Auto]
+ 367   22  NMode support
+ 367  532  +/-: Change opt.
+ 386   22  Memory scrambler
+ 386  321  [Enab led]
+ 386  534  F1: General Help
+ 405   22  RMt crosser support
+ 404  321  [D isab led]
+ 406  535  F2: Previous values
+ 425  322  [Enab led]
+ 424  534  F9: Optimized Defaults
+ 426   23  MRC Fast Boot
+ 445   23  DIMM Exit Mode
+ 443  321  [Auto]
+ 444  534  Fi0: save 8 Exit
+ 462   21  Memory Remap
+ 463  322  [Enab led]
+ 463  534  Esc: Exit
+ 483   23  Channe1 A DIMM Contro1
+ 483  322  [Enable Both DIMMS]
+ 502   23  Channel B DIMm Control
+ 502  323  [Enable Both DIMMs]
+ 520   23  GDXC SuoRt
+ 520  322  [Disabled]
+ 577  143  version 2.18.1263. Copyright c) 2020 Amer ican Megatrends, Inc.

@@ -1,0 +1,34 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26   75  Advanced
+  63   22  ACPI Settings
+  64  534  Enables or Disables system
+  83  535  ability to Hibernate (os/s4
+ 100  321  [Disabled]
+ 103   24  Enable AcPI Auto Conf iguration
+ 104  536  sleep state). This option may
+ 122  535  be not effective with some os.
+ 139   20  Enable Hibernat ion
+ 140  321  [Enab led]
+ 158   22  AcPI sleep state
+ 159  322  [si (cPu stop Clock)]
+ 178   21  Lock Legacy Resources
+ 178  322  [Disabled]
+ 196   22  s3 Video Repost
+ 196  321  [Disab led]
+ 215   21  USB Wake Up
+ 216  322  [Enab led]
+ 236   22  Ps2 Wake Up
+ 235  322  [Disabled]
+ 254  325  Enable Hibernat ion
+ 273  294  Disabled
+ 291  294  Enab led
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 349  535  Enter: select
+ 368  535  +/-: Change opt.
+ 386  534  Fi: General Help
+ 406  535  F2: Previous values
+ 426  535  Fg: ptimized Defaults
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

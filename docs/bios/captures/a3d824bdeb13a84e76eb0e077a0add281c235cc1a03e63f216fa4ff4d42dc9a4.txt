@@ -1,0 +1,63 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  24   74  Advanced
+  64   23  Aggressive Lpw support
+  62  321  [Enab led]
+  64  532  on an edge detect from o to 1,
+  83   23  SATA Controller Speed
+  83  321  [Default]
+  83  535  the PCH starts a COMRESET
+ 101  536  initialization sequence to the
+ 104    6   software Feature Mask Conf iguration
+ 121  535  device.
+ 141   23  Serial ATA Port 
+ 138  317  Empty
+ 159   39  Software Preserve
+ 157  318  Unknown
+ 176   37  Port 0
+ 178  321  [Enab led]
+ 196   37  Hot Plug
+ 196  321  [Disab led]
+ 217   40  External SATA
+ 214  321  [D isabled]
+ 235   37  SATA Device Type
+ 235  322  [solid state Drive]
+ 254   39  spin Up Device
+ 254  322  [Disabled]
+ 275   23  Serial ATA Port 1
+ 272  317  Empty
+ 293   40  software Preserve
+ 291  318  Unknown
+ 311   39  Port i
+ 311  322  [Enab led]
+ 310  535  +t: select screen
+ 329  322  [D isabled]
+ 328  535  tl: Select Item
+ 330   38  Hot Plug
+ 351   40  External SATA
+ 347  321  [Disabled]
+ 349  535  Enter: select
+ 366  321  [Hard Disk Drive]
+ 368   38  SATA Device Type
+ 367  534  +/-: Change opt.
+ 387   39  spin Up Device
+ 386  322  [D isabled]
+ 386  534  Fi: General Help
+ 406   23  Serial ATA Port 2
+ 404  317  Empty
+ 406  535  F2: Previous values
+ 424  318  Unknown
+ 424  534  Fg: Optimized Defaults
+ 426   40  software Preserve
+ 443   38  Port 2
+ 443  322  [Enab led] 
+ 444  535  Fi0: save 8 Exit
+ 461   37  Hot Plug
+ 461  321  [Disabled]
+ 463  535  Esc: Exit
+ 483   40  External sATA
+ 482  322  [Disabled]
+ 501   38  SATA Device Type
+ 502  323  [Hard Disk Drive]
+ 519  321  [D isab led]
+ 522   39  Spin Up Device
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

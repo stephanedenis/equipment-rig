@@ -1,0 +1,50 @@
+   7  135  Aptio setup Utility - Copyright (c) 2020o American Megatrends, Inc.
+  26  154  Chipset
+  64   23  UsB Conf igurat ion
+  64  535  Mode of operation of xhci
+  85  535  controiier.
+ 102   23  usB Precondition
+ 101  321  [Enab led]
+ 121   22  XHCI Node
+ 121  321  [Enab led]
+ 139   21  BTCG
+ 139  321  [Enab led]
+ 179   23  us Ports Per-Port Disable Control
+ 178  321  [Enab led]
+ 198   39  usB Port #o
+ 197  322  [Enab led]
+ 216   38  uSB Port #i
+ 216  322  [Enab led]
+ 235   38  USB Port #2
+ 236  358  XHCI Mode
+ 255   39  usB Port #3
+ 256  335  Smart Auto
+ 274   39  usB Port #4
+ 273  334  Auto
+ 292   38  US8 Port #5
+ 289  335  Enab led
+ 311   38  usB Port #6
+ 311  334  Disabled
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 330   38  US8 Port #7
+ 349   38  US8 Port #8
+ 349  322  [E
+ 349  534  Enter: Select
+ 369   39  usB Port #9
+ 368  321  [Enab led]
+ 368  535  +/-: Change opt.
+ 387   38  usB Port #i0
+ 385  321  [Enab ed]
+ 386  534  Fi: General Help
+ 406   38  uSB Port #ii
+ 406  321  [Enab led]
+ 406  535  F2: Previous values
+ 424   38  Us8 Port #12
+ 425  322  [Enab led]
+ 426  535  Fg: ptimized Defaults
+ 444   39  UsB Port #13
+ 443  322  [Enab led]
+ 444  534  Fi0: save 8 Exit
+ 463  534  Esc: Exit
+ 576  143  version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

@@ -1,0 +1,60 @@
+   8  135  Apt io setup utility - Copyright c) 2o2o American Megatrends, Inc.
+  26   75  Advanced
+  65   24  sATA Mode Selection
+  64  321  [AHCI]
+  64  532  External sATA Support.
+  82   22  sATA Test Mode
+  81  321  [Disab led]
+ 102   23  Aggressive LPM support
+ 102  322  [Enab led]
+ 121   23  sATA Controller Speed
+ 121  322  [Defauit]
+ 141    6  + softuare Feature Mask Conf iguration
+ 179   23  Serial ATA Port 0
+ 177  317  Empty
+ 197   39  software Preserve
+ 197  319  Unknown
+ 216   38  Port o
+ 216  322  [Enab led]
+ 233   37  Hot Plug
+ 235  322  [Disabled]
+ 254   39  External SATA
+ 254  322  [Disabled]
+ 273   39  SATA Device Type
+ 273  322  [solid state Drive]
+ 293   39  spin Up Device
+ 292  322  [Disabled]
+ 312   24  Serial ATA Port 1
+ 310  317  Empty
+ 310  534  +t: select screen
+ 328  535  tl: Select Item
+ 330   39  Software Preserve
+ 330  319  Unknown
+ 349   38  Port i
+ 349  321  [Enab led]
+ 349  535  Enter: select
+ 365   37  Hot Plug
+ 368  322  [Disabled]
+ 367  534  +/-: Change opt.
+ 386   38  External SATA
+ 386  322  [D isab led]
+ 386  534  Fi: General Help
+ 404   38  SATA Device Type
+ 406  322  [Hard Disk Drive]
+ 406  535  F2: Previous values
+ 425  322  [Disabled]
+ 424  534  F9: optimized Defaults
+ 426   40  spin Up Device
+ 445   23  Serial ATA Port 2
+ 442  317  Empty
+ 444  535  Fi0: save 8 Exit
+ 463   39  Software Preserve
+ 463  319  Unknown
+ 463  535  Esc: Exit
+ 482   39  Port 2
+ 482  321  [Enab led]
+ 500   38  Hot Plug
+ 500  321  [Disab led]
+ 520  321  [0isab led]
+ 522   39  External SATA
+ 576  143  Version 2.18.1263. Copyright (c) 2020 American Megatrends, Inc.

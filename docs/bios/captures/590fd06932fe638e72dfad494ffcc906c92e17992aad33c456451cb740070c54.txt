@@ -1,0 +1,60 @@
+   7  135  Aptio setup Utility - Copyright (c) 202o American Megatrends, Inc.
+  26  153  Chipset
+  63   55  CAS to RAS (tRCDmin)
+  64  533  Enable or disable MRc fast
+  82   54  Row Precharge (tRPmin)
+  82  534  hoot.
+ 101   55  Active to Precharge (tRAsmin)
+ 102  318  24
+ 120   22  XMP Profile 1
+ 121  319  Not supported
+ 139   23  XMP Profile 2
+ 140  319  Not supported
+ 179   23  DIMM profile
+ 178  322  [Default DIMM profile]
+ 197   23  Memory Frequency Limiter
+ 196  321  [Auto]
+ 215   22  Ecc support
+ 215  322  [Enab led]
+ 235   22  Max TOLUD
+ 235  322  [Dynamic]
+ 254   22  Enh Interleave support
+ 253  321  [Enab led]
+ 275   23  Ri support
+ 273  322  [Enab led]
+ 291   22  Dll Weak Lock support
+ 292  322  [Enab led]
+ 312   23  Enable Rh Prevention
+ 311  322  [Enab led]
+ 310  534  +t: select screen
+ 328   21  Mc Lock
+ 328  535  tl: Select Item
+ 330  322  [Enab led]
+ 348   22  Ch Hash support
+ 349  321  [Auto]
+ 349  535  Enter: select
+ 366  320  [Auto]
+ 368   23  NMode support
+ 367  534  +/-: Change opt.
+ 389   23  Memory scrambler
+ 385  320  [Enab led]
+ 386  534  Fi: General Help
+ 406   23  Rt Crosser support
+ 404  321  [Disabled]
+ 406  535  F2: Previous values
+ 425  321  [Enata led]
+ 424  534  F9: Optimized Defaults
+ 426   22  MRC Fast Boot
+ 444   22  DIMM Exit Mode
+ 443  321  [Auto]
+ 444  534  Fi0: save 8 Exit
+ 464   22  Memory Remarp
+ 463  322  [Enab led]
+ 463  534  Esc: Exit
+ 483   23  Channel A DIMh Control
+ 483  323  [Enable Both DIMMs]
+ 501   22  Channel B DIMM Control
+ 502  323  [Enable Both DIMMs]
+ 520   23  GDXC SuoRt
+ 520  322  [Disabled]
+ 577  144  Version 2.18.1263. Copyright tc) 2020 American Megatrends, Inc.
