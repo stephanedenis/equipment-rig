@@ -207,7 +207,7 @@ PXE/NFS). Les autres sujets vivent dans leurs dépôts :
 | Sujet | Dépôt | Contenu |
 |---|---|---|
 | **Ce banc** (rig GW-B856D, PXE/NFS, BIOS, réseau, JTAG) | `equipment-rig` (ce dépôt) | `ansible/`, `docs/`, `scripts/`, captures BIOS |
-| **Cartes FPGA** (Stratix V Storey Peak, designs, build, programmation) | [`FPGA-Stratix-V`](../FPGA-Stratix-V/README.md) — dépôt local, pas de remote public | RTL, Qsys, `build_*.sh`, 2ᵉ HIP, SVF, `safe_idle/`, `docs/inventaire-cartes.md`, LED de lien |
+| **Cartes FPGA** (Stratix V Storey Peak, designs, build, programmation) | [`FPGA-Stratix-V`](https://github.com/stephanedenis/FPGA-Stratix-V) — dépôt public | RTL, Qsys, `build_*.sh`, 2ᵉ HIP, SVF, `safe_idle/`, `docs/inventaire-cartes.md`, LED de lien |
 | **Drave** (modèle natif, bancs, résultats, théorie) | [`Qtrinet`](https://github.com/stephanedenis/drave) | `docs/`, `reports/`, `journal/`, `tools/` |
 | **Capture de menus BIOS** (outil générique VGA-USB + OCR) | [`bios-menu-capture`](https://github.com/stephanedenis/bios-menu-capture) | `bios_capture.py`, `bios_view.py` |
 
